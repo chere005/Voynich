@@ -67,6 +67,24 @@ class HostedTest(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual(body, (root / 'web/static/voynich-unicode.ttf').read_bytes())
 
+    def test_credits_link_to_bundled_license_texts(self):
+        status, _, guide = self.request('/voynich/guide')
+        self.assertEqual(status, 200)
+        self.assertIn(b'href="/voynich/guide#credits"', guide)
+        for filename, fragment in (
+            ('noto-font-license', b'SIL OPEN FONT LICENSE'),
+            ('unicode-data-license', b'UNICODE LICENSE V3'),
+            ('explorer-notice', b'Ryan Allen'),
+            ('slot-code-license', b'GNU GENERAL PUBLIC LICENSE'),
+        ):
+            path = '/voynich/docs/' + filename
+            with self.subTest(path=path):
+                self.assertIn(path.encode(), guide)
+                status, headers, body = self.request(path)
+                self.assertEqual(status, 200)
+                self.assertEqual(headers['Content-Type'], 'text/plain; charset=utf-8')
+                self.assertIn(fragment, body)
+
     def test_packaging_keeps_the_remote_installation_path(self):
         with patch('sys.argv', ['package', '.']), patch('tools.build_hosted_payload.build') as build:
             build_hosted_payload()

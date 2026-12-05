@@ -79,6 +79,12 @@ _DOCS = {
     "/docs/languages": _ROOT / "EXTERNALRESEARCH/languages/README.md",
     "/docs/numbers": _ROOT / "EXTERNALRESEARCH/numbers/README.md",
     "/docs/voynich-font-license": _STATIC / "voynich-font-license.txt",
+    "/docs/noto-font-license": _ROOT / "EXTERNALRESEARCH/parsig/OFL-Noto.txt",
+    "/docs/unicode-data-license": _ROOT / "EXTERNALRESEARCH/parsig/Unicode-Data-License.txt",
+    "/docs/slot-data-notice": _ROOT / "EXTERNALRESEARCH/specifications/slot-data-notice.txt",
+    "/docs/slot-code-license": _ROOT / "EXTERNALRESEARCH/specifications/slot-code-license.txt",
+    "/docs/research-source-lock": _ROOT / "EXTERNALRESEARCH/source-lock.json",
+    "/docs/parsig-source-lock": _ROOT / "EXTERNALRESEARCH/parsig/source-lock.json",
     "/docs/wolfram-hypergraph.wls": _ROOT / "tools/wolfram_hypergraph.wls",
 }
 _POLICIES = {
@@ -311,6 +317,9 @@ class WorkspaceRoutes:
             self._download_transcription(options.get("format", "txt"))
         elif path in _DOCS:
             self._file(_DOCS[path], "text/plain; charset=utf-8")
+        elif path == "/docs/explorer-notice":
+            with zipfile.ZipFile(_ROOT / "EXTERNALRESEARCH/datasets/simone-explorer-v1.zip") as archive:
+                self._body(HTTPStatus.OK, "text/plain; charset=utf-8", archive.read("NOTICE.md"))
         elif path == "/docs/parsig-bundahishn.pdf":
             self._file(_ROOT / "EXTERNALRESEARCH/parsig/bundahishn-td2-1908.pdf", "application/pdf")
         elif path == "/favicon.ico":

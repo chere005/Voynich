@@ -2,7 +2,7 @@
 
 A research workspace for the Voynich manuscript, Beinecke MS 408. Search and graph live SQLite data, select words on the Yale scans, compare transliteration systems, and compose with an EVA keyboard. The [research library](EXTERNALRESEARCH/) includes the source corpora used by the workspace, selected openly licensed research, and a catalog of additional publications.
 
-[Open the hosted workspace](https://seancheren.com/voynich/). The workspace uses the SIL Open Font Licensed Fairfax EVA HD font.
+[Open the hosted workspace](https://seancheren.com/voynich/). [Credits and licenses](NOTICE.md)
 
 ## Open the workspace
 
