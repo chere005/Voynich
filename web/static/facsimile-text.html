@@ -1,0 +1,55 @@
+<aside class="folio-text" id="folio-text" aria-labelledby="folio-text-heading">
+  <header class="folio-text-heading">
+    <div>
+      <p class="eyebrow">Zandbergen–Landini 3b · Extended EVA</p>
+      <h3 id="folio-text-heading">Scan transcription</h3>
+    </div>
+    <button type="button" class="button secondary small" id="copy-folio-text" disabled>Copy text</button>
+  </header>
+  <div class="folio-text-meta">
+    <p id="folio-text-status" class="muted" role="status">Choose a scan.</p>
+    <a href="/guide#notation">Read location codes</a>
+  </div>
+  <div id="folio-text-controls" class="folio-text-controls" hidden>
+    <div id="folio-surface-control" hidden>
+      <label for="folio-surface">Surface</label>
+      <select id="folio-surface"></select>
+    </div>
+    <div>
+      <label for="folio-text-mode">Text view</label>
+      <select id="folio-text-mode">
+        <option value="reading">Selectable words</option>
+        <option value="plain">Plain EVA</option>
+        <option value="raw">IVTFF with notes</option>
+      </select>
+    </div>
+    <div>
+      <label for="folio-overlay-mode">Image boxes</label>
+      <select id="folio-overlay-mode">
+        <option value="safe">Default tiers</option>
+        <option value="all">All mapped</option>
+        <option value="off">Hidden</option>
+      </select>
+    </div>
+  </div>
+  <section id="folio-word-detail" class="folio-word-detail" aria-labelledby="folio-selected-word" hidden>
+    <div class="folio-word-heading"><div class="eva-pair"><code id="folio-selected-word"></code>
+      <span class="eva-glyph eva-companion" id="folio-selected-glyphs" aria-hidden="true" hidden></span></div>
+      <button type="button" id="show-folio-word" class="button secondary small" hidden>Show on scan</button></div>
+    <p class="muted" id="folio-word-reference" role="status"></p>
+    <p id="folio-word-notation" hidden></p>
+    <p class="muted" id="folio-word-variants" hidden></p>
+    <div id="folio-word-actions" class="folio-word-actions"></div>
+  </section>
+  <ol class="folio-text-lines" id="folio-text-lines" aria-label="Transcription by text item" hidden></ol>
+  <div class="folio-text-pair" id="folio-text-pair" hidden>
+    <textarea class="folio-text-plain" id="folio-text-plain" aria-label="Copyable transcription" readonly></textarea>
+    <p class="folio-text-glyphs eva-companion" id="folio-text-glyphs" aria-hidden="true" hidden></p>
+  </div>
+  <footer class="folio-text-bottom">
+    <a href="/download/transcription?format=txt">Complete EVA text ↓</a>
+    <a href="/download/transcription?format=ivtff">Original IVTFF ↓</a>
+    <a href="https://simoneresearch.com/research/voynich/explorer/data/" target="_blank" rel="noopener">Image alignment source ↗</a>
+  </footer>
+  <p id="folio-copy-status" class="sr-only" role="status"></p>
+</aside>

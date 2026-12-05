@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="workspace-base" content="">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Explore the transcriptions, glyphs, words, and facsimiles of the Voynich manuscript.">
+  <title>The Voynich manuscript</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/lab.css">
+  <script src="/assets/transcription-glyphs.js" defer></script>
+  <script src="/assets/lab.js" defer></script>
+  <!-- feature-assets -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Manuscript home"><img src="/assets/icon.svg" alt="" width="38" height="38"></a>
+      <nav aria-label="Workspace">
+        <a href="/" data-route="/">Corpus</a>
+        <a href="/facsimiles" data-route="/facsimiles">Manuscript</a>
+        <a href="/graph" data-route="/graph">Graphs</a>
+        <a href="/compose" data-route="/compose">Composer</a>
+        <a href="/convert" data-route="/convert">Convert</a>
+        <a href="/languages" data-route="/languages">Language Research</a>
+        <a href="/guide" data-route="/guide">Guide</a>
+      </nav>
+      <div class="header-controls">
+        <button class="glyph-switch" id="eva-glyph-switch" type="button" aria-pressed="true">Voynichese glyphs</button>
+        <button class="theme icon-button" id="theme-switch" type="button" aria-label="Switch color theme"><span aria-hidden="true">◐</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- language-picker -->
+    <section id="corpus" data-view="/">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Beinecke MS 408</p>
+          <h1>The Voynich<br>manuscript</h1>
+          <p>Explore folios, transcriptions, and frequencies.</p>
+          <a class="button primary" href="#rankings">Explore frequencies <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="/facsimiles">Browse facsimiles <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="hero-image" id="hero-figure">
+          <img alt="Botanical drawing and Voynich script on a manuscript folio" id="hero-photo" fetchpriority="high">
+          <figcaption id="hero-caption"></figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap workspace" id="rankings">
+        <section class="section-head">
+          <div><p class="eyebrow">Transcription index</p><h2>Corpus explorer</h2></div>
+          <a class="text-link" href="/guide#counting">Counting rules <span aria-hidden="true">↗</span></a>
+        </section>
+        <noscript><p class="notice">Use JavaScript or query SQLite directly.</p></noscript>
+        <p class="notice" id="catalog-status" role="status" hidden></p>
+        <div class="corpus-grid">
+          <aside class="panel datasets">
+            <h3>Source edition</h3>
+            <label for="alphabet">Glyph system</label>
+            <select id="alphabet"></select>
+            <label for="edition">Transcription</label>
+            <select id="edition"></select>
+            <dl class="summary" id="edition-summary"></dl>
+            <div class="source-links" id="source-links"></div>
+          </aside>
+
+          <article class="panel frequency">
+            <div class="rank-tools">
+              <div class="segmented" id="kind" role="group" aria-label="Frequency type">
+                <button type="button" data-kind="words" aria-pressed="true">Words</button>
+                <button type="button" data-kind="glyphs" aria-pressed="false">Glyphs</button>
+                <button type="button" data-kind="characters" aria-pressed="false" title="Unsegmented transcription characters">Characters</button>
+              </div>
+              <label class="search"><span class="sr-only">Filter ranks</span><span aria-hidden="true">⌕</span><input id="rank-query" type="search" placeholder="Filter ranks" autocomplete="off"></label>
+            </div>
+            <p class="table-note" id="ranking-note"></p>
+            <div class="table-scroll">
+              <table class="rank-table">
+                <caption class="sr-only">Frequency rankings for the selected transcription</caption>
+                <thead><tr><th scope="col">Rank</th><th scope="col" id="rank-value-label">Word</th><th scope="col">Occurrences</th></tr></thead>
+                <tbody id="rank-rows"></tbody>
+              </table>
+            </div>
+            <div class="rank-footer">
+              <p id="rank-status" role="status"></p>
+              <div class="pager" aria-label="Frequency pages">
+                <button type="button" id="rank-prev" class="icon-button" aria-label="Previous ranks">←</button>
+                <button type="button" id="rank-next" class="icon-button" aria-label="Next ranks">→</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <section class="panel concordance" id="concordance" hidden>
+          <div class="section-head">
+            <div><p class="eyebrow">Selected word</p><h3 id="concordance-word" tabindex="-1"></h3></div>
+            <div class="concordance-actions"><a class="text-link" href="/graph" id="graph-word-link">Graph word <span aria-hidden="true">↗</span></a><a class="text-link" href="/compose" id="compose-word">Use in composer <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <p id="concordance-status" role="status"></p>
+          <ol class="loci" id="concordance-rows"></ol>
+          <button class="button secondary" id="concordance-more" type="button" hidden>Show more occurrences</button>
+        </section>
+      </div>
+    </section>
+
+    <section class="wrap workspace subpage" id="composer" data-view="/compose" hidden>
+      <div class="page-head">
+        <p class="eyebrow">Basic EVA</p>
+        <h1>Voynich composer</h1>
+        <p>Write EVA or build from attested neighbors.</p>
+      </div>
+      <div class="compose-grid">
+        <section class="panel board">
+          <div class="section-head"><div><h2>Write in EVA</h2></div><button class="button secondary small" id="clear" type="button">Clear</button></div>
+          <label for="eva-text">Transliteration</label>
+          <textarea id="eva-text" rows="3" maxlength="4000" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="daiin ol chedy" aria-describedby="keyboard-instructions"></textarea>
+          <p class="keyboard-instructions" id="keyboard-instructions">Type EVA or tap a glyph.</p>
+          <div class="keys" id="eva-keys" role="group" aria-label="QWERTY EVA keyboard"></div>
+          <div class="keyboard-actions">
+            <button type="button" class="button secondary space" data-edit="space">Space</button>
+            <button type="button" class="button secondary" data-edit="backspace" aria-label="Delete previous glyph">⌫</button>
+          </div>
+          <div id="quick-word-row" hidden>
+            <h3>Common words</h3>
+            <div id="quick-words"></div>
+          </div>
+          <div class="preview eva-preview-block">
+            <h3>Script preview</h3>
+            <p class="eva-render eva-companion" id="eva-preview" aria-hidden="true" hidden></p>
+            <p id="preview-empty" class="muted">No text yet.</p>
+          </div>
+          <div class="parsed">
+            <div class="section-head"><h3>Parser</h3><p id="parse-status" role="status"></p></div>
+            <ul id="parse-results"></ul>
+          </div>
+        </section>
+
+        <section class="panel generator">
+          <div class="section-head"><h2>Build from context</h2></div>
+          <p>Start with a word found in ZL3b.</p>
+          <form id="generate-form">
+            <label for="anchor">Starting word</label>
+            <input id="anchor" name="word" value="daiin" maxlength="120" required spellcheck="false" autocapitalize="off" autocomplete="off">
+            <div class="two-fields">
+              <div><label for="before">Words before</label><input type="number" name="before" id="before" value="3" min="0" max="30" required></div>
+              <div><label for="after">Words after</label><input type="number" name="after" id="after" value="3" min="0" max="30" required></div>
+            </div>
+            <div class="two-fields">
+              <div><label for="exclude">Exclude folio <span class="muted">(optional)</span></label><input name="exclude" id="exclude" maxlength="20" placeholder="f1r"></div>
+              <div><label for="seed">Random seed <span class="muted">(optional)</span></label><input name="seed" id="seed" type="number" step="1" placeholder="42"></div>
+            </div>
+            <button class="button primary" type="submit">Build phrase <span aria-hidden="true">→</span></button>
+          </form>
+          <p id="generator-status" role="status"></p>
+          <div id="generated" hidden>
+            <div class="generated-output">
+              <div class="generated-phrase"><p class="transliterated" id="generated-text"></p>
+                <p class="eva-render eva-companion" id="generated-script" aria-hidden="true" hidden></p></div>
+              <button type="button" class="button secondary small" id="use-generated">Put in editor</button>
+            </div>
+            <div class="nearby">
+              <div><h3>Before the anchor</h3><ul id="left-context"></ul></div>
+              <div><h3>After the anchor</h3><ul id="right-context"></ul></div>
+            </div>
+            <h3>Evidence for each step</h3>
+            <ol id="trace"></ol>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="wrap workspace subpage" id="facsimiles" data-view="/facsimiles" hidden>
+      <div class="page-head manuscript-head">
+        <div>
+          <p class="eyebrow">Beinecke Rare Book &amp; Manuscript Library</p>
+          <h1>Manuscript facsimiles</h1>
+          <p>Browse all 213 Yale scans.</p>
+        </div>
+        <a class="text-link" href="https://collections.library.yale.edu/catalog/2002046" target="_blank" rel="noopener">Yale catalog <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <section class="panel folio-view" id="folio-view" aria-labelledby="folio-title" hidden>
+        <div class="viewer-toolbar">
+          <div><p class="eyebrow" id="folio-index"></p><h2 id="folio-title" tabindex="-1"></h2></div>
+          <div class="viewer-actions">
+            <div class="pager" aria-label="Facsimile order">
+              <button type="button" id="folio-prev" class="icon-button" aria-label="Previous scan">←</button>
+              <button type="button" id="folio-next" class="icon-button" aria-label="Next scan">→</button>
+            </div>
+            <button type="button" class="button secondary small" id="close-folio">Close viewer</button>
+          </div>
+        </div>
+        <div class="scan-body" id="scan-body">
+          <div id="scan-stage" class="scan-stage"><img id="folio-image" alt=""></div>
+          <p class="scan-message" id="folio-error" role="status" hidden>Image unavailable. Try the Yale record.</p>
+        </div>
+        <div class="viewer-toolbar viewer-bottom">
+          <div class="zoom">
+            <label for="zoom">Zoom</label><input id="zoom" type="range" min="100" max="400" step="25" value="100"><output id="zoom-value" for="zoom">100%</output>
+          </div>
+          <div class="viewer-actions">
+            <button type="button" id="load-full" class="button secondary small">Load original in viewer</button>
+            <a id="open-full" class="text-link" target="_blank" rel="noopener">Open original <span aria-hidden="true">↗</span></a>
+            <a id="open-source" class="text-link" target="_blank" rel="noopener">Yale record <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <!-- viewer-tools -->
+      </section>
+
+      <section class="facsimile-list" aria-label="All scans">
+        <div class="section-head">
+          <div><h2>All scans</h2><p id="folio-status" role="status"></p></div>
+          <label class="search"><span class="sr-only">Find a folio</span><span aria-hidden="true">⌕</span><input type="search" id="folio-query" placeholder="Find a folio" autocomplete="off"></label>
+        </div>
+        <div id="folio-grid" class="folio-grid"></div>
+      </section>
+    </section>
+
+    <section class="wrap workspace subpage" id="guide" data-view="/guide" hidden>
+      <div class="page-head">
+        <p class="eyebrow">Reference</p>
+        <h1>Using the workspace</h1>
+        <p>Sources, counts, and tools.</p>
+      </div>
+      <div class="guide-layout">
+        <nav class="panel guide-nav" aria-label="Guide contents">
+          <a href="#notation">Read the notation</a>
+          <a href="#counting">How frequencies work</a>
+          <a href="#sqlite">Work with SQLite</a>
+          <a href="#writing">Write and parse</a>
+          <a href="#generation">Generate from context</a>
+          <a href="#exploration">Explore the manuscript</a>
+          <a href="#materials">External research</a>
+        </nav>
+        <div class="panel guide-text">
+          <section id="notation">
+            <h2>Read the notation</h2>
+            <p><code>f1r.4,+P0</code> identifies a text item, or <strong>locus</strong>.</p>
+            <ul class="guide-links">
+              <li><code>f1r</code> is folio 1, front (<em>recto</em>). <code>v</code> means back (<em>verso</em>), and a trailing digit marks a foldout panel.</li>
+              <li><code>.4</code> is the item’s sequence number on that page.</li>
+              <li><code>+</code> means generally below the previous item. <code>=</code> means on the same line across a gap. <code>@</code> marks the first item or an unrelated or hard-to-describe position.</li>
+              <li><code>P0</code> means ordinary left-aligned paragraph text. <code>Ls</code> marks a star label. A suffix like <code>;H</code> identifies a transcriber in parallel readings.</li>
+            </ul>
+            <p><strong>EVA</strong> (Extensible Voynich Alphabet) uses Latin letters to label glyph shapes. An <strong>edition</strong> is a version of a transcription, such as Zandbergen–Landini <code>ZL3b</code> or Takahashi <code>IT2a</code>. <a href="https://www.voynich.nu/transcr.html">Transliteration register</a></p>
+            <p><strong>Currier A and B</strong> group text by statistical patterns. IVTFF records them as <code>$L=A</code> or <code>$L=B</code>. <a href="https://voynich.nu/extra/img/curr_main.pdf#page=3">Currier’s paper</a></p>
+            <p><strong>IVTFF</strong> (Intermediate Voynich MS Transliteration File Format) records text, addresses, and notes.</p>
+            <ul class="guide-links">
+              <li><code>.</code> marks a word gap and <code>,</code> an uncertain gap. <code>&lt;-&gt;</code> and <code>&lt;~&gt;</code> mark gaps interrupted by a drawing.</li>
+              <li><code>?</code> means one unreadable character and <code>???</code> an unknown number. <span class="eva-pair"><code>[s:r]</code><span class="eva-glyph eva-companion" data-eva-text="s r" aria-hidden="true"></span></span> gives alternatives, most likely first.</li>
+              <li><span class="eva-pair"><code>{ck}</code><span class="eva-glyph eva-companion" data-eva-text="ck" aria-hidden="true"></span></span> marks joined characters. <span class="eva-pair"><code>@194;</code><span class="eva-glyph eva-companion" data-voynich-reading="@194;" aria-hidden="true"></span></span> encodes an extended character.</li>
+              <li><code>&lt;%&gt;</code> and <code>&lt;$&gt;</code> mark paragraph boundaries. <code>&lt;!…&gt;</code> is a transcriber’s note.</li>
+            </ul>
+            <p><a href="https://www.voynich.nu/software/ivtt/IVTFF_format.pdf#page=20">IVTFF specification, §§ 6.4–6.7</a></p>
+          </section>
+          <section id="counting">
+            <h2>How frequencies work</h2>
+            <p>Choose a system and edition. EVA counts <span class="eva-pair"><code>ch</code><span class="eva-glyph eva-companion" data-eva-text="ch" aria-hidden="true"></span></span> as one glyph and two characters.</p>
+            <p><strong>Voynichese glyphs</strong> shows the handwriting beside each notation. Cuva and AAA show representative forms. <code>⋯</code> marks an unavailable glyph. <a href="/facsimiles?folio=f68r2&amp;locus=f68r2.31%2C%40Cc">Unreadable signs on f68r2</a> · <a href="/docs/voynich-font-license">Font license</a></p>
+            <p>A token is one occurrence of a word or glyph. Equal counts share ranks. Defaults join uncertain gaps and skip unreadable words.</p>
+            <p>Filters preserve ranks. Select a word for its concordance.</p>
+          </section>
+          <section id="sqlite">
+            <h2>Work with SQLite</h2>
+            <p>Download a database from Corpus and query it with <code>sqlite3</code>.</p>
+            <pre><code>SELECT rank, value, count
+FROM frequency
+WHERE edition = 'ZL3b' AND kind = 'words'
+ORDER BY rank, value
+LIMIT 20;</code></pre>
+            <p><a href="/docs/database" target="_blank" rel="noopener">Schema and audit</a></p>
+          </section>
+          <section id="writing">
+            <h2>Write and parse</h2>
+            <p>Type Basic EVA. Separate words with spaces, periods, or line breaks. The parser shows glyphs and attestations.</p>
+          </section>
+          <section id="generation">
+            <h2>Generate from context</h2>
+            <p>Choose a starting word and length. Exclude a folio or set a repeatable seed.</p>
+            <p>Links show attested pairs or triples. The parser checks the result.</p>
+          </section>
+          <section id="exploration">
+            <h2>Explore the manuscript</h2>
+            <p>Select a scan word to copy, graph, or compare it.</p>
+            <ul class="guide-links">
+              <li><a href="/graph">Word graphs</a></li>
+              <li><a href="/convert">Conversion and parallel readings</a></li>
+              <li><a href="/download/transcription?format=txt" download>ZL3b text</a></li>
+              <li><a href="/download/transcription?format=ivtff" download>ZL3b IVTFF</a></li>
+              <li><a href="/languages">Language Research</a></li>
+            </ul>
+          </section>
+          <section id="materials">
+            <h2>External research</h2>
+            <p>Corpora, papers, and provenance.</p>
+            <ul class="guide-links">
+              <li><a href="/docs/EXTERNALRESEARCH" target="_blank" rel="noopener">Research inventory</a></li>
+              <li><a href="https://www.kreativekorp.com/software/fonts/voynich/" target="_blank" rel="noopener">Fairfax EVA HD by Rebecca Bettencourt</a></li>
+              <li><a href="https://voynich.nu/transcr.html" target="_blank" rel="noopener">René Zandbergen’s transliteration register</a></li>
+              <li><a href="https://voynich.nu/software/ivtt/IVTFF_format.pdf" target="_blank" rel="noopener">IVTFF format specification</a></li>
+              <li><a href="https://beinecke.library.yale.edu/beinecke/collections/beinecke-cipher-voynich-manuscript" target="_blank" rel="noopener">Beinecke Library research guide</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+    <!-- feature-view -->
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><span>Beinecke MS 408</span><p>Images from Yale’s Beinecke Library.</p><a href="/guide">Research &amp; methods</a></div>
+  </footer>
+</body>
+</html>

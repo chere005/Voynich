@@ -1,0 +1,10 @@
+Options -Indexes -MultiViews +SymLinksIfOwnerMatch
+DirectoryIndex workspace.cgi
+AddType font/ttf .ttf
+
+RewriteEngine On
+RewriteOptions AllowNoSlash
+RewriteCond %{REQUEST_URI} =/voynich
+RewriteRule ^.*$ https://seancheren.com/voynich/ [R=301,L]
+RewriteRule ^(assets/|facsimile/thumbnails/|docs/parsig-bundahishn\.pdf$|workspace\.cgi$) - [END]
+RewriteRule ^ workspace.cgi [END]

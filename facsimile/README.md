@@ -1,0 +1,9 @@
+# Facsimile provenance
+
+The 213 manifest canvases are the complete digital capture inventory for Beinecke MS 408. They include the front and back covers, flyleaves, folio faces, foldout panels, combined and alternate captures, and binding details. Yale repeats a few display labels. The workspace keeps every canvas in Yale order under its numeric identifier, including those repeated labels. [Yale digital catalog](https://collections.library.yale.edu/catalog/2002046) · [Original IIIF manifest](https://collections.library.yale.edu/manifests/2002046)
+
+The image credits in the workspace and NoteMind volume identify the Beinecke Rare Book and Manuscript Library, Yale University. `yale-2002046.json` is the preserved Yale source. `pages.json` is the derived image index with local thumbnails, official preview and full-size image links, and a per-canvas catalog link. [Yale reuse policy](https://www.library.yale.edu/policies/reuse)
+
+`corpus-map.json` extracts two fields from J. Simone’s Voynich Explorer data v1, decomposition 1.3.1. It gives the preferred Yale canvas for each of 227 IVTFF folio or panel IDs. These links cover 204 canvases. All 213 Yale canvases remain available in the gallery. Explorer credits Yale University Library, René Zandbergen and Gabriel Landini, Takeshi Takahashi, and Ryan Allen. [Voynich Explorer data](https://simoneresearch.com/research/voynich/explorer/data/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+`notepad-images.json` records the identifier, filename, pixel dimensions, size, and SHA-256 of every embedded JPEG. The `.wm` uses 1,800–2,048 pixels on the longer edge and displays the image at 520 or 680 CSS pixels. Larger foldouts retain their original proportions. The browser uses the embedded JPEGs for offline reading and requests the original scan through Yale IIIF when you choose full resolution.

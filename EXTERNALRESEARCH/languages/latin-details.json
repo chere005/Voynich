@@ -1,0 +1,48 @@
+{
+  "inventory": {
+    "title": "Latin scribal signs",
+    "note": "Unicode approximations of manuscript signs. Expansions can vary with context.",
+    "source": {
+      "title": "CREMMA Medii Aevi · abbreviation guide",
+      "url": "https://malamatenia.github.io/pdfs/cremma-medii-aevi.pdf#page=7"
+    },
+    "items": [
+      {"glyph": "⁊", "label": "et", "detail": "Tironian sign for ‘and’."},
+      {"glyph": "p̃", "label": "prae-", "detail": "A tilde above p marks the prefix."},
+      {"glyph": "ꝓ", "label": "pro", "detail": "A loop crosses the descender of p."},
+      {"glyph": "ħ", "label": "hoc", "detail": "A bar crosses the stem of h."},
+      {"glyph": "ꝯ", "label": "con- / cum", "detail": "A 9-like sign on the baseline."},
+      {"glyph": "ꝰ", "label": "-us", "detail": "A raised 9-like sign at a word ending."},
+      {"glyph": "ꝭ", "label": "-is", "detail": "A stroked r-shaped sign at a word ending."},
+      {"glyph": "≈", "label": "esse", "detail": "Two wavy strokes stand for ‘to be’."},
+      {"glyph": "÷", "label": "est / id est", "detail": "A bar between dots stands for ‘is’ or ‘that is’."}
+    ]
+  },
+  "context": [
+    {
+      "title": "Contractions preserve case",
+      "body": "DS, DI, and DO expand to Deus, Dei, and Deo. The surviving endings distinguish grammatical case.",
+      "source": {
+        "title": "University of Zurich · Ad fontes",
+        "url": "https://www.adfontes.uzh.ch/en/tutorium/schriften-lesen/abkuerzungen"
+      }
+    },
+    {
+      "title": "Scribal shapes vary",
+      "body": "CREMMA treats the reversed-c and 9-like forms of con or cum as two shapes of the same sign.",
+      "source": {
+        "title": "Clérice et al. · CREMMA transcription rules",
+        "url": "https://malamatenia.github.io/pdfs/cremma-medii-aevi.pdf#page=7"
+      }
+    }
+  ],
+  "manuscript": {
+    "title": "Pseudo-Apuleius, Herbal · fol. 5r",
+    "detail": "A 15th-century Northern Italian herbal in cursive Gothic bookhand.",
+    "alt": "A red-flowered plant painted above a block of brown Latin handwriting.",
+    "file": "latin.jpg",
+    "url": "https://wellcomecollection.org/works/mejce2xx",
+    "credit": "Wellcome Collection, MS.574, fol. 5r",
+    "license": "Public Domain Mark 1.0"
+  }
+}

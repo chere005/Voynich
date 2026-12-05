@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <path fill="currentColor" d="M16 31h20v4h-7l25 55 21-55h-8v-4h19v4h-6L54 99h-5L22 35h-6z"/>
+  <!-- The q glyph outline is from Rebecca Bettencourt’s Fairfax EVA HD (SIL OFL 1.1). -->
+  <path fill="currentColor" fill-rule="evenodd" transform="translate(4 1)" d="M85.94 33.00L89.53 33.00L89.53 42.33L104.00 42.33L104.00 46.07L89.53 46.07L89.53 75.00L85.80 75.00L85.80 46.07L76.00 46.07L76.00 42.94ZM85.80 42.33L85.80 38.46L81.93 42.33Z"/>
+</svg>

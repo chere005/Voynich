@@ -1,0 +1,540 @@
+[
+  {
+    "path": "corpora/ivtff/AAA_ZL3b.txt",
+    "url": "https://voynich.nu/extra/sta-aaa.html",
+    "terms": "CC0-1.0 original transliteration; project-derived with published conversion rules",
+    "derived_from": [
+      "corpora/ivtff/ZL3b.txt",
+      "specifications/bitfiles.zip:STA-aaa.bit"
+    ],
+    "bytes": 709428,
+    "sha256": "141c5e55d66401d6ee29e23d7de97f0c403482291075bced9ba30a9665592c72"
+  },
+  {
+    "path": "corpora/ivtff/CD2a-n.txt",
+    "url": "https://www.voynich.nu/data/CD2a-n.txt",
+    "terms": "CC0-1.0",
+    "bytes": 132833,
+    "sha256": "edc18e6de699c50d575925d4f469685ccbbe22c9755b9b8a3b002f83253cbde5"
+  },
+  {
+    "path": "corpora/ivtff/CD2a_0.txt",
+    "url": "https://www.voynich.nu/data/sta/CD2a_0.txt",
+    "terms": "CC0-1.0",
+    "bytes": 195359,
+    "sha256": "5c86a82bc99f5329c498aeb3009ee6ebfbe819ec435948e3b9503ce9101ef79d"
+  },
+  {
+    "path": "corpora/ivtff/CD2a_1.txt",
+    "url": "https://www.voynich.nu/data/sta/CD2a_1.txt",
+    "terms": "CC0-1.0",
+    "bytes": 195359,
+    "sha256": "10296646c1fb0ab35e2f985154776ccfac7acb30b61d7c5bef7ff6571aaa6c69"
+  },
+  {
+    "path": "corpora/ivtff/CUVA_ZL3b.txt",
+    "url": "https://voynich.nu/extra/sp_analysis.html#cuva",
+    "terms": "CC0-1.0 original transliteration; project-derived with published conversion rules",
+    "derived_from": [
+      "corpora/ivtff/ZL3b.txt",
+      "specifications/bitfiles.zip:STA-Eva_Bint.bit",
+      "specifications/bitfiles.zip:Eva-Cuva.bit",
+      "specifications/bitrans.c"
+    ],
+    "bytes": 318772,
+    "sha256": "b168930adc4d4fd7b663f58c4cbb3cd37ee23cf508b74ff7f49ec3bbefaa2fbc"
+  },
+  {
+    "path": "corpora/ivtff/FG2a-n.txt",
+    "url": "https://www.voynich.nu/data/FG2a-n.txt",
+    "terms": "CC0-1.0",
+    "bytes": 264787,
+    "sha256": "a1460a05ff610a406e62b4095a8f8e88c04653c1ef4aa5ad6428ddb1ac01fe06"
+  },
+  {
+    "path": "corpora/ivtff/FG2a.txt",
+    "url": "https://www.voynich.nu/data/sta/FG2a.txt",
+    "terms": "CC0-1.0",
+    "bytes": 393038,
+    "sha256": "3a66b0e9cd7b156191bfaf0b5a0a4efdaf019e8ee9e9364305bca4c12932fa4c"
+  },
+  {
+    "path": "corpora/ivtff/GC2a-n.txt",
+    "url": "https://www.voynich.nu/data/GC2a-n.txt",
+    "terms": "CC0-1.0",
+    "bytes": 314916,
+    "sha256": "b09570cb6c993bc2d87134d115e60a978650a8a6495483ddbb1f6005a586096f"
+  },
+  {
+    "path": "corpora/ivtff/GC2a_0.txt",
+    "url": "https://www.voynich.nu/data/sta/GC2a_0.txt",
+    "terms": "CC0-1.0",
+    "bytes": 468252,
+    "sha256": "b39cabbd9c8c8a098bfa9f76e0649291d17d77e1cb4fb0a3351ff7bdc832ace3"
+  },
+  {
+    "path": "corpora/ivtff/GC2a_1.txt",
+    "url": "https://www.voynich.nu/data/sta/GC2a_1.txt",
+    "terms": "CC0-1.0",
+    "bytes": 468252,
+    "sha256": "0c0d1eea4b5ab87f8a65fb7f4346864cd90758ad993812b4f2122b3899d4ac88"
+  },
+  {
+    "path": "corpora/ivtff/IT2a-n.txt",
+    "url": "https://www.voynich.nu/data/IT2a-n.txt",
+    "terms": "CC0-1.0",
+    "bytes": 342104,
+    "sha256": "7f27a8b0feed8f6de0a99900df6bf912dd1d295c38e5f830bac8b41c3f536fb5"
+  },
+  {
+    "path": "corpora/ivtff/IT2a.txt",
+    "url": "https://www.voynich.nu/data/sta/IT2a.txt",
+    "terms": "CC0-1.0",
+    "bytes": 460923,
+    "sha256": "215f2d05690828c00bd4ae00d6201df31050adcd81601343b142ae91b9dfeee4"
+  },
+  {
+    "path": "corpora/ivtff/Interlinear_slot_ivtff_1.5.txt",
+    "url": "https://raw.githubusercontent.com/mzattera/v4j/f3387f112402c3f724d1264aae24c69336c7daca/eclipse/io.github.mzattera.v4j/src/main/resources/Transcriptions/Interlinear_slot_ivtff_1.5.txt",
+    "terms": "Zattera v4j GPL-3.0 code; derived from freely reusable Stolfi interlinear",
+    "bytes": 2059809,
+    "sha256": "cecdb09277a2d0a80f284ee85c8a604ded63ca1181b4d11af153d71dfa581c59"
+  },
+  {
+    "path": "corpora/ivtff/LSI_ivtff_0d.txt",
+    "url": "https://www.voynich.nu/data/beta/LSI_ivtff_0d.txt",
+    "terms": "CC0-1.0",
+    "bytes": 1754295,
+    "sha256": "3f3f2af18cde10efe75c582f49b07b651c3397022fcbfa5854fecc424c121afa"
+  },
+  {
+    "path": "corpora/ivtff/RF1b-e.txt",
+    "url": "https://www.voynich.nu/data/RF1b-e.txt",
+    "terms": "CC0-1.0",
+    "bytes": 362373,
+    "sha256": "e7d3238e35743e06c63367a933909ec37b1e2de7ada3a1b449447eafa1918782"
+  },
+  {
+    "path": "corpora/ivtff/RF1b-er.txt",
+    "url": "https://www.voynich.nu/data/RF1b-er.txt",
+    "terms": "CC0-1.0",
+    "bytes": 343891,
+    "sha256": "eb857a1f353b18983fbc25b954e1bbce227a26d99cefabfda9206ff9b57644d2"
+  },
+  {
+    "path": "corpora/ivtff/RF1b.txt",
+    "url": "https://www.voynich.nu/data/sta/RF1b.txt",
+    "terms": "CC0-1.0",
+    "bytes": 463638,
+    "sha256": "81c331b7d8e76761e27d350c3b37ccfbe192848e6c8a227bcb5d40fb29259b17"
+  },
+  {
+    "path": "corpora/ivtff/VT0e-n.txt",
+    "url": "https://www.voynich.nu/data/VT0e-n.txt",
+    "terms": "CC0-1.0",
+    "bytes": 335205,
+    "sha256": "e13ba5e073cae54722bc095db8eb9a1aa9c7105f45a70f66a0aad236077f2426"
+  },
+  {
+    "path": "corpora/ivtff/VT0e.txt",
+    "url": "https://www.voynich.nu/data/sta/VT0e.txt",
+    "terms": "CC0-1.0",
+    "bytes": 453846,
+    "sha256": "9903667b8b1c3daa062cbd635bbf0b7ffc644ee92eb292a1f115b976049c3df1"
+  },
+  {
+    "path": "corpora/ivtff/ZL3b-n.txt",
+    "url": "https://www.voynich.nu/data/ZL3b-n.txt",
+    "terms": "CC0-1.0",
+    "bytes": 411671,
+    "sha256": "bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc"
+  },
+  {
+    "path": "corpora/ivtff/ZL3b.txt",
+    "url": "https://www.voynich.nu/data/sta/ZL3b.txt",
+    "terms": "CC0-1.0",
+    "bytes": 472861,
+    "sha256": "8438ba1c45f47fe1d06b5262cbcdf60ce69158a0edbd4dd802612896f3217e2a"
+  },
+  {
+    "path": "corpora/legacy/C-D_ivtff_0d.txt",
+    "url": "https://www.voynich.nu/data/previous/C-D_ivtff_0d.txt",
+    "terms": "CC0-1.0",
+    "bytes": 134530,
+    "sha256": "559c6c0486bb44a5dd25bff8b888aae53f47e93dd7a7ec214fd97f09fb3d3f5e"
+  },
+  {
+    "path": "corpora/legacy/CD_ivtff_1a.txt",
+    "url": "https://www.voynich.nu/data/previous/CD_ivtff_1a.txt",
+    "terms": "CC0-1.0",
+    "bytes": 132855,
+    "sha256": "248815de8027066a4984ef49c78fad865fc09aded7e3e03faa2638f1511d1fc9"
+  },
+  {
+    "path": "corpora/legacy/FG_ivtff_1e.txt",
+    "url": "https://www.voynich.nu/data/previous/FG_ivtff_1e.txt",
+    "terms": "CC0-1.0",
+    "bytes": 265576,
+    "sha256": "4dbbcd1f21d6cddf5f7acfeefc26a6f45b440b6219a30dbabc93f8d86f143202"
+  },
+  {
+    "path": "corpora/legacy/GC_ivtff_0c.txt",
+    "url": "https://www.voynich.nu/data/previous/GC_ivtff_0c.txt",
+    "terms": "CC0-1.0",
+    "bytes": 318525,
+    "sha256": "0784a85abbb64a5ac6cffa443a40191dfaaecca86a3d1cbcac2759c2c0051950"
+  },
+  {
+    "path": "corpora/legacy/GC_ivtff_1b.txt",
+    "url": "https://www.voynich.nu/data/previous/GC_ivtff_1b.txt",
+    "terms": "CC0-1.0",
+    "bytes": 315040,
+    "sha256": "f1b637f76ebca3276c47e65f4318beaa6c097e9510abf66176fd5c27f0543dd3"
+  },
+  {
+    "path": "corpora/legacy/IT_ivtff_0b.txt",
+    "url": "https://www.voynich.nu/data/previous/IT_ivtff_0b.txt",
+    "terms": "CC0-1.0",
+    "bytes": 342261,
+    "sha256": "369920a9bf06c1b13b4237c29eac138e80c7bc8b74b0ac29242d58d613c9f6c3"
+  },
+  {
+    "path": "corpora/legacy/IT_ivtff_1a.txt",
+    "url": "https://www.voynich.nu/data/previous/IT_ivtff_1a.txt",
+    "terms": "CC0-1.0",
+    "bytes": 344691,
+    "sha256": "db624a731114f26854bbfe3a59d40827fa8911be46d086b6c558d99e557241ee"
+  },
+  {
+    "path": "corpora/legacy/RF1a-n.txt",
+    "url": "https://www.voynich.nu/data/previous/RF1a-n.txt",
+    "terms": "CC0-1.0",
+    "bytes": 343977,
+    "sha256": "4aca4978d7e3c7ddb6401ecc558f35e6f5f84d1eda930b3ec89ee3a6958fa7b6"
+  },
+  {
+    "path": "corpora/legacy/TT_ivtff_v0a.txt",
+    "url": "https://www.voynich.nu/data/previous/TT_ivtff_v0a.txt",
+    "terms": "CC0-1.0",
+    "bytes": 352352,
+    "sha256": "a02d86597151d3fb62e61982008c9a324c4b39de74747796a912feaa7b45dd2e"
+  },
+  {
+    "path": "corpora/legacy/V4J_Interlinear_ivtff_1.5.txt",
+    "url": "https://raw.githubusercontent.com/mzattera/v4j/f3387f112402c3f724d1264aae24c69336c7daca/eclipse/io.github.mzattera.v4j/src/main/resources/Transcriptions/Interlinear_ivtff_1.5.txt",
+    "terms": "Zattera v4j GPL-3.0 code; derived from freely reusable Stolfi interlinear",
+    "bytes": 2339169,
+    "sha256": "345efcc4dcce2bde1adea37c2652292c813ef639020bc2172bf940877561419a"
+  },
+  {
+    "path": "corpora/legacy/ZL3a-n.txt",
+    "url": "https://www.voynich.nu/data/previous/ZL3a-n.txt",
+    "terms": "CC0-1.0",
+    "bytes": 411710,
+    "sha256": "56419297682d338ff1a0a17f5ae251e3ee3e2c5bf05a62db04c5385ef30b36a2"
+  },
+  {
+    "path": "corpora/legacy/ZL_ivtff_1b.txt",
+    "url": "https://www.voynich.nu/data/previous/ZL_ivtff_1b.txt",
+    "terms": "CC0-1.0",
+    "bytes": 424074,
+    "sha256": "dc431a67d0ee745c3776b3b5aa94a611cfd23b5be8eb3946acc5e0613a73dbb3"
+  },
+  {
+    "path": "corpora/legacy/ZL_ivtff_1c.txt",
+    "url": "https://www.voynich.nu/data/previous/ZL_ivtff_1c.txt",
+    "terms": "CC0-1.0",
+    "bytes": 426212,
+    "sha256": "ade34f94ecb3279abe84a7e931963d4d8d88a92faeb1518ef9ae409504264f2e"
+  },
+  {
+    "path": "corpora/legacy/ZL_ivtff_1r.txt",
+    "url": "https://www.voynich.nu/data/previous/ZL_ivtff_1r.txt",
+    "terms": "CC0-1.0",
+    "bytes": 420959,
+    "sha256": "1632f3269b8b79e813bd9904daf6589cf860b22fb88a9addb47e1dedde523467"
+  },
+  {
+    "path": "corpora/legacy/ZL_ivtff_2b.txt",
+    "url": "https://www.voynich.nu/data/previous/ZL_ivtff_2b.txt",
+    "terms": "CC0-1.0",
+    "bytes": 412645,
+    "sha256": "c7ffff9e1f3ecbec174e234c04f056b2bec14f8d722726c456f108e2c7060db5"
+  },
+  {
+    "path": "corpora/originals/FSG.txt",
+    "url": "https://www.voynich.nu/hist/reeds/FSG.txt",
+    "terms": "CC0-1.0",
+    "bytes": 219172,
+    "sha256": "657186f63f55be64b49f1b0dbd8429c24ca5d2b6a0bfa1720792cea938e75676"
+  },
+  {
+    "path": "corpora/originals/voyn_101.txt",
+    "url": "https://www.voynich.nu/data/voyn_101.txt",
+    "terms": "CC0-1.0",
+    "bytes": 248567,
+    "sha256": "f278a451d873c520f7ab509c4af12152698a1d3efd2353924e177a565c17ba7e"
+  },
+  {
+    "path": "corpora/originals/voynich_now.txt",
+    "url": "https://www.voynich.nu/hist/rand/voynich_now.txt",
+    "terms": "CC0-1.0",
+    "bytes": 164743,
+    "sha256": "d919262e625b106d3aaf23dde02aa9f06ea320c154aeda464fdaa87245732425"
+  },
+  {
+    "path": "corpora/originals/voynich_orig.txt",
+    "url": "https://www.voynich.nu/hist/rand/voynich_orig.txt",
+    "terms": "CC0-1.0",
+    "bytes": 100371,
+    "sha256": "5c9608ac55cc75c92711b717814637bfe9c4dafd6104962f7f56886f99dd9490"
+  },
+  {
+    "path": "datasets/allen-glyph-map.zip",
+    "url": "https://ryanallen.com/voynich/glyph-map/glyph-map.zip",
+    "terms": "CC-BY-4.0",
+    "bytes": 87500918,
+    "sha256": "d0b9bf0b7b12f2a62848a83b0c0127555a6d0f0e4b20728249f2d51c1908b02e"
+  },
+  {
+    "path": "datasets/simone-explorer-v1.zip",
+    "url": "https://simoneresearch.com/research/voynich/explorer/voynich-explorer-data-v1.zip",
+    "terms": "CC-BY-4.0",
+    "bytes": 5506398,
+    "sha256": "ab1a2a3d9d559a04412c9c694636c92eedcbcd67dcf467a6bf56312b5af59fc6"
+  },
+  {
+    "path": "datasets/simone-glyph-word-counts-v1.zip",
+    "url": "https://simoneresearch.com/media/voynich/voynich-glyph-word-counts-v1.zip",
+    "terms": "CC0-1.0",
+    "bytes": 4125705,
+    "sha256": "bf7974f6af4677250e33d1268db8d79473d1f833d5ed07167413153b22f3b8f6"
+  },
+  {
+    "path": "fonts/voynich-unicode.zip",
+    "url": "https://www.kreativekorp.com/swdownload/fonts/xlang/voynich.zip",
+    "terms": "SIL Open Font License 1.1 for package fonts",
+    "bytes": 1191917,
+    "sha256": "4733fb4aad771403ca6af451158adbc01f8815eba65b6716555efef2d73f5fa9"
+  },
+  {
+    "path": "languages/media/hebrew.jpg",
+    "url": "https://digital.blb-karlsruhe.de/i3f/v20/4779140/full/,1400/0/default.jpg",
+    "terms": "Public Domain Mark 1.0",
+    "bytes": 200559,
+    "sha256": "ac1bc78fb8bc2ff3521c4ade936349719ae37ec50a4b19cd1baac0440efafad4"
+  },
+  {
+    "path": "languages/media/italian.jpg",
+    "url": "https://content.staatsbibliothek-berlin.de/dc/685595633-0007/full/full/0/default.jpg",
+    "terms": "Public Domain Mark 1.0",
+    "bytes": 2834516,
+    "sha256": "1456d425d01d06a14d41a0e455f944568c9e7a460dbccc3e450dcdf1b26a6644"
+  },
+  {
+    "path": "languages/media/latin.jpg",
+    "url": "https://iiif.wellcomecollection.org/image/b18934894_ms_574_0017.JP2/full/!1200,1200/0/default.jpg",
+    "terms": "Public Domain Mark 1.0",
+    "bytes": 156569,
+    "sha256": "824193fefe43f6dc02876a00ff18cc00438f8ef70e651601594684d65f1d89d0"
+  },
+  {
+    "path": "papers/VOY2022/Preface.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/Preface.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 378350,
+    "sha256": "b52bb70eff896134ac4295224701e6d033ee7e4e35ae04fdb97979811289990a"
+  },
+  {
+    "path": "papers/VOY2022/ProgrammeCommittee.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/ProgrammeCommittee.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 645443,
+    "sha256": "8666922c15e300b5703249c10ed57a08fea888f66ce515227764013a54bc0992"
+  },
+  {
+    "path": "papers/VOY2022/keynote1.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/keynote1.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 2649659,
+    "sha256": "3e0d323808be37c9ec3c8b64fb55209841648da7a8b821a2f9739b9671e79b7c"
+  },
+  {
+    "path": "papers/VOY2022/keynote2.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/keynote2.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 14072730,
+    "sha256": "cd56145b65b802b2503151957cd9e1ecf0846e992212b6ce6210e0a84f6bc14a"
+  },
+  {
+    "path": "papers/VOY2022/paper1.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper1.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 1434500,
+    "sha256": "41570c3f372e0d37742ab57e975fce8e5ac5754e3db22183d32403d0c31287fe"
+  },
+  {
+    "path": "papers/VOY2022/paper10.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper10.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 784492,
+    "sha256": "2beddf7f4af6d7f49b083c5730605afe467505ef01c5f8516a3f0ca59da2edd0"
+  },
+  {
+    "path": "papers/VOY2022/paper12.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper12.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 1746717,
+    "sha256": "b2f8720bd7f1a695d7ed2700356b1a8e25aa93393582a6db4cf6b2f95134f152"
+  },
+  {
+    "path": "papers/VOY2022/paper13.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper13.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 702844,
+    "sha256": "759788866b3a47384dff4e273b46aa0759a88fe22a2a3a1e29ef8efecf114d68"
+  },
+  {
+    "path": "papers/VOY2022/paper14.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper14.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 481900,
+    "sha256": "e941593edcc8c252ac3cce92fd173fbb5349ebe70996d1822fbe87eed85d4fdb"
+  },
+  {
+    "path": "papers/VOY2022/paper15.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper15.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 1266145,
+    "sha256": "14b526d9ecf718f8e93ed08f76b5de53ee0297d1707faabfd43a053de1ba5bee"
+  },
+  {
+    "path": "papers/VOY2022/paper16.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper16.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 414352,
+    "sha256": "f3fc103e2c7a28e2932ce08cbaaf6891e6cba1f1df970b37363dd1329b3115b7"
+  },
+  {
+    "path": "papers/VOY2022/paper2.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper2.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 11770023,
+    "sha256": "d688ed8def0f58aeff6db6a74a4fed746332d14e953054e1e4440faedf7a27c9"
+  },
+  {
+    "path": "papers/VOY2022/paper3.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper3.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 484911,
+    "sha256": "a82807d037651c46eb269ffd9fae0ac4bce233e7c2cde1c81a3cab30e4ecd246"
+  },
+  {
+    "path": "papers/VOY2022/paper5.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper5.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 734038,
+    "sha256": "9a9420087fd66c2cbcdb79846d36cc2c39d9acacbd56993ef67427f67b29f1f8"
+  },
+  {
+    "path": "papers/VOY2022/paper6.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper6.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 1162420,
+    "sha256": "78b9dd91351086594ddcb7798f0edf502d35e58416b43e708138731bea655ae2"
+  },
+  {
+    "path": "papers/VOY2022/paper7.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper7.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 1211382,
+    "sha256": "092b6004ed14ed05496229698e8731fef366da1f4ae9904f7187a982f9c9743c"
+  },
+  {
+    "path": "papers/VOY2022/paper8.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper8.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 1073234,
+    "sha256": "b4b29e14d26d7079a0be232783adcbd93b12b2f6f59f17b16eb0853066d2b68f"
+  },
+  {
+    "path": "papers/VOY2022/paper9.pdf",
+    "url": "https://ceur-ws.org/Vol-3313/paper9.pdf",
+    "terms": "CC-BY-4.0",
+    "bytes": 1071021,
+    "sha256": "c98e651e208d0eac2e55925435d3f2a6fc884c7081d18fd274c829a8b4eab8f0"
+  },
+  {
+    "path": "papers/amancio-et-al-2013.pdf",
+    "url": "https://journals.plos.org/plosone/article/file?type=printable&id=10.1371/journal.pone.0067310",
+    "terms": "CC-BY",
+    "bytes": 499427,
+    "sha256": "03df749be24fe39e84714a02818c791bef53a7e34a1885ee99d369f98e563fc4"
+  },
+  {
+    "path": "papers/dimperio-elegant-enigma.pdf",
+    "url": "https://www.govinfo.gov/content/pkg/GOVPUB-D-PURL-gpo58694/pdf/GOVPUB-D-PURL-gpo58694.pdf",
+    "terms": "U.S. federal government publication",
+    "bytes": 32892602,
+    "sha256": "e357921308c1ba43e327378a47bec389f755f843b3ad26ec11bb48cc3d6e066a"
+  },
+  {
+    "path": "papers/layfield-davis-singulion-2026.txt",
+    "url": "https://doi.org/10.4000/16k0a",
+    "terms": "CC BY 4.0 on text-only extraction",
+    "derived_from": [
+      "https://ic.unicamp.br/~stolfi/EXPORT/papers/by-tag/papers/voynich/general/projects/voynich/docs/2026-layfield-davis-2331.pdf"
+    ],
+    "bytes": 62317,
+    "sha256": "6be17cee3d3d8ba0eac46aedc9cee6dd13ccb6644bd42255deedf4e5f13e39f2"
+  },
+  {
+    "path": "papers/matlach-et-al-symbol-roles-2022.pdf",
+    "url": "https://journals.plos.org/plosone/article/file?type=printable&id=10.1371/journal.pone.0260948",
+    "terms": "CC-BY",
+    "bytes": 4060184,
+    "sha256": "d4fd94df31e485422c88a07301cc2a6f92227858eadd484426aa9b6977172730"
+  },
+  {
+    "path": "papers/montemurro-zanette-2013.pdf",
+    "url": "https://journals.plos.org/plosone/article/file?type=printable&id=10.1371/journal.pone.0066344",
+    "terms": "CC-BY",
+    "bytes": 872062,
+    "sha256": "dd37cc94ffea0e8e21127b0272cc3b138995b196ea69972ef1583e43044b63fc"
+  },
+  {
+    "path": "specifications/SlotAlphabet.java",
+    "url": "https://raw.githubusercontent.com/mzattera/v4j/f3387f112402c3f724d1264aae24c69336c7daca/eclipse/io.github.mzattera.v4j/src/main/java/io/github/mzattera/v4j/text/alphabet/SlotAlphabet.java",
+    "terms": "GPL-3.0",
+    "bytes": 17661,
+    "sha256": "27042a6e396afc357fa9d121f9e6e995c0f50a74fa9128ac684d8dfe0663a9e1"
+  },
+  {
+    "path": "specifications/bitfiles.zip",
+    "url": "https://www.voynich.nu/software/bitrans/bitfiles.zip",
+    "terms": "Source reuse terms with attribution",
+    "bytes": 11323,
+    "sha256": "daad91f9341523f688629fe0dedce2164c3d597b302202c7c075a69668d09f5d"
+  },
+  {
+    "path": "specifications/bitrans.c",
+    "url": "https://www.voynich.nu/software/bitrans/bitrans.c",
+    "terms": "Source reuse terms with attribution",
+    "bytes": 43334,
+    "sha256": "3ffc7e6c74078f9b395179aaf5daaae3c8dfbbfc2896d21162c8ff0354108e9a"
+  },
+  {
+    "path": "specifications/slot-code-license.txt",
+    "url": "https://raw.githubusercontent.com/mzattera/v4j/f3387f112402c3f724d1264aae24c69336c7daca/LICENSE",
+    "terms": "GPL-3.0",
+    "bytes": 35149,
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  {
+    "path": "specifications/slot-data-notice.txt",
+    "url": "https://raw.githubusercontent.com/mzattera/v4j/f3387f112402c3f724d1264aae24c69336c7daca/eclipse/io.github.mzattera.v4j/src/main/resources/Transcriptions/LICENSE",
+    "terms": "Zattera v4j data notice",
+    "bytes": 722,
+    "sha256": "8f89a4e35daf2a1bc1c4ed2fb350ba8374c9ce7764b42e7fb49a3e2757be7492"
+  }
+]

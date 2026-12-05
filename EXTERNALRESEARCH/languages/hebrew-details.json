@@ -1,0 +1,174 @@
+{
+  "inventory": {
+    "title": "Hebrew letter inventory",
+    "note": "22 letters and 5 final forms. The counts keep final forms distinct.",
+    "source": {
+      "title": "Unicode Hebrew code chart",
+      "url": "https://www.unicode.org/Public/17.0.0/charts/PDF/U0590.pdf"
+    },
+    "items": [
+      {
+        "glyph": "א",
+        "label": "Alef",
+        "detail": "U+05D0"
+      },
+      {
+        "glyph": "ב",
+        "label": "Bet",
+        "detail": "U+05D1"
+      },
+      {
+        "glyph": "ג",
+        "label": "Gimel",
+        "detail": "U+05D2"
+      },
+      {
+        "glyph": "ד",
+        "label": "Dalet",
+        "detail": "U+05D3"
+      },
+      {
+        "glyph": "ה",
+        "label": "He",
+        "detail": "U+05D4"
+      },
+      {
+        "glyph": "ו",
+        "label": "Vav",
+        "detail": "U+05D5"
+      },
+      {
+        "glyph": "ז",
+        "label": "Zayin",
+        "detail": "U+05D6"
+      },
+      {
+        "glyph": "ח",
+        "label": "Het",
+        "detail": "U+05D7"
+      },
+      {
+        "glyph": "ט",
+        "label": "Tet",
+        "detail": "U+05D8"
+      },
+      {
+        "glyph": "י",
+        "label": "Yod",
+        "detail": "U+05D9"
+      },
+      {
+        "glyph": "כ",
+        "label": "Kaf",
+        "detail": "U+05DB · final form ך"
+      },
+      {
+        "glyph": "ל",
+        "label": "Lamed",
+        "detail": "U+05DC"
+      },
+      {
+        "glyph": "מ",
+        "label": "Mem",
+        "detail": "U+05DE · final form ם"
+      },
+      {
+        "glyph": "נ",
+        "label": "Nun",
+        "detail": "U+05E0 · final form ן"
+      },
+      {
+        "glyph": "ס",
+        "label": "Samekh",
+        "detail": "U+05E1"
+      },
+      {
+        "glyph": "ע",
+        "label": "Ayin",
+        "detail": "U+05E2"
+      },
+      {
+        "glyph": "פ",
+        "label": "Pe",
+        "detail": "U+05E4 · final form ף"
+      },
+      {
+        "glyph": "צ",
+        "label": "Tsadi",
+        "detail": "U+05E6 · final form ץ"
+      },
+      {
+        "glyph": "ק",
+        "label": "Qof",
+        "detail": "U+05E7"
+      },
+      {
+        "glyph": "ר",
+        "label": "Resh",
+        "detail": "U+05E8"
+      },
+      {
+        "glyph": "ש",
+        "label": "Shin",
+        "detail": "U+05E9 · a dot distinguishes shin and sin"
+      },
+      {
+        "glyph": "ת",
+        "label": "Tav",
+        "detail": "U+05EA"
+      },
+      {
+        "glyph": "ך",
+        "label": "Final Kaf",
+        "detail": "U+05DA · final Kaf"
+      },
+      {
+        "glyph": "ם",
+        "label": "Final Mem",
+        "detail": "U+05DD · final Mem"
+      },
+      {
+        "glyph": "ן",
+        "label": "Final Nun",
+        "detail": "U+05DF · final Nun"
+      },
+      {
+        "glyph": "ף",
+        "label": "Final Pe",
+        "detail": "U+05E3 · final Pe"
+      },
+      {
+        "glyph": "ץ",
+        "label": "Final Tsadi",
+        "detail": "U+05E5 · final Tsadi"
+      }
+    ]
+  },
+  "context": [
+    {
+      "title": "Points and accents",
+      "body": "Niqqud adds vowels and pronunciation cues. Biblical accents mark chant and phrasing. The sample counts letters only.",
+      "source": {
+        "title": "Unicode Hebrew chapter",
+        "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/"
+      }
+    },
+    {
+      "title": "Anagram controls",
+      "body": "Reordering erases original letter positions. In the ten tested pages, Latin with vowels removed also scored highly on dictionary matches.",
+      "source": {
+        "title": "Hauer and Kondrak, Figure 6",
+        "url": "https://aclanthology.org/Q16-1006.pdf#page=11"
+      }
+    }
+  ],
+  "manuscript": {
+    "title": "Cod. Reuchlin 10, folio 123v",
+    "detail": "Deuteronomy 6:4–9 in a late 13th-century Hebrew prayer book.",
+    "alt": "Parchment folio with pointed Hebrew text and a large heading above the Shema prayer.",
+    "file": "hebrew.jpg",
+    "url": "https://digital.blb-karlsruhe.de/blbhs/content/pageview/4779140",
+    "credit": "Badische Landesbibliothek Karlsruhe",
+    "license": "Public Domain Mark 1.0"
+  }
+}

@@ -1,0 +1,1441 @@
+{
+  "inventory": {
+    "inscriptional": [
+      {
+        "label": "Aleph",
+        "codepoint": "U+10B60",
+        "glyph": "𐭠"
+      },
+      {
+        "label": "Beth",
+        "codepoint": "U+10B61",
+        "glyph": "𐭡"
+      },
+      {
+        "label": "Gimel",
+        "codepoint": "U+10B62",
+        "glyph": "𐭢"
+      },
+      {
+        "label": "Daleth",
+        "codepoint": "U+10B63",
+        "glyph": "𐭣"
+      },
+      {
+        "label": "He",
+        "codepoint": "U+10B64",
+        "glyph": "𐭤"
+      },
+      {
+        "label": "Waw–Ayin–Resh",
+        "codepoint": "U+10B65",
+        "glyph": "𐭥"
+      },
+      {
+        "label": "Zayin",
+        "codepoint": "U+10B66",
+        "glyph": "𐭦"
+      },
+      {
+        "label": "Heth",
+        "codepoint": "U+10B67",
+        "glyph": "𐭧"
+      },
+      {
+        "label": "Teth",
+        "codepoint": "U+10B68",
+        "glyph": "𐭨"
+      },
+      {
+        "label": "Yodh",
+        "codepoint": "U+10B69",
+        "glyph": "𐭩"
+      },
+      {
+        "label": "Kaph",
+        "codepoint": "U+10B6A",
+        "glyph": "𐭪"
+      },
+      {
+        "label": "Lamedh",
+        "codepoint": "U+10B6B",
+        "glyph": "𐭫"
+      },
+      {
+        "label": "Mem–Qoph",
+        "codepoint": "U+10B6C",
+        "glyph": "𐭬"
+      },
+      {
+        "label": "Nun",
+        "codepoint": "U+10B6D",
+        "glyph": "𐭭"
+      },
+      {
+        "label": "Samekh",
+        "codepoint": "U+10B6E",
+        "glyph": "𐭮"
+      },
+      {
+        "label": "Pe",
+        "codepoint": "U+10B6F",
+        "glyph": "𐭯"
+      },
+      {
+        "label": "Sadhe",
+        "codepoint": "U+10B70",
+        "glyph": "𐭰"
+      },
+      {
+        "label": "Shin",
+        "codepoint": "U+10B71",
+        "glyph": "𐭱"
+      },
+      {
+        "label": "Taw",
+        "codepoint": "U+10B72",
+        "glyph": "𐭲"
+      }
+    ],
+    "psalter": [
+      {
+        "label": "Aleph",
+        "codepoint": "U+10B80",
+        "glyph": "𐮀"
+      },
+      {
+        "label": "Beth",
+        "codepoint": "U+10B81",
+        "glyph": "𐮁"
+      },
+      {
+        "label": "Gimel",
+        "codepoint": "U+10B82",
+        "glyph": "𐮂"
+      },
+      {
+        "label": "Daleth",
+        "codepoint": "U+10B83",
+        "glyph": "𐮃"
+      },
+      {
+        "label": "He",
+        "codepoint": "U+10B84",
+        "glyph": "𐮄"
+      },
+      {
+        "label": "Waw–Ayin–Resh",
+        "codepoint": "U+10B85",
+        "glyph": "𐮅"
+      },
+      {
+        "label": "Zayin",
+        "codepoint": "U+10B86",
+        "glyph": "𐮆"
+      },
+      {
+        "label": "Heth",
+        "codepoint": "U+10B87",
+        "glyph": "𐮇"
+      },
+      {
+        "label": "Yodh",
+        "codepoint": "U+10B88",
+        "glyph": "𐮈"
+      },
+      {
+        "label": "Kaph",
+        "codepoint": "U+10B89",
+        "glyph": "𐮉"
+      },
+      {
+        "label": "Lamedh",
+        "codepoint": "U+10B8A",
+        "glyph": "𐮊"
+      },
+      {
+        "label": "Mem–Qoph",
+        "codepoint": "U+10B8B",
+        "glyph": "𐮋"
+      },
+      {
+        "label": "Nun",
+        "codepoint": "U+10B8C",
+        "glyph": "𐮌"
+      },
+      {
+        "label": "Samekh",
+        "codepoint": "U+10B8D",
+        "glyph": "𐮍"
+      },
+      {
+        "label": "Pe",
+        "codepoint": "U+10B8E",
+        "glyph": "𐮎"
+      },
+      {
+        "label": "Sadhe",
+        "codepoint": "U+10B8F",
+        "glyph": "𐮏"
+      },
+      {
+        "label": "Shin",
+        "codepoint": "U+10B90",
+        "glyph": "𐮐"
+      },
+      {
+        "label": "Taw",
+        "codepoint": "U+10B91",
+        "glyph": "𐮑"
+      }
+    ],
+    "book": [
+      {
+        "label": "Aleph–heth",
+        "detail": "One graphic family can represent historical aleph and heth.",
+        "index": 0
+      },
+      {
+        "label": "Beth",
+        "detail": "One of the comparatively distinct letter forms.",
+        "index": 1
+      },
+      {
+        "label": "Gimel–daleth–yodh",
+        "detail": "A merged graphic family. The figure shows two forms.",
+        "index": 2
+      },
+      {
+        "label": "Waw–ayin–nun–resh",
+        "detail": "A merged family represented by a short stroke.",
+        "index": 3
+      },
+      {
+        "label": "Zayin",
+        "detail": "A relatively distinctive form, with contextual variation in the proposal.",
+        "index": 4
+      },
+      {
+        "label": "Kaph",
+        "detail": "The figure shows alternate forms.",
+        "index": 5
+      },
+      {
+        "label": "Lamedh",
+        "detail": "The figure shows alternate forms.",
+        "index": 6
+      },
+      {
+        "label": "Mem–qoph",
+        "detail": "An older letter distinction has merged in the written form.",
+        "index": 7
+      },
+      {
+        "label": "Samekh",
+        "detail": "The figure shows alternate forms.",
+        "index": 8
+      },
+      {
+        "label": "Pe",
+        "detail": "English transliteration conventions distinguish the sign name from its readings.",
+        "index": 9
+      },
+      {
+        "label": "Sadhe",
+        "detail": "The appearance may overlap with other signs in certain joining contexts.",
+        "index": 10
+      },
+      {
+        "label": "Shin",
+        "detail": "Listed here as one conventional letter category.",
+        "index": 11
+      },
+      {
+        "label": "Taw",
+        "detail": "Listed here as one conventional letter category.",
+        "index": 12
+      },
+      {
+        "label": "Heterogram form E",
+        "detail": "The source labels this a form used in heterograms.",
+        "index": 13
+      }
+    ],
+    "eva": [
+      {
+        "label": "'",
+        "glyph": "'",
+        "count": 95
+      },
+      {
+        "label": "a",
+        "glyph": "a",
+        "count": 14703
+      },
+      {
+        "label": "b",
+        "glyph": "b",
+        "count": 15
+      },
+      {
+        "label": "c",
+        "glyph": "c",
+        "count": 138
+      },
+      {
+        "label": "d",
+        "glyph": "d",
+        "count": 13134
+      },
+      {
+        "label": "e",
+        "glyph": "e",
+        "count": 20310
+      },
+      {
+        "label": "f",
+        "glyph": "f",
+        "count": 426
+      },
+      {
+        "label": "g",
+        "glyph": "g",
+        "count": 150
+      },
+      {
+        "label": "h",
+        "glyph": "h",
+        "count": 238
+      },
+      {
+        "label": "i",
+        "glyph": "i",
+        "count": 11883
+      },
+      {
+        "label": "j",
+        "glyph": "j",
+        "count": 13
+      },
+      {
+        "label": "k",
+        "glyph": "k",
+        "count": 10150
+      },
+      {
+        "label": "l",
+        "glyph": "l",
+        "count": 10604
+      },
+      {
+        "label": "m",
+        "glyph": "m",
+        "count": 1064
+      },
+      {
+        "label": "n",
+        "glyph": "n",
+        "count": 6152
+      },
+      {
+        "label": "o",
+        "glyph": "o",
+        "count": 25473
+      },
+      {
+        "label": "p",
+        "glyph": "p",
+        "count": 1453
+      },
+      {
+        "label": "q",
+        "glyph": "q",
+        "count": 5416
+      },
+      {
+        "label": "r",
+        "glyph": "r",
+        "count": 7544
+      },
+      {
+        "label": "s",
+        "glyph": "s",
+        "count": 2794
+      },
+      {
+        "label": "t",
+        "glyph": "t",
+        "count": 6044
+      },
+      {
+        "label": "u",
+        "glyph": "u",
+        "count": 8
+      },
+      {
+        "label": "v",
+        "glyph": "v",
+        "count": 11
+      },
+      {
+        "label": "x",
+        "glyph": "x",
+        "count": 40
+      },
+      {
+        "label": "y",
+        "glyph": "y",
+        "count": 17822
+      },
+      {
+        "label": "z",
+        "glyph": "z",
+        "count": 9
+      },
+      {
+        "label": "cfh",
+        "glyph": "cfh",
+        "count": 74
+      },
+      {
+        "label": "ckh",
+        "glyph": "ckh",
+        "count": 897
+      },
+      {
+        "label": "cph",
+        "glyph": "cph",
+        "count": 211
+      },
+      {
+        "label": "cth",
+        "glyph": "cth",
+        "count": 917
+      },
+      {
+        "label": "ch",
+        "glyph": "ch",
+        "count": 11018
+      },
+      {
+        "label": "sh",
+        "glyph": "sh",
+        "count": 4517
+      }
+    ]
+  },
+  "metrics": {
+    "zl3b": {
+      "label": "ZL3b · whole transcription",
+      "readable": 36128,
+      "basic": 35972,
+      "all_units": 173323,
+      "glyphs": {
+        "'": {
+          "initial": 0,
+          "interior": 87,
+          "final": 8,
+          "standalone": 0
+        },
+        "a": {
+          "initial": 1574,
+          "interior": 13068,
+          "final": 58,
+          "standalone": 3
+        },
+        "b": {
+          "initial": 0,
+          "interior": 1,
+          "final": 14,
+          "standalone": 0
+        },
+        "c": {
+          "initial": 64,
+          "interior": 68,
+          "final": 1,
+          "standalone": 5
+        },
+        "d": {
+          "initial": 3333,
+          "interior": 9210,
+          "final": 557,
+          "standalone": 34
+        },
+        "e": {
+          "initial": 103,
+          "interior": 20120,
+          "final": 82,
+          "standalone": 5
+        },
+        "f": {
+          "initial": 105,
+          "interior": 296,
+          "final": 16,
+          "standalone": 9
+        },
+        "g": {
+          "initial": 1,
+          "interior": 11,
+          "final": 129,
+          "standalone": 9
+        },
+        "h": {
+          "initial": 0,
+          "interior": 235,
+          "final": 3,
+          "standalone": 0
+        },
+        "i": {
+          "initial": 13,
+          "interior": 11860,
+          "final": 10,
+          "standalone": 0
+        },
+        "j": {
+          "initial": 1,
+          "interior": 8,
+          "final": 4,
+          "standalone": 0
+        },
+        "k": {
+          "initial": 915,
+          "interior": 9166,
+          "final": 57,
+          "standalone": 12
+        },
+        "l": {
+          "initial": 1227,
+          "interior": 4130,
+          "final": 5191,
+          "standalone": 56
+        },
+        "m": {
+          "initial": 1,
+          "interior": 53,
+          "final": 1002,
+          "standalone": 8
+        },
+        "n": {
+          "initial": 0,
+          "interior": 196,
+          "final": 5953,
+          "standalone": 3
+        },
+        "o": {
+          "initial": 8503,
+          "interior": 16053,
+          "final": 840,
+          "standalone": 77
+        },
+        "p": {
+          "initial": 511,
+          "interior": 913,
+          "final": 24,
+          "standalone": 5
+        },
+        "q": {
+          "initial": 5323,
+          "interior": 92,
+          "final": 0,
+          "standalone": 1
+        },
+        "r": {
+          "initial": 354,
+          "interior": 1926,
+          "final": 5176,
+          "standalone": 88
+        },
+        "s": {
+          "initial": 1065,
+          "interior": 506,
+          "final": 1017,
+          "standalone": 206
+        },
+        "t": {
+          "initial": 897,
+          "interior": 5093,
+          "final": 47,
+          "standalone": 7
+        },
+        "u": {
+          "initial": 0,
+          "interior": 0,
+          "final": 8,
+          "standalone": 0
+        },
+        "v": {
+          "initial": 4,
+          "interior": 0,
+          "final": 0,
+          "standalone": 7
+        },
+        "x": {
+          "initial": 8,
+          "interior": 15,
+          "final": 7,
+          "standalone": 10
+        },
+        "y": {
+          "initial": 1759,
+          "interior": 898,
+          "final": 15068,
+          "standalone": 97
+        },
+        "z": {
+          "initial": 2,
+          "interior": 6,
+          "final": 1,
+          "standalone": 0
+        },
+        "cfh": {
+          "initial": 31,
+          "interior": 43,
+          "final": 0,
+          "standalone": 0
+        },
+        "ckh": {
+          "initial": 170,
+          "interior": 723,
+          "final": 4,
+          "standalone": 0
+        },
+        "cph": {
+          "initial": 123,
+          "interior": 88,
+          "final": 0,
+          "standalone": 0
+        },
+        "cth": {
+          "initial": 465,
+          "interior": 444,
+          "final": 6,
+          "standalone": 2
+        },
+        "ch": {
+          "initial": 5751,
+          "interior": 5250,
+          "final": 13,
+          "standalone": 4
+        },
+        "sh": {
+          "initial": 3009,
+          "interior": 1480,
+          "final": 16,
+          "standalone": 12
+        }
+      }
+    },
+    "it2a": {
+      "label": "IT2a · whole transcription",
+      "readable": 37759,
+      "basic": 37759,
+      "all_units": 171250,
+      "glyphs": {
+        "'": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "a": {
+          "initial": 1956,
+          "interior": 12205,
+          "final": 87,
+          "standalone": 3
+        },
+        "b": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "c": {
+          "initial": 73,
+          "interior": 72,
+          "final": 2,
+          "standalone": 7
+        },
+        "d": {
+          "initial": 3611,
+          "interior": 8695,
+          "final": 584,
+          "standalone": 50
+        },
+        "e": {
+          "initial": 138,
+          "interior": 19777,
+          "final": 89,
+          "standalone": 3
+        },
+        "f": {
+          "initial": 118,
+          "interior": 286,
+          "final": 17,
+          "standalone": 8
+        },
+        "g": {
+          "initial": 4,
+          "interior": 7,
+          "final": 73,
+          "standalone": 11
+        },
+        "h": {
+          "initial": 1,
+          "interior": 190,
+          "final": 3,
+          "standalone": 0
+        },
+        "i": {
+          "initial": 15,
+          "interior": 11686,
+          "final": 6,
+          "standalone": 0
+        },
+        "j": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "k": {
+          "initial": 1151,
+          "interior": 8771,
+          "final": 63,
+          "standalone": 13
+        },
+        "l": {
+          "initial": 1311,
+          "interior": 3284,
+          "final": 5839,
+          "standalone": 58
+        },
+        "m": {
+          "initial": 2,
+          "interior": 53,
+          "final": 1048,
+          "standalone": 11
+        },
+        "n": {
+          "initial": 0,
+          "interior": 76,
+          "final": 6047,
+          "standalone": 4
+        },
+        "o": {
+          "initial": 8426,
+          "interior": 15778,
+          "final": 1083,
+          "standalone": 81
+        },
+        "p": {
+          "initial": 542,
+          "interior": 841,
+          "final": 22,
+          "standalone": 5
+        },
+        "q": {
+          "initial": 5379,
+          "interior": 34,
+          "final": 0,
+          "standalone": 1
+        },
+        "r": {
+          "initial": 405,
+          "interior": 1349,
+          "final": 5577,
+          "standalone": 98
+        },
+        "s": {
+          "initial": 1071,
+          "interior": 456,
+          "final": 1099,
+          "standalone": 243
+        },
+        "t": {
+          "initial": 970,
+          "interior": 4955,
+          "final": 45,
+          "standalone": 8
+        },
+        "u": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "v": {
+          "initial": 2,
+          "interior": 0,
+          "final": 0,
+          "standalone": 7
+        },
+        "x": {
+          "initial": 7,
+          "interior": 13,
+          "final": 6,
+          "standalone": 9
+        },
+        "y": {
+          "initial": 1746,
+          "interior": 482,
+          "final": 15232,
+          "standalone": 151
+        },
+        "z": {
+          "initial": 1,
+          "interior": 1,
+          "final": 0,
+          "standalone": 0
+        },
+        "cfh": {
+          "initial": 33,
+          "interior": 41,
+          "final": 0,
+          "standalone": 0
+        },
+        "ckh": {
+          "initial": 196,
+          "interior": 707,
+          "final": 5,
+          "standalone": 0
+        },
+        "cph": {
+          "initial": 131,
+          "interior": 86,
+          "final": 0,
+          "standalone": 0
+        },
+        "cth": {
+          "initial": 494,
+          "interior": 438,
+          "final": 6,
+          "standalone": 5
+        },
+        "ch": {
+          "initial": 5964,
+          "interior": 4996,
+          "final": 16,
+          "standalone": 4
+        },
+        "sh": {
+          "initial": 3217,
+          "interior": 1248,
+          "final": 15,
+          "standalone": 15
+        }
+      }
+    },
+    "f16r": {
+      "label": "ZL3b · f16r",
+      "readable": 73,
+      "basic": 73,
+      "all_units": 336,
+      "glyphs": {
+        "'": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "a": {
+          "initial": 1,
+          "interior": 19,
+          "final": 0,
+          "standalone": 0
+        },
+        "b": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "c": {
+          "initial": 0,
+          "interior": 1,
+          "final": 0,
+          "standalone": 0
+        },
+        "d": {
+          "initial": 15,
+          "interior": 9,
+          "final": 4,
+          "standalone": 0
+        },
+        "e": {
+          "initial": 0,
+          "interior": 14,
+          "final": 0,
+          "standalone": 0
+        },
+        "f": {
+          "initial": 0,
+          "interior": 2,
+          "final": 0,
+          "standalone": 0
+        },
+        "g": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "h": {
+          "initial": 0,
+          "interior": 1,
+          "final": 0,
+          "standalone": 0
+        },
+        "i": {
+          "initial": 0,
+          "interior": 25,
+          "final": 0,
+          "standalone": 0
+        },
+        "j": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "k": {
+          "initial": 1,
+          "interior": 20,
+          "final": 0,
+          "standalone": 0
+        },
+        "l": {
+          "initial": 0,
+          "interior": 3,
+          "final": 9,
+          "standalone": 0
+        },
+        "m": {
+          "initial": 0,
+          "interior": 0,
+          "final": 1,
+          "standalone": 0
+        },
+        "n": {
+          "initial": 0,
+          "interior": 1,
+          "final": 12,
+          "standalone": 0
+        },
+        "o": {
+          "initial": 14,
+          "interior": 40,
+          "final": 1,
+          "standalone": 0
+        },
+        "p": {
+          "initial": 1,
+          "interior": 5,
+          "final": 0,
+          "standalone": 0
+        },
+        "q": {
+          "initial": 6,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "r": {
+          "initial": 0,
+          "interior": 3,
+          "final": 9,
+          "standalone": 0
+        },
+        "s": {
+          "initial": 5,
+          "interior": 1,
+          "final": 2,
+          "standalone": 0
+        },
+        "t": {
+          "initial": 4,
+          "interior": 8,
+          "final": 0,
+          "standalone": 0
+        },
+        "u": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "v": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "x": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "y": {
+          "initial": 10,
+          "interior": 12,
+          "final": 34,
+          "standalone": 0
+        },
+        "z": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "cfh": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "ckh": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "cph": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "cth": {
+          "initial": 1,
+          "interior": 2,
+          "final": 0,
+          "standalone": 0
+        },
+        "ch": {
+          "initial": 6,
+          "interior": 22,
+          "final": 1,
+          "standalone": 0
+        },
+        "sh": {
+          "initial": 9,
+          "interior": 2,
+          "final": 0,
+          "standalone": 0
+        }
+      }
+    },
+    "f31r": {
+      "label": "ZL3b · f31r",
+      "readable": 93,
+      "basic": 92,
+      "all_units": 463,
+      "glyphs": {
+        "'": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "a": {
+          "initial": 4,
+          "interior": 25,
+          "final": 0,
+          "standalone": 0
+        },
+        "b": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "c": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "d": {
+          "initial": 13,
+          "interior": 31,
+          "final": 1,
+          "standalone": 0
+        },
+        "e": {
+          "initial": 0,
+          "interior": 92,
+          "final": 0,
+          "standalone": 0
+        },
+        "f": {
+          "initial": 0,
+          "interior": 1,
+          "final": 1,
+          "standalone": 0
+        },
+        "g": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "h": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "i": {
+          "initial": 0,
+          "interior": 33,
+          "final": 0,
+          "standalone": 0
+        },
+        "j": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "k": {
+          "initial": 4,
+          "interior": 30,
+          "final": 0,
+          "standalone": 0
+        },
+        "l": {
+          "initial": 2,
+          "interior": 7,
+          "final": 6,
+          "standalone": 0
+        },
+        "m": {
+          "initial": 0,
+          "interior": 0,
+          "final": 1,
+          "standalone": 0
+        },
+        "n": {
+          "initial": 0,
+          "interior": 0,
+          "final": 12,
+          "standalone": 0
+        },
+        "o": {
+          "initial": 13,
+          "interior": 35,
+          "final": 3,
+          "standalone": 0
+        },
+        "p": {
+          "initial": 0,
+          "interior": 2,
+          "final": 0,
+          "standalone": 0
+        },
+        "q": {
+          "initial": 18,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "r": {
+          "initial": 0,
+          "interior": 1,
+          "final": 13,
+          "standalone": 0
+        },
+        "s": {
+          "initial": 4,
+          "interior": 1,
+          "final": 7,
+          "standalone": 1
+        },
+        "t": {
+          "initial": 2,
+          "interior": 4,
+          "final": 0,
+          "standalone": 0
+        },
+        "u": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "v": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "x": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "y": {
+          "initial": 6,
+          "interior": 0,
+          "final": 47,
+          "standalone": 0
+        },
+        "z": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "cfh": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "ckh": {
+          "initial": 0,
+          "interior": 1,
+          "final": 0,
+          "standalone": 0
+        },
+        "cph": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "cth": {
+          "initial": 0,
+          "interior": 3,
+          "final": 0,
+          "standalone": 0
+        },
+        "ch": {
+          "initial": 15,
+          "interior": 8,
+          "final": 0,
+          "standalone": 0
+        },
+        "sh": {
+          "initial": 10,
+          "interior": 6,
+          "final": 0,
+          "standalone": 0
+        }
+      }
+    },
+    "f116v": {
+      "label": "ZL3b · f116v",
+      "readable": 2,
+      "basic": 2,
+      "all_units": 8,
+      "glyphs": {
+        "'": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "a": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "b": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "c": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "d": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "e": {
+          "initial": 0,
+          "interior": 2,
+          "final": 0,
+          "standalone": 0
+        },
+        "f": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "g": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "h": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "i": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "j": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "k": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "l": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "m": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "n": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "o": {
+          "initial": 1,
+          "interior": 1,
+          "final": 0,
+          "standalone": 0
+        },
+        "p": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "q": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "r": {
+          "initial": 0,
+          "interior": 1,
+          "final": 1,
+          "standalone": 0
+        },
+        "s": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "t": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "u": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "v": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "x": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "y": {
+          "initial": 0,
+          "interior": 0,
+          "final": 1,
+          "standalone": 0
+        },
+        "z": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "cfh": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "ckh": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "cph": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "cth": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "ch": {
+          "initial": 0,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        },
+        "sh": {
+          "initial": 1,
+          "interior": 0,
+          "final": 0,
+          "standalone": 0
+        }
+      }
+    }
+  },
+  "highlighted": [
+    "o",
+    "q",
+    "y",
+    "a",
+    "ch",
+    "sh",
+    "k",
+    "t",
+    "p",
+    "f"
+  ]
+}

@@ -1,0 +1,9 @@
+* text=auto
+*.command text eol=lf
+EXTERNALRESEARCH/corpora/** -text
+EXTERNALRESEARCH/datasets/** -text
+EXTERNALRESEARCH/fonts/** -text
+EXTERNALRESEARCH/papers/** -text
+EXTERNALRESEARCH/parsig/** -text
+EXTERNALRESEARCH/specifications/** -text
+facsimile/yale-2002046.json -text

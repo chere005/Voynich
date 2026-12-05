@@ -1,0 +1,82 @@
+[
+  {
+    "path": "EXTERNALRESEARCH/parsig/OFL-Noto.txt",
+    "source": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/LICENSE",
+    "license": "SIL OFL-1.1",
+    "attribution": "Noto notices",
+    "bytes": 4377,
+    "sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb"
+  },
+  {
+    "path": "EXTERNALRESEARCH/parsig/Unicode-Data-License.txt",
+    "source": "https://www.unicode.org/license.txt",
+    "license": "Unicode License V3",
+    "attribution": "Unicode Data 17 notice",
+    "bytes": 1995,
+    "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+  },
+  {
+    "path": "EXTERNALRESEARCH/parsig/bundahishn-td2-1908.pdf",
+    "source": "https://ignca.gov.in/Asi_data/11995.pdf",
+    "license": "Public domain historical facsimile",
+    "attribution": "E. T. D. Anklesaria, 1908, TD2 facsimile",
+    "bytes": 15283671,
+    "sha256": "f8c17b0d1b6ab84f992f02a64bf4cd1cc8376107d9b8d94ab8aab6f3f042c749"
+  },
+  {
+    "path": "EXTERNALRESEARCH/parsig/farsi-et-al-parsipy-2025.pdf",
+    "source": "https://aclanthology.org/2025.alp-1.17.pdf",
+    "license": "CC BY 4.0",
+    "attribution": "Farsi et al. 2025, ParsiPy",
+    "bytes": 1393987,
+    "sha256": "d4abfd0f26bfa84a2b4f43a79e545f7ab8a6fa95a7a4dccd2e263a77142f23b7"
+  },
+  {
+    "path": "EXTERNALRESEARCH/parsig/parsipy-v0.1.zip",
+    "source": "https://codeload.github.com/openscilab/parsipy/zip/3e388d8681004835dbda343653d4959bb9288371",
+    "license": "MIT",
+    "attribution": "ParsiPy v0.1 code and bundled assets",
+    "bytes": 152404,
+    "sha256": "8691952135a42acd72368599799c910c7f3a06d62329eb546310c9e7caeefd6e"
+  },
+  {
+    "path": "EXTERNALRESEARCH/parsig/pahlavi-letter-data-17.txt",
+    "source": "https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt",
+    "license": "Unicode License V3",
+    "attribution": "Filtered unchanged data rows for Inscriptional and Psalter Pahlavi letters",
+    "bytes": 2212,
+    "sha256": "f21b9a0342873ea1b43253f24e51d3343b7a03a22e1df1184407c97d0dca96c0"
+  },
+  {
+    "path": "web/static/parsig-inscriptional.ttf",
+    "source": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansInscriptionalPahlavi/NotoSansInscriptionalPahlavi-Regular.ttf",
+    "license": "SIL OFL-1.1",
+    "attribution": "Noto Sans Inscriptional Pahlavi Regular",
+    "bytes": 5896,
+    "sha256": "4bdf4a500601d41ad983df4c6a96090b8393c1df9b5b91f436c0d0bad74503f0"
+  },
+  {
+    "path": "web/static/parsig-psalter.ttf",
+    "source": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSansPsalterPahlavi/NotoSansPsalterPahlavi-Regular.ttf",
+    "license": "SIL OFL-1.1",
+    "attribution": "Noto Sans Psalter Pahlavi Regular",
+    "bytes": 33308,
+    "sha256": "c4eed0c601667ea1b7369bdaa5a5fd1b8be91a725cdbccfb0a7afe26b1727868"
+  },
+  {
+    "path": "web/static/parsig-book-signs.png",
+    "source": "https://aclanthology.org/2025.alp-1.17.pdf#page=12",
+    "license": "CC BY 4.0",
+    "attribution": "Farsi et al., Figure 3, cropped glyph-cell column with rules and white backgrounds removed",
+    "bytes": 5302,
+    "sha256": "1d55e63bbfe460014f016531483b764ab59a6cffd789a3ba60d7c6c2a77f570f"
+  },
+  {
+    "path": "web/static/parsig-bundahishn.jpg",
+    "source": "https://ignca.gov.in/Asi_data/11995.pdf#page=140",
+    "license": "Public domain historical facsimile",
+    "attribution": "E. T. D. Anklesaria, TD2, printed page 229, rendered from PDF page 140",
+    "bytes": 146633,
+    "sha256": "e07c0996f59c8841007a5dbb8973664f26b77f42dbfa72c3b2fabaa615a8290f"
+  }
+]

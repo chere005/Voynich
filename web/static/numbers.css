@@ -1,0 +1,16 @@
+.numbers-scan { overflow: hidden; }
+.numbers-crop { aspect-ratio: 1.65; overflow: hidden; background: #c8b497; }
+.numbers-crop img { max-width: none; height: auto; display: block; object-fit: fill; }
+.numbers-crop-49 img { width: 300%; transform: translate(-17%, -12%); }
+.numbers-crop-76 img { width: 162%; transform: translate(-6.5%, -11.5%); }
+.numbers-witnesses { margin-top: 1rem; }
+.numbers-table { border-collapse: collapse; width: 100%; margin: .65rem 0; }
+.numbers-table :is(th,td) { text-align: start; padding: .22rem .55rem; border-bottom: 1px solid var(--edge); }
+.numbers-table thead { background: var(--accent-soft); }
+.numbers-signs,.numbers-links { display: flex; flex-wrap: wrap; gap: .45rem .9rem; }
+.numbers-signs { gap: .35rem; padding: .55rem 0; }
+.numbers-signs a { padding: .1rem .35rem; border: 1px solid var(--edge); border-radius: 4px; }
+.numbers-study .eva-companion { margin-inline-start: .4em; }
+#numbers-hypotheses .language-evidence { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+#numbers-hypotheses .language-test { margin-top: 0; }
+#numbers-hypotheses code { overflow-wrap: anywhere; }

@@ -1,0 +1,66 @@
+  <section class="language-section" id="language-specimens">
+    <h2>Specimens</h2>
+    $scans
+    <div class="language-pair">
+      <article class="panel language-card"><h3>$specimen_heading</h3><p class="language-specimen" dir="$specimen_direction" lang="$tag">$specimen_text</p>$specimen_source</article>
+      <article class="panel language-card"><h3>Voynichese · $locus</h3><p class="language-specimen eva-render" id="language-witness" aria-hidden="true"></p><p id="language-witness-eva" class="muted transliterated"></p></article>
+    </div>
+  </section>
+  <section class="language-section" id="language-signs">
+    <h2>Compare signs</h2>
+    <div class="sign-inspector">
+      <div class="panel sign-palette">
+        <div class="sign-palette-head"><h3>$inventory_title</h3><p class="muted">$inventory_note</p></div>
+        <div class="sign-grid" role="group" aria-label="$language signs" data-sign-system="historical">$historic_signs</div>
+        <p>$inventory_source</p>
+      </div>
+      <div class="panel sign-palette">
+        <div class="sign-palette-head"><h3>Voynichese</h3><p class="muted">Basic EVA and six joined forms</p></div>
+        <div class="sign-grid" role="group" aria-label="Voynichese signs" data-sign-system="eva">$eva_signs</div>
+        <p><a href="https://voynich.nu/transcr.html#Eva">EVA reference</a></p>
+      </div>
+      <div class="panel sign-stage">
+        <div class="sign-stage-panel" id="language-historical-sign">
+          <div class="sign-stage-face"><span class="sign-face" aria-hidden="true">$initial_sign</span></div>
+          <strong>$initial_label</strong>
+          <p class="muted">$initial_detail</p>
+        </div>
+        <div class="sign-stage-panel" id="language-eva-sign">
+          <div class="sign-stage-face"><span class="sign-face sign-face-eva" aria-hidden="true">o</span></div>
+          <strong>EVA o</strong>
+          <p class="muted"><a id="language-find-sign" href="/?kind=glyphs&amp;query=o#rankings">Find in corpus</a></p>
+        </div>
+        <p id="language-sign-status" class="sr-only" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <section class="language-section" id="language-writing">
+    <h2>Writing systems</h2>
+    <div class="panel language-table" role="region" aria-label="Writing features" tabindex="0"><table><thead><tr><th scope="col">Feature</th><th scope="col">$language</th><th scope="col">Voynichese</th></tr></thead><tbody>$features</tbody></table></div>
+    <div class="language-evidence language-context">$context</div>
+  </section>
+  <section class="language-section" id="language-evidence">
+    <h2>Published evidence</h2>
+    <div class="language-evidence">$evidence</div>
+    <div class="panel language-card language-test"><h3>$test_title</h3><p>$test_body</p></div>
+  </section>
+  <section class="language-section" id="language-sample">
+    <h2>Corpus checks</h2>
+    <div class="panel language-card">
+      <div class="language-controls">
+        <div><label for="language-profile">Voynich edition</label><select id="language-profile"><option>ZL3b</option><option>IT2a</option><option value="ZL3b-A">ZL3b · Currier A</option><option value="ZL3b-B">ZL3b · Currier B</option></select></div>
+        <div><label for="language-size">Sample limit</label><select id="language-size"><option value="100">100 words</option><option value="200" selected>200 words</option><option value="500">Full excerpt</option></select></div>
+        <div><label for="language-measure">Measure</label><select id="language-measure"><option value="lengths">Word length</option><option value="initial">First signs</option><option value="final">Last signs</option><option value="position">Sign position</option></select></div>
+      </div>
+      <div class="language-controls language-position" id="language-position" hidden>
+        <div><label for="language-historical-unit">$language sign</label><select id="language-historical-unit"></select></div>
+        <div><label for="language-eva-unit">EVA sign</label><select id="language-eva-unit"></select></div>
+      </div>
+      <p class="muted language-test-note" id="language-count" role="status"></p>
+      <noscript><p>Enable JavaScript for the sample test.</p></noscript>
+      <div id="language-result" class="language-result"></div>
+      <p class="language-note">Counts describe these excerpts. Topic, spelling and sign grouping affect them.</p>
+      <details class="language-method"><summary>Sources and counting rules</summary><p>$sample_source · $sample_policy</p><p>Voynich samples use readable Basic EVA in source order. Six conventional joins count as single glyphs.</p><a href="/docs/languages">Full method</a></details>
+    </div>
+  </section>
+  <section class="language-section" id="language-sources"><h2>Sources</h2><ul class="language-sources">$citations</ul></section>

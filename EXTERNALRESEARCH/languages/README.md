@@ -1,0 +1,11 @@
+# Language comparisons
+
+Latin, Hebrew, and Italian are the three featured comparisons. Hauer and Kondrak considered all three within the same Voynich experiment. Hebrew motivates a documented anagram hypothesis, Latin and Italian have repeatable cipher controls, and Italian has a defined vernacular shorthand proposal. This is a selection by published evidence, with no estimate of citation frequency. Other proposals include Nahuatl and Glagolitic writing. [Hauer and Kondrak §5](https://aclanthology.org/Q16-1006/) · [Greshko, Naibbe](https://doi.org/10.1080/01611194.2025.2566408) · [Caspari and Faccini](https://pure.mpg.de/rest/items/item_3644902_2/component/file_3644903/content) · [Bowern and Lindemann](https://doi.org/10.1146/annurev-linguistics-011619-030613)
+
+Each JSON file names its public-domain historical edition and preserves the excerpt used in the plots. The specimens are independent texts. Each `*-details.json` records the depicted manuscript, its reuse status, and the reference for the sign picker. The Latin and Italian sign pickers show editorial forms. The Hebrew picker shows the Unicode alphabet with its five final forms. Parsīg uses three Pahlavi sign inventories and dedicated position checks. [Parsīg sources](../parsig/README.md)
+
+## Counts
+
+For each pair, the app takes the first N eligible words from the historical excerpt and the first N readable Basic EVA groups in source order from the selected Voynich edition or Currier subset. It reduces N to the shorter sample. Historical letters count in NFC. Hebrew vowel points and accents are dropped, final forms retained, and nonletters split tokens. Basic EVA counts `ch`, `sh`, `cth`, `ckh`, `cph`, and `cfh` as single units. The chart bins word lengths at 1–9 and 10+, or shows the eight most frequent initial or final units on each side, in the script’s reading order. The position chart counts the chosen sign at the start, interior, end, or as an entire word. Both samples use the same count scale.
+
+Excerpts differ in date, genre, and spelling. EVA segmentation describes transcription conventions. The charts show sample behavior and cannot identify the manuscript’s language on their own. [Historical corpus and comparison methods](https://arxiv.org/abs/2010.14697)

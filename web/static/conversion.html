@@ -1,0 +1,92 @@
+    <section class="wrap workspace subpage conversion" id="conversion" data-view="/convert" hidden>
+      <header class="page-head conversion-head">
+        <div>
+          <p class="eyebrow">Transliteration</p>
+          <h1>Read across systems</h1>
+          <p>Convert notation or compare editions.</p>
+        </div>
+        <nav class="conversion-shortcuts" aria-label="Transliteration tools">
+          <a class="text-link" href="#convert-notation">Convert notation</a>
+          <a class="text-link" href="#compare-readings">Compare readings</a>
+        </nav>
+      </header>
+
+      <section class="panel conversion-panel" id="convert-notation" aria-labelledby="conversion-title">
+        <div class="conversion-panel-head">
+          <div><h2 id="conversion-title">Convert notation</h2><p>Split or join EVA. Apply published rules.</p></div>
+          <a class="text-link" href="https://www.voynich.nu/extra/sp_transcr.html" target="_blank" rel="noopener">Bitrans source ↗</a>
+        </div>
+        <form id="conversion-form">
+          <div class="conversion-mode">
+            <div>
+              <label for="conversion-mode">Method</label>
+              <select id="conversion-mode" name="method">
+                <optgroup label="Reversible EVA">
+                  <option value="segment">EVA → separated glyphs</option>
+                  <option value="join">Separated glyphs → EVA</option>
+                </optgroup>
+                <optgroup label="Published Bitrans substitutions">
+                  <option value="eva-cuva">EVA → Cuva</option>
+                  <option value="currier-eva">Currier → EVA</option>
+                  <option value="fsg-eva">FSG → EVA</option>
+                  <option value="sta-eva">STA-1 → Extended EVA</option>
+                  <option value="sta-aaa">STA-1 → Analytical Alignment Alphabet</option>
+                </optgroup>
+              </select>
+            </div>
+            <p id="conversion-hint" class="muted"></p>
+          </div>
+          <div class="conversion-editors">
+            <div class="conversion-editor">
+              <div class="conversion-editor-head">
+                <label for="conversion-input">Input <span id="conversion-input-system">EVA</span></label>
+                <button id="conversion-example" type="button" class="button secondary small">Use example</button>
+              </div>
+              <textarea id="conversion-input" name="text" rows="5" maxlength="5000" spellcheck="false" autocapitalize="off" aria-describedby="conversion-hint" required></textarea>
+            </div>
+            <div class="conversion-editor">
+              <div class="conversion-editor-head">
+                <label for="conversion-output">Output <span id="conversion-output-system">Glyph units</span></label>
+                <button id="conversion-copy" type="button" class="button secondary small" disabled>Copy output</button>
+              </div>
+              <textarea id="conversion-output" rows="5" spellcheck="false" readonly></textarea>
+            </div>
+          </div>
+          <div class="conversion-actions">
+            <button type="submit" class="button primary">Convert <span aria-hidden="true">→</span></button>
+            <button id="conversion-reverse" type="button" class="button secondary" hidden>Reverse with this output</button>
+            <p id="conversion-status" class="muted" role="status"></p>
+          </div>
+        </form>
+        <div id="conversion-diagnostics" class="conversion-diagnostics" hidden>
+          <section><h3>Unmapped input retained</h3><p id="conversion-unmapped"></p></section>
+          <section><h3>Rules that merge inputs</h3><p id="conversion-mergers"></p></section>
+        </div>
+      </section>
+
+      <section class="panel conversion-panel" id="compare-readings" aria-labelledby="parallel-title">
+        <div class="conversion-panel-head">
+          <div><h2 id="parallel-title">Compare readings</h2><p><a href="/guide#notation">Read locus codes</a></p></div>
+        </div>
+        <div class="parallel-search">
+          <form id="parallel-form">
+            <label for="parallel-locus">Locus</label>
+            <div><input id="parallel-locus" name="locus" maxlength="30" placeholder="f1r.12" spellcheck="false" required><button class="button primary" type="submit">Find readings</button></div>
+          </form>
+          <form id="parallel-word-form">
+            <label for="parallel-word">Find a locus by EVA word</label>
+            <div><input id="parallel-word" name="word" maxlength="120" placeholder="daiin" spellcheck="false" autocapitalize="off" required><button class="button secondary" type="submit">Find loci</button></div>
+          </form>
+        </div>
+        <div id="parallel-word-hits" class="parallel-word-hits" hidden></div>
+        <p id="parallel-word-status" class="muted" role="status"></p>
+        <p id="parallel-status" class="parallel-status" role="status"></p>
+        <div class="parallel-result" id="parallel-result" hidden>
+          <div class="parallel-toolbar">
+            <div class="parallel-filter"><label for="parallel-alphabet">Writing system</label><select id="parallel-alphabet"></select></div>
+            <a id="parallel-facsimile" class="text-link" href="/facsimiles">Open scan ↗</a>
+          </div>
+          <div id="parallel-results" class="parallel-results"></div>
+        </div>
+      </section>
+    </section>

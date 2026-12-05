@@ -1,0 +1,47 @@
+{
+  "inventory": {
+    "title": "Letterforms in one Dante copy",
+    "note": "Editorial characters represent forms from MS. Canon. Ital. 108.",
+    "source": {
+      "title": "Oxford · Dante’s Paradiso I–IX",
+      "url": "https://historyofthebook.mml.ox.ac.uk/transcribing-and-digitising-dantes-paradiso-i-ix/"
+    },
+    "items": [
+      {"glyph": "a", "label": "Single-storey a", "detail": "One enclosed bowl in beato."},
+      {"glyph": "d", "label": "Looped d", "detail": "Ascender loops right in adomandar."},
+      {"glyph": "ſ", "label": "Long s", "detail": "Straight stroke drops below the line."},
+      {"glyph": "ʀ", "label": "Round r", "detail": "Follows curved letters, as in forma."},
+      {"glyph": "ﬅ", "label": "Joined st", "detail": "A top stroke links long s and t."},
+      {"glyph": "m / n", "label": "Final stroke", "detail": "The last stroke can curl below the line."},
+      {"glyph": "ç", "label": "Cedilla", "detail": "Stands for z in sentença."},
+      {"glyph": "lg", "label": "Scribal spelling", "detail": "One hand writes lg for gli."}
+    ]
+  },
+  "context": [
+    {
+      "title": "Read abbreviation marks",
+      "body": "Gothic samples show missing n in no(n), m in te(m)po and ue in q(ue)llo.",
+      "source": {
+        "title": "Newberry · Vernacular manuscripts",
+        "url": "https://italian.newberry.t-pen.org/new-paleography"
+      }
+    },
+    {
+      "title": "Compare word breaks",
+      "body": "Oxford’s Purgatorio edition shows scribal word joins alongside normalized spacing.",
+      "source": {
+        "title": "Taylor Editions · Ante-Purgatory",
+        "url": "https://editions.mml.ox.ac.uk/editions/ante-purgatory/"
+      }
+    }
+  ],
+  "manuscript": {
+    "title": "Inferno opening · late 1300s",
+    "detail": "Italian verse follows a red Latin heading beside an illuminated initial.",
+    "alt": "A Dante manuscript leaf with a red heading, a column of Italian verse, and a painted blue and gold border.",
+    "file": "italian.jpg",
+    "url": "https://resolver.staatsbibliothek-berlin.de/SBB000076C100000007",
+    "credit": "Staatsbibliothek zu Berlin – Preußischer Kulturbesitz, Dep. Breslau 7, fol. 2r",
+    "license": "Public Domain Mark 1.0"
+  }
+}

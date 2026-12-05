@@ -1,0 +1,55 @@
+@font-face {
+  font-family: 'Pahlavi Inscriptional';
+  src: url('parsig-inscriptional.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pahlavi Psalter';
+  src: url('parsig-psalter.ttf') format('truetype');
+  font-display: swap;
+}
+.parsig-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.parsig-essay { padding: 1.15rem 1.3rem; }
+.parsig-essay h3 { margin: 0 0 .55rem; }
+#parsig-signs { grid-template-columns: repeat(auto-fill, minmax(4.15rem, 1fr)); }
+.parsig-face-inscriptional { font-family: 'Pahlavi Inscriptional', serif; }
+.parsig-face-psalter { font-family: 'Pahlavi Psalter', serif; }
+.parsig-face-book {
+  width: 2em;
+  height: 1.86em;
+  background: currentColor;
+  -webkit-mask: url('parsig-book-signs.png') center var(--parsig-sprite-position) / 100% 1400% no-repeat;
+  mask: url('parsig-book-signs.png') center var(--parsig-sprite-position) / 100% 1400% no-repeat;
+}
+.sign-stage-face[data-orientation='rotate'] > span { transform: rotate(180deg); }
+.sign-stage-face[data-orientation='mirror'] > span { transform: scaleX(-1); }
+.sign-stage-face[data-orientation='flip'] > span { transform: scaleY(-1); }
+.parsig-comparison-table { overflow-x: auto; }
+.parsig-comparison-table table { width: 100%; min-width: 850px; border-collapse: collapse; text-align: left; line-height: 1.45; }
+.parsig-comparison-table th, .parsig-comparison-table td { padding: .7rem .85rem; border-bottom: 1px solid var(--edge); vertical-align: top; }
+.parsig-comparison-table tbody th { width: 12%; }
+.parsig-comparison-table td { width: 22%; font-size: .88rem; }
+.parsig-comparison-table thead th { background-color: var(--accent-soft); }
+.parsig-comparison-table tbody tr:last-child > * { border-bottom: 0; }
+.parsig-inline-cite { margin: .8rem 0 1.15rem; font-size: .85rem; }
+.parsig-essay p:first-child { margin-top: 0; }
+.parsig-essay p:last-child, .parsig-essay ul:last-child { margin-bottom: 0; }
+.parsig-audit { margin-top: 1rem; }
+.parsig-essay ul { padding-inline-start: 1.25rem; }
+.parsig-essay li + li { margin-top: .4rem; }
+.parsig-measure-tools { display: grid; grid-template-columns: 1fr minmax(8rem, .4fr); gap: 1rem; max-width: 43rem; }
+.parsig-measure-tools label { display: block; }
+.parsig-metric-summary { font-size: 1.14rem; }
+.parsig-position-chart { max-width: 49rem; display: grid; gap: .56rem; }
+.parsig-position-chart > div { display: grid; grid-template-columns: 5.4rem minmax(4rem, 1fr) 4.15rem; gap: .65rem; align-items: center; font-size: .88rem; }
+.parsig-position-chart progress { display: block; width: 100%; height: .8rem; accent-color: var(--accent); }
+.parsig-position-chart strong { text-align: right; font-variant-numeric: tabular-nums; }
+.parsig-method { max-width: 80ch; }
+.parsig-reading { align-items: start; }
+@media (max-width: 790px) {
+  .parsig-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+  .parsig-essay { padding: .85rem .95rem; }
+  .parsig-position-chart > div { grid-template-columns: 4.5rem minmax(3rem, 1fr) 3.45rem; gap: .45rem; }
+}
