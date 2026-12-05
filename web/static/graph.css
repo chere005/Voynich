@@ -90,6 +90,8 @@
 .spatial-display,.spatial-main-controls,.spatial-buttons,.spatial-secondary-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .spatial-display { margin: 0 0 .65rem; }
 .spatial-display button[aria-pressed='true'], .spatial-buttons button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.graph-clear-selection.button:disabled { opacity: 1; color: var(--muted); }
+.graph-clear-selection.button:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .spatial-toolbar { display: grid; gap: .45rem; padding: .57rem .62rem; border: 1px solid var(--edge); border-radius: 9px; background: var(--page); }
 .spatial-main-controls { gap: .45rem .62rem; }
 .spatial-buttons { gap: .25rem; }

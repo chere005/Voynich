@@ -23,7 +23,6 @@ function occurrenceScale(counts, minimum, maximum) {
 }
 
 function corpusHypergraph(data, scope, onFocus, onGroup) {
-  const pane = $('#graph-spatial-view');
   const local = typeof onGroup === 'function';
   const canvas = $('#corpus-graph-canvas');
   const wireCanvas = $('#corpus-wire-gl');
@@ -33,7 +32,10 @@ function corpusHypergraph(data, scope, onFocus, onGroup) {
   const tooltip = $('#corpus-graph-tooltip');
   const countKey = $('#corpus-graph-counts');
   const frameSelection = $('#corpus-graph-frame-selection');
-  const clearSelectionButton = $('#corpus-graph-clear-selection');
+  const corpusClearButton = $('#corpus-graph-clear-selection');
+  const clearSelectionButton = local ? $('#word-graph-clear-selection') : corpusClearButton;
+  const selectionScope = $(local ? '#graph-results' : '#corpus-graph-results');
+  corpusClearButton.hidden = local;
   const orbitButton = $('#corpus-graph-orbit');
   const panButton = $('#corpus-graph-pan');
   const spinButton = $('#corpus-graph-spin');
@@ -599,7 +601,6 @@ function corpusHypergraph(data, scope, onFocus, onGroup) {
     const selected = active >= 0 || focused >= 0;
     frameSelection.disabled = !selected;
     clearSelectionButton.disabled = !selected;
-    if (!local) $('#corpus-graph-clear').hidden = !selected;
   }
 
   function setActive(index) {
@@ -657,17 +658,23 @@ function corpusHypergraph(data, scope, onFocus, onGroup) {
     if (center) centerWord();
     updateOverlays();
     if (fromGraph) {
-      setSpin(false);
+      if (selected) setSpin(false);
       onFocus(word);
     }
     redraw();
   }
 
   function clearSelection() {
+    const previousFocus = document.activeElement;
+    tooltip.hidden = true;
     if (local) {
       setActive(-1);
       onGroup(-1);
     } else focusWord('', false, true);
+    if (previousFocus === clearSelectionButton || !previousFocus?.isConnected) {
+      const graph = local && canvas.closest('[hidden]') ? $('#graph-visual') : canvas;
+      graph.focus({ preventScroll: true });
+    }
   }
 
   function point(event) {
@@ -829,8 +836,8 @@ function corpusHypergraph(data, scope, onFocus, onGroup) {
       redraw();
     } else zoom(event.key === '-' ? 0.72 : 1.4);
   });
-  listen(pane, 'keydown', event => {
-    if (event.key !== 'Escape' || clearSelectionButton.disabled) return;
+  listen(selectionScope, 'keydown', event => {
+    if (event.defaultPrevented || event.key !== 'Escape' || clearSelectionButton.disabled) return;
     event.preventDefault();
     clearSelection();
   });
@@ -868,7 +875,6 @@ function corpusHypergraph(data, scope, onFocus, onGroup) {
     redraw();
   });
   if (!local) {
-    listen($('#corpus-graph-clear'), 'click', clearSelection);
     listen(previous, 'click', () => { page--; drawGroupList(); });
     listen(next, 'click', () => { page++; drawGroupList(); });
     listen(list, 'click', event => {

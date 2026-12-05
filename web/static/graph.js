@@ -256,9 +256,6 @@
     }
     visual.replaceChildren(graph);
     evidence.replaceChildren(examples, groupList);
-    visual.onkeydown = event => {
-      if (event.key === 'Escape') select(-1);
-    };
     const counts = new Map([[data.word, 0], ...related.map(word => [word, 0])]);
     const countBasis = data.word_counts ? 'occurrences' : 'matching windows';
     if (data.word_counts) {
@@ -390,7 +387,6 @@
     const caseQuery = { word: data.word, alphabet: data.alphabet, edition: data.edition };
     $('#graph-concordance').href = route('/', caseQuery) + '#rankings';
     $('#graph-convert').href = route('/convert', caseQuery);
-    visual.onkeydown = null;
     if (hypergraph) drawHypergraph(data);
     else {
       if (folios) drawFolios(data);

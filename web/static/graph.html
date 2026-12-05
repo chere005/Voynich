@@ -23,9 +23,10 @@
 
       </div>
       <div id="graph-legend" class="graph-legend" hidden></div>
-      <div class="spatial-display" id="word-graph-display" role="group" aria-label="Graph display" hidden>
+      <div class="spatial-display" id="word-graph-display" role="group" aria-label="Word hypergraph controls" hidden>
         <button type="button" class="button secondary small" id="word-graph-spatial" aria-pressed="true">3D graph</button>
         <button type="button" class="button secondary small" id="word-graph-ordered" aria-pressed="false">Ordered diagram</button>
+        <button type="button" class="button secondary small graph-clear-selection" id="word-graph-clear-selection" disabled>Clear selection</button>
       </div>
       <div id="word-spatial-host" hidden></div>
       <div id="graph-visual" class="graph-canvas" tabindex="0" aria-label="Scrollable graph"></div>
@@ -49,8 +50,9 @@
     <div class="corpus-graph-columns">
       <div id="corpus-spatial-host" class="corpus-graph-main">
         <div id="graph-spatial-view">
-          <div class="spatial-toolbar" aria-label="Hypergraph controls">
+          <div class="spatial-toolbar" role="group" aria-label="Hypergraph controls">
             <div class="spatial-main-controls">
+              <button type="button" class="button secondary small graph-clear-selection" id="corpus-graph-clear-selection" disabled>Clear selection</button>
               <label class="spatial-layout" for="corpus-graph-preset">Layout <select id="corpus-graph-preset"><option value="clusters">Clusters</option><option value="rings">Rings</option><option value="layers">Layers</option><option value="grid">Grid</option></select></label>
               <div class="spatial-buttons" role="group" aria-label="Drag mode">
                 <button type="button" id="corpus-graph-orbit" aria-pressed="true">Rotate</button>
@@ -68,7 +70,6 @@
                 <button type="button" id="corpus-graph-zoom-in" aria-label="Zoom in">+</button>
                 <button type="button" id="corpus-graph-fit">Fit</button>
                 <button type="button" id="corpus-graph-frame-selection" disabled>Frame selection</button>
-                <button type="button" id="corpus-graph-clear-selection" disabled>Clear</button>
               </div>
             </div>
             <details class="spatial-settings" id="corpus-graph-settings">
@@ -106,7 +107,6 @@
       <aside class="corpus-graph-inspector" aria-label="Word groups and evidence">
         <div class="corpus-graph-selected">
           <h3 id="corpus-graph-selection">All relations</h3>
-          <button type="button" class="button secondary small" id="corpus-graph-clear" hidden>Clear</button>
         </div>
         <div class="corpus-graph-paging">
           <button type="button" class="button secondary small" id="corpus-graph-prev" aria-label="Previous relations">←</button>
