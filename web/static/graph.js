@@ -402,14 +402,12 @@
   }
 
   async function update() {
-    const ref = {};
-    pending = ref;
     renderQueryGlyphs();
     const options = query();
+    pending = options;
     message(status, 'Loading graph…');
     try {
       if (options.mode === 'corpus') {
-        const { word } = options;
         const scope = { ...options };
         delete scope.mode;
         delete scope.word;
@@ -417,14 +415,19 @@
         const key = new URLSearchParams(scope).toString();
         if (corpus?.key !== key) {
           const data = await read('/api/corpus-hypergraph', scope);
-          if (pending !== ref) return;
+          if (pending !== options) return;
           corpus?.view.dispose();
           disposeWordGraph();
           graphPane.hidden = true;
           corpusPane.hidden = false;
           corpusSpatialHost.append(spatialPane);
           const view = corpusHypergraph(data, scope, focusedWord => {
+            if (mode.value !== 'corpus') return;
             fields.word.value = focusedWord;
+            if (pending?.mode === 'corpus') {
+              if (focusedWord) pending.word = focusedWord;
+              else delete pending.word;
+            }
             renderQueryGlyphs();
             history.replaceState(null, '', route('/graph', query()));
           });
@@ -432,12 +435,12 @@
         }
         const { data, view } = corpus;
         corpusPane.hidden = false;
-        view.focusWord(word || '');
+        view.focusWord(options.word || '');
         $('#corpus-graph-totals').textContent = `${number.format(data.words.length)} words · ${number.format(data.edges.length)} ordered relations · ${number.format(data.windows)} windows`;
         message(status, '');
       } else {
         const data = await read('/api/graph', options);
-        if (pending !== ref) return;
+        if (pending !== options) return;
         corpus?.view.dispose();
         corpus = undefined;
         corpusPane.hidden = true;
@@ -450,13 +453,15 @@
       }
       history.replaceState(null, '', route('/graph', options));
     } catch (error) {
-      if (pending !== ref) return;
+      if (pending !== options) return;
       graphPane.hidden = true;
       corpusPane.hidden = true;
       corpus?.view.dispose();
       corpus = undefined;
       disposeWordGraph();
       message(status, error.message, true);
+    } finally {
+      if (pending === options) pending = undefined;
     }
   }
 
