@@ -1,0 +1,35 @@
+.robustness-workspace.subpage { padding-top: clamp(1.3rem, 3vw, 2rem); }
+.robustness-workspace .page-head { margin-bottom: 1.2rem; }
+.robustness-workspace .page-head h1 { font-size: clamp(2.65rem, 5.4vw, 4.3rem); margin-bottom: .55rem; }
+#robustness-status:empty { display: none; }
+.robustness-panel { padding: clamp(1rem, 2.2vw, 1.6rem); margin-top: 1rem; }
+.robustness-panel h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); }
+.robustness-panel .section-head { align-items: start; margin-bottom: .8rem; }
+.robustness-panel .section-head p { margin: .32rem 0 0; max-width: 72ch; }
+.robustness-panel .table-scroll { border: 1px solid var(--edge); border-radius: 9px; }
+.robustness-panel .table-note { padding: .7rem 0 0; }
+.robustness-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; margin-bottom: 1rem; }
+.robustness-table { min-width: 720px; font-size: .9rem; }
+.robustness-table th, .robustness-table td,
+.robustness-table th:first-child, .robustness-table td:first-child,
+.robustness-table th:last-child, .robustness-table td:last-child { width: auto; padding: .5rem .7rem; vertical-align: top; }
+.robustness-table tr:first-child th { border-top: 0; }
+.robustness-table td:first-child { color: var(--ink); }
+.robustness-table th { white-space: nowrap; }
+.robustness-table .robustness-number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.robustness-table small { display: block; color: var(--muted); font-size: .76rem; }
+.robustness-table .robustness-partial { color: var(--bad); font-weight: 670; }
+.robustness-choose { appearance: none; background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-weight: 665; text-align: left; cursor: pointer; }
+.robustness-choose:hover { text-decoration: underline; }
+.robustness-table td.robustness-bar { width: 22%; min-width: 90px; vertical-align: middle; }
+.robustness-bar span { display: block; block-size: .5rem; border-radius: 99px; background: var(--accent); min-inline-size: 2px; }
+.robustness-method p { max-width: 78ch; }
+.robustness-terms { display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr); gap: .75rem 1.4rem; margin: 1.1rem 0; }
+.robustness-terms dt { font-weight: 680; }
+.robustness-terms dd { margin: 0; max-width: 74ch; }
+
+@media (max-width: 620px) {
+  .robustness-controls, .robustness-terms { grid-template-columns: minmax(0, 1fr); }
+  .robustness-terms { gap: .2rem; }
+  .robustness-terms dd { margin-bottom: .8rem; }
+}

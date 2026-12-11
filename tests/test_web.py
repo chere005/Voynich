@@ -39,7 +39,7 @@ class WorkspaceTest(unittest.TestCase):
         for route, heading in [
             ("/", "Corpus explorer"),
             ("/facsimiles", "Manuscript facsimiles"), ("/guide", "Guide"),
-            ("/graph", "Text graphs"), ("/convert", "Convert notation"),
+            ("/graph", "Text graphs"), ("/convert", "Convert notation"), ("/robustness", "Robustness checks"),
         ]:
             with self.subTest(route=route):
                 status, headers, body = self.request(route)
@@ -53,7 +53,8 @@ class WorkspaceTest(unittest.TestCase):
 
     def test_pages_link_assets_by_content_version(self):
         for route, names in [("/", ["lab.js", "lab.css", "transcription-glyphs.js"]),
-                             ("/graph", ["graph.js", "graph.css", "lab.js"])]:
+                             ("/graph", ["graph.js", "graph.css", "lab.js"]),
+                             ("/robustness", ["robustness.js", "robustness.css"])]:
             page = self.request(route)[2].decode()
             self.assertNotRegex(page, r'(?:href|src)="/assets/[^"?]+"')
             for name in names:
@@ -62,6 +63,14 @@ class WorkspaceTest(unittest.TestCase):
                     self.assertIn(f'"/assets/{name}?v={version}"', page)
                     status, _, body = self.request(f"/assets/{name}?v={version}")
                     self.assertEqual((status, body), (200, (STATIC / name).read_bytes()))
+
+    def test_robustness_report_is_served_from_the_data_directory(self):
+        self.assertEqual(self.request("/api/robustness")[0], 404)
+        report = b'{"cells": [], "summary": []}\n'
+        (self.data_dir / "robustness.json").write_bytes(report)
+        status, headers, body = self.request("/api/robustness")
+        self.assertEqual((status, body), (200, report))
+        self.assertEqual(headers["Content-Type"], "application/json; charset=utf-8")
 
     def test_removed_routes_are_not_found(self):
         for route in ("/compose", "/languages", "/languages/latin", "/parsig", "/numbers",

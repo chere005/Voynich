@@ -62,7 +62,7 @@ trap - EXIT
 if [ ! -e "$backup/app" ] && [ ! -e "$backup/web" ]; then rmdir "$backup"; fi
 REMOTE
 
-for path in '' graph facsimiles convert guide api/catalog; do
+for path in '' graph facsimiles convert robustness guide api/catalog api/robustness; do
   curl --fail --silent --show-error --retry 4 --retry-delay 1 --max-time 20 \
     -o /dev/null "https://seancheren.com/voynich/$path"
 done
@@ -79,7 +79,7 @@ def served(path):
         return response.read()
 
 checked = set()
-for page in ('/voynich/', '/voynich/graph', '/voynich/facsimiles', '/voynich/convert', '/voynich/guide'):
+for page in ('/voynich/', '/voynich/graph', '/voynich/facsimiles', '/voynich/convert', '/voynich/robustness', '/voynich/guide'):
     links = set(re.findall(r'(?:href|src)="(/voynich/assets/[^"?]+\?v=([0-9a-f]{12}))"', served(page).decode()))
     if not links:
         raise SystemExit(f'{page}: no versioned assets')

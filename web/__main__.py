@@ -30,9 +30,10 @@ _PAGES = {
     "/facsimiles": "Manuscript facsimiles",
     "/graph": "Text graphs",
     "/convert": "Convert notation",
+    "/robustness": "Robustness checks",
     "/guide": "Guide",
 }
-_FEATURES = {"/graph": "graph", "/convert": "conversion", "/facsimiles": "facsimile-text"}
+_FEATURES = {"/graph": "graph", "/convert": "conversion", "/facsimiles": "facsimile-text", "/robustness": "robustness"}
 _ASSETS = {
     "lab.css": (_STATIC / "lab.css", "text/css; charset=utf-8"),
     "lab.js": (_STATIC / "lab.js", "text/javascript; charset=utf-8"),
@@ -191,6 +192,8 @@ class WorkspaceRoutes:
             self._json(convert(options.get("text", ""), options.get("mode", "segment")))
         elif path == "/api/parallel":
             self._json(parallel_readings(research, options.get("locus", "")))
+        elif path == "/api/robustness":
+            self._file(research.data_dir / "robustness.json", "application/json; charset=utf-8")
         elif path == "/api/facsimile-text":
             scan = next((page for page in _manifest() if page["id"] == options.get("page")), None)
             if scan is None:

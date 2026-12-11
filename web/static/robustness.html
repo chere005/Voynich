@@ -1,0 +1,39 @@
+<section class="wrap workspace subpage robustness-workspace" data-view="/robustness" hidden>
+  <div class="page-head"><p class="eyebrow">Corpus analysis</p><h1>Robustness checks</h1><p>Seven published statistics, recomputed for every large transliteration in every alphabet. A number that moves with the transcriber, the alphabet, or the spacing rule describes the transliteration as much as the manuscript.</p></div>
+  <p id="robustness-status" role="status"></p>
+  <section class="panel robustness-panel" id="robustness-claims" hidden>
+    <div class="section-head"><div><h2>Claims</h2><p class="muted" id="robustness-coverage"></p></div><a class="button secondary small" href="/api/robustness" download="voynich-robustness.json">JSON</a></div>
+    <div class="table-scroll"><table class="rank-table robustness-table" id="robustness-claim-table"></table></div>
+    <p class="table-note"><strong>Transcribers</strong> compares seven transcriptions in one alphabet on the lines all of them read. <strong>Alphabets</strong> shows the widest gap between two encodings of one reading. <strong>Spaces</strong> is the largest change when possible spaces are split.</p>
+  </section>
+  <section class="panel robustness-panel" id="robustness-cells" hidden>
+    <div class="section-head"><div><h2>Every edition</h2><p class="muted" id="robustness-definition"></p></div><button type="button" class="button secondary small" id="robustness-export">CSV</button></div>
+    <form class="robustness-controls" id="robustness-form">
+      <div><label for="robustness-statistic">Statistic</label><select id="robustness-statistic" name="statistic"></select></div>
+      <div><label for="robustness-scope">Lines</label><select id="robustness-scope" name="scope"></select></div>
+      <div><label for="robustness-spacing">Possible spaces</label><select id="robustness-spacing" name="spacing"><option value="joined">Joined</option><option value="split">Split</option></select></div>
+    </form>
+    <div class="table-scroll"><table class="rank-table robustness-table" id="robustness-cell-table"></table></div>
+  </section>
+  <section class="panel robustness-panel robustness-method">
+    <h2>Method</h2>
+    <p>Every statistic is computed from the archived transliteration bytes by <code>python3 -m voynich.robustness</code>. Words that contain an unreadable sign are left out, and no pair or sequence crosses one. The baselines are seeded, so the report is reproducible byte for byte.</p>
+    <dl class="robustness-terms">
+      <dt>Character entropy</dt>
+      <dd>Conditional entropy of a character given the one before it, with the word break counted as a character. Lindemann and Bowern report 1.91 to 2.56 bits for Voynichese against 2.77 to 6.14 bits for 311 language samples, and state that the gap does not come from the transcription system. The check counts editions below 2.77 bits. <a href="https://arxiv.org/abs/2010.14697" target="_blank" rel="noopener">Lindemann &amp; Bowern 2020</a></dd>
+      <dt>Word length</dt>
+      <dd>Mean and skewness of the length of distinct words, and the distance from a fitted binomial. Reddy and Knight describe a narrow binomial distribution. The length of a word depends on how the alphabet divides its strokes. <a href="https://aclanthology.org/W11-1511/" target="_blank" rel="noopener">Reddy &amp; Knight 2011, §4.1</a></dd>
+      <dt>Word frequencies</dt>
+      <dd>Unigram word entropy, the share of words that occur once, and the slope of frequency against rank. On their Biological and Stars pages Reddy and Knight report 9.666 bits, between Arabic at 9.645 and English at 10.07. The Takahashi transcription reproduces their page, word and entropy figures exactly. <a href="https://aclanthology.org/W11-1511/" target="_blank" rel="noopener">§4.1</a></dd>
+      <dt>Adjacent repeats</dt>
+      <dd>Pairs of identical neighbouring words, divided by the number expected if each line’s words were shuffled. A ratio of one means the repeats are what the line’s vocabulary alone produces. Reddy and Knight note sequences of repeated words. <a href="https://aclanthology.org/W11-1511/" target="_blank" rel="noopener">§5.1</a></dd>
+      <dt>Repeated sequences</dt>
+      <dd>Share of two- and three-word sequences that occur more than once, and its ratio to the same share after shuffling words within lines. Reddy and Knight report very few repeated word bigrams or trigrams. <a href="https://aclanthology.org/W11-1511/" target="_blank" rel="noopener">§5.1</a></dd>
+      <dt>Currier languages</dt>
+      <dd>Jensen–Shannon divergence between the pooled pages Currier assigned to A and to B, for words and for glyphs. The check asks whether it exceeds every one of 200 random reassignments of the page labels.</dd>
+      <dt>Line edges</dt>
+      <dd>Divergence between the first glyph of line-initial words and the first glyph of all other words, and the same for last glyphs at line ends. The check asks whether it exceeds every one of 200 random choices of edge word. Currier called the line a functional unit. <a href="https://aclanthology.org/W11-1511/" target="_blank" rel="noopener">§6.2</a></dd>
+    </dl>
+    <p class="muted">The transcriptions are not independent. Voynichese.com derives from Takahashi, and later transcribers consulted earlier ones. Agreement between them is weaker evidence than seven separate readings would give. A threshold taken from a paper applies to that paper’s conventions, which may differ from the ones used here. <a href="/docs/database">Definitions and rebuild</a></p>
+  </section>
+</section>

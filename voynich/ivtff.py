@@ -86,8 +86,10 @@ def read_ivtff(data: bytes, expected_header: str) -> list[Locus]:
     return loci
 
 
-def tokenize(raw: str, alphabet: str, header: str, legacy: bool = False) -> list[Token]:
-    """Apply preferred readings and count only definite separators as word boundaries."""
+def tokenize(raw: str, alphabet: str, header: str, legacy: bool = False, split_uncertain: bool = False) -> list[Token]:
+    """Apply preferred readings and count only definite separators as word boundaries.
+
+    With split_uncertain, a comma (uncertain space) also ends a word."""
     line = _CONTROLS.sub(lambda m: "\x01" if m[0] in ("<->", "<~>") else "", raw)
     if legacy:
         line = line.translate(str.maketrans("", "", "!%"))
@@ -113,8 +115,8 @@ def tokenize(raw: str, alphabet: str, header: str, legacy: bool = False) -> list
             continue
         original = re.sub(r"\x02(\d+)\x03", lambda m: alternatives[int(m[1])], group)
         preferred = _READING.sub(lambda m: m[1].split(":")[0], original)
-        for word in preferred.split("."):
-            cleaned = word.replace(",", "")
+        for word in re.split(r"[.,]", preferred) if split_uncertain else preferred.split("."):
+            cleaned = word if split_uncertain else word.replace(",", "")
             if not cleaned:
                 continue
             if header == "EvaT":

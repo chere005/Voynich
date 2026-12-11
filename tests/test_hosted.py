@@ -63,6 +63,12 @@ class HostedTest(unittest.TestCase):
         self.assertTrue(all(page['preview_local'].startswith('/voynich/facsimile/preview/') for page in pages))
         self.assertTrue(all(page['full'].startswith('https://collections.library.yale.edu/') for page in pages))
 
+    def test_robustness_report_is_served_under_the_mount(self):
+        status, headers, body = self.request('/voynich/api/robustness')
+        self.assertEqual(status, 200)
+        self.assertEqual(headers['Content-Type'], 'application/json; charset=utf-8')
+        self.assertEqual(len(json.loads(body)['cells']), 162)
+
     def test_public_font_is_the_licensed_face(self):
         status, headers, body = self.request('/voynich/assets/eva.ttf')
         self.assertEqual(status, 200)

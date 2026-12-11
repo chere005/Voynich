@@ -38,6 +38,40 @@ For ZL3b the database ranks **daiin** first with **788** readable occurrences an
 
 The coverage audit verifies the 21 archived IVTFF sources used to build these databases. [Sources](../EXTERNALRESEARCH/) lists their origins, terms, and hashes.
 
+## Robustness checks
+
+`python3 -m voynich.robustness` recomputes seven published statistics for every edition with at least 10,000 readable words. That is 27 editions in eight alphabets, each on three sets of lines and under both spacing rules, 162 cases in all. `--check` recomputes the [report](robustness.json) and compares the bytes. A [separate recount](../tests/test_robustness_recount.py) with its own parser reproduces the unseeded numbers for ZL 3b and Takahashi from the archived source.
+
+| Lines | Meaning |
+| --- | --- |
+| `all` | The whole edition |
+| `shared` | The 2,185 lines present in all seven transcriptions: ZL 3b, RF 1b, IT 2a, VT 0e, GC 2a, FG 2a and CD 2a |
+| `rk_b` | The 43 Biological and Stars pages that Reddy and Knight analysed |
+
+| Statistic | Definition | Published claim |
+| --- | --- | --- |
+| `entropy` | Conditional entropy of a character, or a glyph, given the one before it, with the word break counted as a sign | Voynichese has 1.91 to 2.56 bits against 2.77 to 6.14 for 311 language samples, and the gap does not come from the transcription system. [Lindemann & Bowern 2020](https://arxiv.org/abs/2010.14697), §4.3, §4.4 and §4.7 |
+| `word_length` | Mean, variance and skewness of the length of distinct words, and the total variation distance from a binomial fitted by moments | Word lengths follow a narrow binomial distribution. [Reddy & Knight 2011](https://aclanthology.org/W11-1511/), §4.1 |
+| `zipf` | Unigram word entropy, the share of words occurring once, and the least-squares slope of log frequency on log rank over the 1,000 most frequent words | Word frequencies follow Zipf’s law, and word entropy is 9.666 bits on the `rk_b` pages. Reddy & Knight, §4.1 |
+| `adjacent` | Identical neighbouring words, against the count expected when the words of each line are shuffled | Sequences of repeated words occur. Reddy & Knight, §5.1 |
+| `repeats` | Share of two- and three-word sequences that occur more than once, against 20 seeded shuffles within lines | Repeated word bigrams and trigrams are very few. Reddy & Knight, §5.1 |
+| `currier` | Jensen–Shannon divergence between the pooled A pages and the pooled B pages, for words and for glyphs, against 200 seeded reassignments of the page labels | The text is in two “languages”, A and B. Currier 1976 |
+| `line_edges` | Divergence between the first glyph of line-initial words and of all other words, and between last glyphs at line ends, against 200 seeded random choices of the edge word | The line is a functional unit. Currier 1976. Reddy & Knight, §6.2 |
+
+A word that contains an unreadable sign is excluded, and no pair or sequence spans one. For a line of n words in which a word occurs c times, a shuffle is expected to place c(c − 1)/n identical neighbours.
+
+The committed report shows:
+
+- The Takahashi reading reproduces Reddy and Knight’s corpus: 225 pages and 37,919 word groups, 43 pages and 17,597 groups in the Biological and Stars sections, and their word entropy of 9.666 bits. It has 3,924 distinct groups on those pages where they report 3,920.
+- Character entropy is below 2.77 bits in all 162 cases, from 1.72 to 2.61. The low entropy does not depend on the transliteration.
+- The A–B divergence and both line-edge divergences exceed every random baseline in every case.
+- On the 43 pages, word entropy runs from 9.51 bits in FG 2a to 10.25 in GC 2a among the editions that cover them. Reddy and Knight’s comparison values for Arabic (9.645) and English (10.07) both fall inside that range.
+- Word-length skewness runs from −0.05 to 0.65. Splitting possible spaces moves ZL 3b from 0.49 to 0.05, so the symmetric shape depends on the transcriber and the spacing rule.
+- Adjacent repeats are at or below the shuffled count in 32 of 162 cases and never more than 14 percent above it.
+- Repeated two-word sequences occur 1.18 to 1.47 times as often as in shuffled lines.
+
+The transcriptions are not independent. VT 0e derives from Takahashi, and later transcribers consulted earlier ones. The entropy threshold is the lowest language sample in Lindemann and Bowern’s corpus, and their text preparation may differ from the one used here.
+
 ## Tables
 
 Every database has the same four tables.
