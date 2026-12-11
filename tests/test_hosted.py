@@ -30,6 +30,7 @@ class HostedTest(unittest.TestCase):
                 self.assertNotIn('worker-src', headers['Content-Security-Policy'])
                 html = content.decode()
                 self.assertIn('name="workspace-base" content="/voynich"', html)
+                self.assertRegex(html, r'src="/voynich/assets/lab\.js\?v=[0-9a-f]{12}"')
                 self.assertIn(f'data-view="{page}"', html)
                 internal = re.findall(r'(?:href|src|action)="(/(?!/)[^"]*)"', html)
                 self.assertTrue(internal)

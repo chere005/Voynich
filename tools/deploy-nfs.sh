@@ -62,7 +62,30 @@ trap - EXIT
 if [ ! -e "$backup/app" ] && [ ! -e "$backup/web" ]; then rmdir "$backup"; fi
 REMOTE
 
-for path in '' graph facsimiles api/catalog assets/lab.js; do
+for path in '' graph facsimiles convert guide api/catalog; do
   curl --fail --silent --show-error --retry 4 --retry-delay 1 --max-time 20 \
     -o /dev/null "https://seancheren.com/voynich/$path"
 done
+
+# The host caches static files. Each page must name assets whose served bytes match its version.
+python3 - <<'CHECK'
+import hashlib
+import re
+import urllib.request
+
+def served(path):
+    request = urllib.request.Request('https://seancheren.com' + path, headers={'User-Agent': 'voynich-deploy-check'})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read()
+
+checked = set()
+for page in ('/voynich/', '/voynich/graph', '/voynich/facsimiles', '/voynich/convert', '/voynich/guide'):
+    links = set(re.findall(r'(?:href|src)="(/voynich/assets/[^"?]+\?v=([0-9a-f]{12}))"', served(page).decode()))
+    if not links:
+        raise SystemExit(f'{page}: no versioned assets')
+    for url, version in sorted(links - checked):
+        if hashlib.sha256(served(url)).hexdigest()[:12] != version:
+            raise SystemExit(f'{url}: served bytes differ from the version the page names')
+    checked |= links
+print(f'Verified {len(checked)} served assets against their page versions.')
+CHECK

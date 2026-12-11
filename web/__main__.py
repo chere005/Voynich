@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import re
@@ -69,6 +70,7 @@ _POLICIES = {
 _LOOPBACK = frozenset({"127.0.0.1", "localhost"})
 _HOSTED_MOUNT = "/voynich"
 _LOCAL_DESTINATION = re.compile(r'((?:href|src|action)=")/(?!/)')
+_ASSET_LINK = re.compile(r'((?:href|src)="/assets/)([A-Za-z0-9._-]+)"')
 
 
 def _parameters(query: str) -> dict[str, str]:
@@ -85,6 +87,14 @@ def _integer(options: dict[str, str], key: str, fallback=None):
     if not re.fullmatch(r"[+-]?[0-9]{1,16}", value):
         raise ValueError(f"Enter a whole number for {key}.")
     return int(value)
+
+
+def _versioned_asset(match) -> str:
+    """Give each asset a URL that changes with its bytes, so a cache never pairs old code with a new page."""
+    asset = _ASSETS.get(match[2])
+    if not asset:
+        return match[0]
+    return f'{match[1]}{match[2]}?v={hashlib.sha256(asset[0].read_bytes()).hexdigest()[:12]}"'
 
 
 def _page_template(path: str, base_path: str = "") -> bytes:
@@ -104,6 +114,7 @@ def _page_template(path: str, base_path: str = "") -> bytes:
     template = re.sub(r'<section\b[^>]*\bdata-view="(?P<route>[^"]+)"[^>]*>', render_visibility, template)
     template = template.replace(f'data-route="{path}"', f'data-route="{path}" aria-current="page"', 1)
     template = template.replace("<title>The Voynich manuscript</title>", f"<title>{_PAGES[path]} · Beinecke MS 408</title>", 1)
+    template = _ASSET_LINK.sub(_versioned_asset, template)
     if base_path:
         template = template.replace('name="workspace-base" content=""', f'name="workspace-base" content="{base_path}"', 1)
         template = _LOCAL_DESTINATION.sub(lambda match: match[1] + base_path + '/', template)

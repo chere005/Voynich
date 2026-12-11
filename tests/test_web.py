@@ -1,5 +1,6 @@
 """Exercise the local workspace routes with disposable fixtures."""
 
+import hashlib
 import http.client
 import json
 import tempfile
@@ -12,6 +13,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from web.__main__ import LabServer
+
+STATIC = Path(__file__).resolve().parent.parent / "web/static"
 
 
 class WorkspaceTest(unittest.TestCase):
@@ -47,6 +50,18 @@ class WorkspaceTest(unittest.TestCase):
                 self.assertIn(b'id="eva-glyph-switch" type="button" aria-pressed="true"', body)
                 self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
                 self.assertNotIn(b'Voynich Lab', body)
+
+    def test_pages_link_assets_by_content_version(self):
+        for route, names in [("/", ["lab.js", "lab.css", "transcription-glyphs.js"]),
+                             ("/graph", ["graph.js", "graph.css", "lab.js"])]:
+            page = self.request(route)[2].decode()
+            self.assertNotRegex(page, r'(?:href|src)="/assets/[^"?]+"')
+            for name in names:
+                with self.subTest(route=route, asset=name):
+                    version = hashlib.sha256((STATIC / name).read_bytes()).hexdigest()[:12]
+                    self.assertIn(f'"/assets/{name}?v={version}"', page)
+                    status, _, body = self.request(f"/assets/{name}?v={version}")
+                    self.assertEqual((status, body), (200, (STATIC / name).read_bytes()))
 
     def test_removed_routes_are_not_found(self):
         for route in ("/compose", "/languages", "/languages/latin", "/parsig", "/numbers",
