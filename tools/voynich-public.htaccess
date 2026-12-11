@@ -6,5 +6,5 @@ RewriteEngine On
 RewriteOptions AllowNoSlash
 RewriteCond %{REQUEST_URI} =/voynich
 RewriteRule ^.*$ https://seancheren.com/voynich/ [R=301,L]
-RewriteRule ^(assets/|facsimile/thumbnails/|docs/parsig-bundahishn\.pdf$|workspace\.cgi$) - [END]
+RewriteRule ^(assets/|facsimile/thumbnails/|workspace\.cgi$) - [END]
 RewriteRule ^ workspace.cgi [END]

@@ -213,7 +213,6 @@
       const concordance = addAction(actions, 'Find in corpus', '/', args);
       concordance.hash = 'rankings';
       addAction(actions, 'Graph', '/graph', args);
-      if (/^[a-vxyz']+$/.test(word)) addAction(actions, 'Compose', '/compose', { word });
     }
     addAction(actions, 'Compare editions', '/convert', { locus: entry.line.locus, text: word });
     get('folio-word-actions').replaceChildren(actions);

@@ -26,7 +26,8 @@ class HostedTest(unittest.TestCase):
             with self.subTest(page=page):
                 status, headers, content = self.request('/voynich' + page)
                 self.assertEqual(status, 200)
-                self.assertIn("worker-src 'self'", headers['Content-Security-Policy'])
+                self.assertIn("frame-ancestors 'none'", headers['Content-Security-Policy'])
+                self.assertNotIn('worker-src', headers['Content-Security-Policy'])
                 html = content.decode()
                 self.assertIn('name="workspace-base" content="/voynich"', html)
                 self.assertIn(f'data-view="{page}"', html)
@@ -38,20 +39,21 @@ class HostedTest(unittest.TestCase):
     def test_scope_and_read_only_method_boundary(self):
         for path in ['/voynich-other/', '/api/catalog', '/voynich/workspace.cgi']:
             self.assertEqual(self.request(path)[0], 404)
-        status, headers, _ = self.request('/voynich/api/parse', method='POST')
+        status, headers, _ = self.request('/voynich/api/catalog', method='POST')
         self.assertEqual(status, 405)
         self.assertEqual(headers['Allow'], 'GET, HEAD')
-        status, headers, body = self.request('/voynich/compose', method='HEAD')
+        status, headers, body = self.request('/voynich/guide', method='HEAD')
         self.assertEqual(status, 200)
         self.assertGreater(int(headers['Content-Length']), 1000)
         self.assertEqual(body, b'')
 
     def test_preserves_query_string_and_prefixes_facsimile_image_urls(self):
         research = Mock()
-        research.parse.return_value = {'valid': False}
-        status, _, body = self.request('/voynich/api/parse?ignored', query='text=daiin+%E1%B5%AB', research=research)
-        self.assertEqual((status, json.loads(body)), (200, {'valid': False}))
-        research.parse.assert_called_once_with('daiin ᵫ')
+        research.rankings.return_value = {'rows': []}
+        status, _, body = self.request('/voynich/api/rankings?ignored', query='query=daiin+%E1%B5%AB', research=research)
+        self.assertEqual((status, json.loads(body)), (200, {'rows': []}))
+        research.rankings.assert_called_once_with(alphabet='eva', edition=None, kind='words', query='daiin ᵫ',
+                                                  limit=100, offset=0)
         status, _, body = self.request('/voynich/api/facsimiles')
         self.assertEqual(status, 200)
         pages = json.loads(body)
@@ -72,8 +74,6 @@ class HostedTest(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn(b'href="/voynich/guide#credits"', guide)
         for filename, fragment in (
-            ('noto-font-license', b'SIL OPEN FONT LICENSE'),
-            ('unicode-data-license', b'UNICODE LICENSE V3'),
             ('explorer-notice', b'Ryan Allen'),
             ('slot-code-license', b'GNU GENERAL PUBLIC LICENSE'),
         ):

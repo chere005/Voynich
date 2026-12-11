@@ -18,7 +18,6 @@ _HOSTED_FILES = (
     'facsimile/notepad-images.json',
     'notes/Voynich Manuscript — Beinecke MS 408.wm',
 )
-_PUBLIC_PDF = 'EXTERNALRESEARCH/parsig/bundahishn-td2-1908.pdf'
 
 
 def copy(source, destination):
@@ -35,7 +34,7 @@ def build(target, install_root):
     private = target / 'protected/voynich-app'
     private_files = [*(_DOCS.values()), *(ROOT / file for file in _HOSTED_FILES)]
     for dirname, pattern in [('web', '*.py'), ('web/static', '*.html'), ('voynich', '*.py'),
-                             ('data', '*.sqlite3'), ('EXTERNALRESEARCH/languages', '*.json')]:
+                             ('data', '*.sqlite3')]:
         private_files.extend(sorted((ROOT / dirname).glob(pattern)))
     for source in set(private_files):
         copy(source, private / source.relative_to(ROOT))
@@ -44,7 +43,6 @@ def build(target, install_root):
         copy(source, private / source.relative_to(ROOT))
     for thumbnail in sorted((ROOT / 'facsimile/thumbnails').glob('*.jpg')):
         copy(thumbnail, public / 'facsimile/thumbnails' / thumbnail.name)
-    copy(ROOT / _PUBLIC_PDF, public / 'docs/parsig-bundahishn.pdf')
     copy(ROOT / 'tools/voynich-public.htaccess', public / '.htaccess')
     launcher = public / 'workspace.cgi'
     launcher.write_text(

@@ -13,8 +13,8 @@ from contextlib import closing
 from pathlib import Path
 from zipfile import ZipFile
 
-from .ivtff import BASIC_CHARACTERS, JOINS, UNKNOWN_CODES, is_basic_word, read_ivtff, tokenize, units
-from .sources import ALPHABETS, DEFAULT_EDITION, EDITIONS
+from .ivtff import BASIC_CHARACTERS, JOINS, UNKNOWN_CODES, read_ivtff, tokenize, units
+from .sources import ALPHABETS, EDITIONS
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -46,7 +46,7 @@ STA_INVENTORY = frozenset("""
 """.split())
 
 SCHEMA = """
-PRAGMA user_version = 1;
+PRAGMA user_version = 2;
 PRAGMA foreign_keys = ON;
 CREATE TABLE editions (
     id TEXT PRIMARY KEY, label TEXT NOT NULL, source_url TEXT NOT NULL,
@@ -74,14 +74,6 @@ CREATE TABLE frequency (
     PRIMARY KEY(edition, kind, value)
 ) WITHOUT ROWID;
 CREATE INDEX frequency_by_rank ON frequency(edition, kind, rank, value);
-CREATE TABLE context_evidence (
-    locus_id INTEGER NOT NULL REFERENCES loci(id), folio TEXT NOT NULL,
-    position INTEGER NOT NULL, first TEXT NOT NULL, second TEXT NOT NULL, third TEXT,
-    PRIMARY KEY(locus_id, position)
-) WITHOUT ROWID;
-CREATE INDEX context_forward ON context_evidence(first, second, third);
-CREATE INDEX context_backward ON context_evidence(second, first);
-CREATE INDEX context_back_three ON context_evidence(third, second, first);
 """
 
 
@@ -129,22 +121,6 @@ def _frequency_rows(edition, counts):
             yield edition, kind, value, count, rank
 
 
-def _context_rows(locus_id, folio, tokens):
-    def eligible(token):
-        return token.certain and is_basic_word(token.text) and "{" not in token.raw
-
-    for position, first in enumerate(tokens[:-1]):
-        second = tokens[position + 1]
-        if not (eligible(first) and eligible(second)) or second.break_before:
-            continue
-        third = None
-        if position + 2 < len(tokens):
-            following = tokens[position + 2]
-            if eligible(following) and not following.break_before:
-                third = following.text
-        yield locus_id, folio, position + 1, first.text, second.text, third
-
-
 def _store_edition(db, source, payload, loci, profile=""):
     selected = [locus for locus in loci if not profile or locus.transcriber == profile]
     counts = {kind: Counter() for kind in ("words", "characters", "glyphs")}
@@ -152,7 +128,6 @@ def _store_edition(db, source, payload, loci, profile=""):
         counts[kind].update(dict.fromkeys(assigned, 0))
     occurrences = []
     normalized_loci = []
-    contexts = []
     first_id = db.execute("SELECT COALESCE(MAX(id), 0) + 1 FROM loci").fetchone()[0]
     for locus_id, locus in enumerate(selected, first_id):
         try:
@@ -165,8 +140,6 @@ def _store_edition(db, source, payload, loci, profile=""):
             counts["glyphs"].update(value for value in token.glyphs if value not in UNKNOWN_CODES)
             counts["characters"].update(value for value in token.characters if value not in UNKNOWN_CODES)
             occurrences.append((locus_id, position, token.text, token.raw, token.certain, token.readable, token.break_before))
-        if source.alphabet == "eva" and source.id == DEFAULT_EDITION:
-            contexts.extend(_context_rows(locus_id, locus.folio, tokens))
         normalized_loci.append((locus_id, None, locus.folio, locus.id, locus.transcriber,
                                 locus.source_line, locus.raw, json.dumps(locus.metadata, sort_keys=True)))
 
@@ -184,7 +157,6 @@ def _store_edition(db, source, payload, loci, profile=""):
                    ((row[0], edition, *row[2:]) for row in normalized_loci))
     db.executemany("INSERT INTO word_occurrences VALUES (?, ?, ?, ?, ?, ?, ?)", occurrences)
     db.executemany("INSERT INTO frequency VALUES (?, ?, ?, ?, ?)", _frequency_rows(edition, counts))
-    db.executemany("INSERT INTO context_evidence VALUES (?, ?, ?, ?, ?, ?)", contexts)
 
 
 def build(source_dir: Path, output: Path) -> None:

@@ -36,7 +36,18 @@ The literal CD file contains 16,260 groups, including two groups made entirely o
 
 For ZL3b the database ranks **daiin** first with **788** readable occurrences and **o** first with **25,619** glyph occurrences. The default 36,128 readable words come from 36,278 groups across 5,385 loci on 227 surfaces. Splitting all possible spaces raises the group count to 39,026. The Evidence Atlas publishes 36,272 joined and 39,020 split groups from the same source bytes. Its parser joins six `<~>` drawing interruptions, reduces extended codes to `?`, drops apostrophes, and flattens explicit ligatures. Applying that convention independently matches **every** Atlas word-count row and every U0 character-count row in both spacing modes. [Evidence Atlas data and reuse](https://simoneresearch.com/research/voynich/atlas/data/)
 
-The coverage audit verifies the 21 archived IVTFF sources used to build these databases. [External research](../EXTERNALRESEARCH/) includes original and legacy files, comparison corpora and alphabet schemes for which the sources document a conversion, partial sample, or unavailable corpus.
+The coverage audit verifies the 21 archived IVTFF sources used to build these databases. [Sources](../EXTERNALRESEARCH/) lists their origins, terms, and hashes.
+
+## Tables
+
+Every database has the same four tables.
+
+| Table | One row per | Columns |
+| --- | --- | --- |
+| `editions` | Source edition or reader profile | `id`, `label`, `source_url`, `source_file`, `source_sha256`, `header`, coverage and unit totals, `profile`, `is_default` |
+| `loci` | Transcribed text item in one edition | `edition`, `folio`, `locus`, `transcriber`, `source_line`, `raw` (the IVTFF text as published), `metadata` (page variables such as Currier group `L` and hand `H`, as JSON) |
+| `word_occurrences` | Word group in a locus | `locus_id`, `position`, `word` (normalized), `form` (as written, with alternatives), `certain`, `readable`, `break_before` (a drawing interrupts the line before this word) |
+| `frequency` | Value in one edition and kind | `edition`, `kind` (`words`, `glyphs`, or `characters`), `value`, `count`, `rank` |
 
 ## Query and rebuild
 
@@ -56,21 +67,32 @@ WHERE l.edition = 'ZL3b' AND w.readable = 1 AND w.word = 'daiin'
 ORDER BY w.locus_id, w.position;
 ```
 
+```sql
+-- Occurrences per Currier group
+SELECT json_extract(l.metadata, '$.L') AS currier, COUNT(*) AS occurrences
+FROM word_occurrences AS w
+JOIN loci AS l ON l.id = w.locus_id
+WHERE l.edition = 'ZL3b' AND w.readable = 1 AND w.word = 'qokeedy'
+GROUP BY currier;
+```
+
 ```sh
 python3 -m voynich.build
 python3 -m voynich.audit --report data/ranking-audit.json
 python3 -m unittest discover -s tests
 ```
 
-## Parse and generate in Python
+## Query in Python
 
 ```python
 from voynich import Research
+from voynich.graphs import word_graph
 
 research = Research()
-parsed = research.parse("daiin qokeedy")
-sample = research.context("daiin", exclude="f1r", before=3, after=3, seed=42)
-assert research.parse(sample["generated"]) == sample["parse"]
+ranks = research.rankings("eva", "ZL3b", "words", limit=20)
+lines = research.occurrences("daiin", limit=25)
+after = word_graph(research, word="daiin", mode="neighbors")["after"]
+by_folio = word_graph(research, word="qokeedy", compare="chedy", mode="folios")["folios"]
 ```
 
-The parser resolves Basic EVA joins and reports whether each valid transcription occurs in ZL3b. The generator uses certain neighboring words within an individual locus of the default edition, with a preference for attested triples and distinct folios. It can fall back to an attested pair to extend the sequence or use a fresh folio. Each selected word has a source folio, locus and pair position in its trace. The `exclude` argument omits one starting folio from all evidence. A seed repeats a draw against the same database. The grammar being analyzed is the transliteration notation. Voynichese syntax and meaning remain open research questions.
+`rankings` and `occurrences` page through the same tables the browser shows. `word_graph` counts the words directly before and after a word within one locus, never across a drawing interruption, or reports a word’s count and rate per 1,000 readable words on every folio. Both accept a Currier group and can exclude uncertain readings.

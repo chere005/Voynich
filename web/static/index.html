@@ -23,9 +23,7 @@
         <a href="/" data-route="/">Corpus</a>
         <a href="/facsimiles" data-route="/facsimiles">Manuscript</a>
         <a href="/graph" data-route="/graph">Graphs</a>
-        <a href="/compose" data-route="/compose">Composer</a>
         <a href="/convert" data-route="/convert">Convert</a>
-        <a href="/languages" data-route="/languages">Language Research</a>
         <a href="/guide" data-route="/guide">Guide</a>
       </nav>
       <div class="header-controls">
@@ -36,7 +34,6 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- language-picker -->
     <section id="corpus" data-view="/">
       <div class="hero wrap">
         <div class="hero-copy">
@@ -100,77 +97,11 @@
         <section class="panel concordance" id="concordance" hidden>
           <div class="section-head">
             <div><p class="eyebrow">Selected word</p><h3 id="concordance-word" tabindex="-1"></h3></div>
-            <div class="concordance-actions"><a class="text-link" href="/graph" id="graph-word-link">Graph word <span aria-hidden="true">↗</span></a><a class="text-link" href="/compose" id="compose-word">Use in composer <span aria-hidden="true">↗</span></a></div>
+            <div class="concordance-actions"><a class="text-link" href="/graph" id="graph-word-link">Graph word <span aria-hidden="true">↗</span></a></div>
           </div>
           <p id="concordance-status" role="status"></p>
           <ol class="loci" id="concordance-rows"></ol>
           <button class="button secondary" id="concordance-more" type="button" hidden>Show more occurrences</button>
-        </section>
-      </div>
-    </section>
-
-    <section class="wrap workspace subpage" id="composer" data-view="/compose" hidden>
-      <div class="page-head">
-        <p class="eyebrow">Basic EVA</p>
-        <h1>Voynich composer</h1>
-        <p>Write EVA or build from attested neighbors.</p>
-      </div>
-      <div class="compose-grid">
-        <section class="panel board">
-          <div class="section-head"><div><h2>Write in EVA</h2></div><button class="button secondary small" id="clear" type="button">Clear</button></div>
-          <label for="eva-text">Transliteration</label>
-          <textarea id="eva-text" rows="3" maxlength="4000" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="daiin ol chedy" aria-describedby="keyboard-instructions"></textarea>
-          <p class="keyboard-instructions" id="keyboard-instructions">Type EVA or tap a glyph.</p>
-          <div class="keys" id="eva-keys" role="group" aria-label="QWERTY EVA keyboard"></div>
-          <div class="keyboard-actions">
-            <button type="button" class="button secondary space" data-edit="space">Space</button>
-            <button type="button" class="button secondary" data-edit="backspace" aria-label="Delete previous glyph">⌫</button>
-          </div>
-          <div id="quick-word-row" hidden>
-            <h3>Common words</h3>
-            <div id="quick-words"></div>
-          </div>
-          <div class="preview eva-preview-block">
-            <h3>Script preview</h3>
-            <p class="eva-render eva-companion" id="eva-preview" aria-hidden="true" hidden></p>
-            <p id="preview-empty" class="muted">No text yet.</p>
-          </div>
-          <div class="parsed">
-            <div class="section-head"><h3>Parser</h3><p id="parse-status" role="status"></p></div>
-            <ul id="parse-results"></ul>
-          </div>
-        </section>
-
-        <section class="panel generator">
-          <div class="section-head"><h2>Build from context</h2></div>
-          <p>Start with a word found in ZL3b.</p>
-          <form id="generate-form">
-            <label for="anchor">Starting word</label>
-            <input id="anchor" name="word" value="daiin" maxlength="120" required spellcheck="false" autocapitalize="off" autocomplete="off">
-            <div class="two-fields">
-              <div><label for="before">Words before</label><input type="number" name="before" id="before" value="3" min="0" max="30" required></div>
-              <div><label for="after">Words after</label><input type="number" name="after" id="after" value="3" min="0" max="30" required></div>
-            </div>
-            <div class="two-fields">
-              <div><label for="exclude">Exclude folio <span class="muted">(optional)</span></label><input name="exclude" id="exclude" maxlength="20" placeholder="f1r"></div>
-              <div><label for="seed">Random seed <span class="muted">(optional)</span></label><input name="seed" id="seed" type="number" step="1" placeholder="42"></div>
-            </div>
-            <button class="button primary" type="submit">Build phrase <span aria-hidden="true">→</span></button>
-          </form>
-          <p id="generator-status" role="status"></p>
-          <div id="generated" hidden>
-            <div class="generated-output">
-              <div class="generated-phrase"><p class="transliterated" id="generated-text"></p>
-                <p class="eva-render eva-companion" id="generated-script" aria-hidden="true" hidden></p></div>
-              <button type="button" class="button secondary small" id="use-generated">Put in editor</button>
-            </div>
-            <div class="nearby">
-              <div><h3>Before the anchor</h3><ul id="left-context"></ul></div>
-              <div><h3>After the anchor</h3><ul id="right-context"></ul></div>
-            </div>
-            <h3>Evidence for each step</h3>
-            <ol id="trace"></ol>
-          </div>
         </section>
       </div>
     </section>
@@ -233,10 +164,8 @@
           <a href="#notation">Read the notation</a>
           <a href="#counting">How frequencies work</a>
           <a href="#sqlite">Work with SQLite</a>
-          <a href="#writing">Write and parse</a>
-          <a href="#generation">Generate from context</a>
           <a href="#exploration">Explore the manuscript</a>
-          <a href="#materials">External research</a>
+          <a href="#materials">Sources and reading</a>
           <a href="#credits">Credits and licenses</a>
         </nav>
         <div class="panel guide-text">
@@ -249,7 +178,7 @@
               <li><code>+</code> means generally below the previous item. <code>=</code> means on the same line across a gap. <code>@</code> marks the first item or an unrelated or hard-to-describe position.</li>
               <li><code>P0</code> means ordinary left-aligned paragraph text. <code>Ls</code> marks a star label. A suffix like <code>;H</code> identifies a transcriber in parallel readings.</li>
             </ul>
-            <p><strong>EVA</strong> (Extensible Voynich Alphabet) uses Latin letters to label glyph shapes. An <strong>edition</strong> is a version of a transcription, such as Zandbergen–Landini <code>ZL3b</code> or Takahashi <code>IT2a</code>. <a href="https://www.voynich.nu/transcr.html">Transliteration register</a></p>
+            <p><strong>EVA</strong> (Extensible Voynich Alphabet) uses Latin letters to label glyph shapes. The letters carry no sound values. An <strong>edition</strong> is a version of a transcription, such as Zandbergen–Landini <code>ZL3b</code> or Takahashi <code>IT2a</code>. <a href="https://www.voynich.nu/transcr.html">Transliteration register</a></p>
             <p><strong>Currier A and B</strong> group text by statistical patterns. IVTFF records them as <code>$L=A</code> or <code>$L=B</code>. <a href="https://voynich.nu/extra/img/curr_main.pdf#page=3">Currier’s paper</a></p>
             <p><strong>IVTFF</strong> (Intermediate Voynich MS Transliteration File Format) records text, addresses, and notes.</p>
             <ul class="guide-links">
@@ -275,16 +204,7 @@ FROM frequency
 WHERE edition = 'ZL3b' AND kind = 'words'
 ORDER BY rank, value
 LIMIT 20;</code></pre>
-            <p><a href="/docs/database" target="_blank" rel="noopener">Schema and audit</a></p>
-          </section>
-          <section id="writing">
-            <h2>Write and parse</h2>
-            <p>Type Basic EVA. Separate words with spaces, periods, or line breaks. The parser shows glyphs and attestations.</p>
-          </section>
-          <section id="generation">
-            <h2>Generate from context</h2>
-            <p>Choose a starting word and length. Exclude a folio or set a repeatable seed.</p>
-            <p>Links show attested pairs or triples. The parser checks the result.</p>
+            <p><a href="/docs/database" target="_blank" rel="noopener">Tables, counting rules, and audit</a></p>
           </section>
           <section id="exploration">
             <h2>Explore the manuscript</h2>
@@ -294,14 +214,13 @@ LIMIT 20;</code></pre>
               <li><a href="/convert">Conversion and parallel readings</a></li>
               <li><a href="/download/transcription?format=txt" download>ZL3b text</a></li>
               <li><a href="/download/transcription?format=ivtff" download>ZL3b IVTFF</a></li>
-              <li><a href="/languages">Language Research</a></li>
             </ul>
           </section>
           <section id="materials">
-            <h2>External research</h2>
-            <p>Corpora, papers, and provenance.</p>
+            <h2>Sources and reading</h2>
+            <p>Archived inputs, provenance, and published studies.</p>
             <ul class="guide-links">
-              <li><a href="/docs/EXTERNALRESEARCH" target="_blank" rel="noopener">Research inventory</a></li>
+              <li><a href="/docs/EXTERNALRESEARCH" target="_blank" rel="noopener">Sources and reading list</a></li>
               <li><a href="https://www.kreativekorp.com/software/fonts/voynich/" target="_blank" rel="noopener">Fairfax EVA HD by Rebecca Bettencourt</a></li>
               <li><a href="https://voynich.nu/transcr.html" target="_blank" rel="noopener">René Zandbergen’s transliteration register</a></li>
               <li><a href="https://voynich.nu/software/ivtt/IVTFF_format.pdf" target="_blank" rel="noopener">IVTFF format specification</a></li>
@@ -316,8 +235,7 @@ LIMIT 20;</code></pre>
               <li>Published canonical transcriptions by René Zandbergen, Gabriel Landini, and the credited transcribers are CC0. The workspace derives rankings, normalized text exports, and converted alphabets from the source editions. <a href="https://www.voynich.nu/roadmap.html#cop">Source terms</a> · <a href="/docs/slot-data-notice">Slot data notice</a> · <a href="/docs/slot-code-license">Slot code license</a></li>
               <li>Preferred facsimile canvases and word boxes come from Jonathan Simone’s <em>Voynich Explorer</em> v1, with Ryan Allen’s glyph map. <a href="/docs/explorer-notice">Explorer notices and credits</a> · <a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a></li>
               <li>Fairfax EVA HD by Rebecca Bettencourt, © 2019 Kreative Software. <a href="/docs/voynich-font-license">SIL Open Font License 1.1</a></li>
-              <li>Noto Sans InsPahlavi © 2017–2021 Google Inc. and Noto Sans PsaPahlavi © 2018 Google Inc. <a href="/docs/noto-font-license">SIL Open Font License 1.1</a> · <a href="/docs/unicode-data-license">UnicodeData license</a></li>
-              <li>Historical specimens, adapted illustrations, and research archives. <a href="/docs/languages">Source credits</a> · <a href="/docs/research-source-lock">Research source lock</a> · <a href="/docs/parsig-source-lock">Parsīg source lock</a></li>
+              <li>Archived source editions and datasets. <a href="/docs/research-source-lock">Research source lock</a></li>
             </ul>
           </section>
         </div>

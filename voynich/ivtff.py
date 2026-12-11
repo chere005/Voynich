@@ -7,7 +7,6 @@ from dataclasses import dataclass
 
 BASIC_CHARACTERS = "'abcdefghijklmnopqrstuvxyz"
 JOINS = ("cfh", "ckh", "cph", "cth", "ch", "sh")
-BASIC_GLYPHS = tuple(BASIC_CHARACTERS) + JOINS
 
 _HEADER = re.compile(r"^#=IVTFF (\S{4}) ([12]\.\d)(?: .*)?$")
 _PAGE = re.compile(r"^<(f\d+[rv]\d*|fRos)>\s*(.*)$")
@@ -159,7 +158,3 @@ def units(word: str, alphabet: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
         if code.startswith("@") and not 128 <= int(code[1:4]) <= 255:
             raise ValueError(f"Out-of-range IVTFF character escape: {code}")
     return glyphs, characters
-
-
-def is_basic_word(word: str) -> bool:
-    return bool(word) and all(char in BASIC_CHARACTERS for char in word)

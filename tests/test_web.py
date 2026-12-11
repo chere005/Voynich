@@ -34,12 +34,9 @@ class WorkspaceTest(unittest.TestCase):
 
     def test_each_workspace_page_is_addressable(self):
         for route, heading in [
-            ("/", "Corpus explorer"), ("/compose", "Composer"),
+            ("/", "Corpus explorer"),
             ("/facsimiles", "Manuscript facsimiles"), ("/guide", "Guide"),
-            ("/graph", "Text graphs"), ("/convert", "Convert notation"), ("/parsig", "Parsīg and Voynichese"),
-            ("/languages", "Language Research"), ("/languages/latin", "Latin and Voynichese"),
-            ("/languages/hebrew", "Hebrew and Voynichese"), ("/languages/italian", "Italian and Voynichese"),
-            ("/numbers", "Numbers in the Voynich"),
+            ("/graph", "Text graphs"), ("/convert", "Convert notation"),
         ]:
             with self.subTest(route=route):
                 status, headers, body = self.request(route)
@@ -51,22 +48,12 @@ class WorkspaceTest(unittest.TestCase):
                 self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
                 self.assertNotIn(b'Voynich Lab', body)
 
-    def test_numbers_page_links_to_pinned_marginal_loci(self):
-        status, _, page = self.request("/numbers")
-        self.assertEqual(status, 200)
-        page = page.decode()
-        self.assertIn('/facsimile/preview/1006171.jpg', page)
-        self.assertIn('/facsimile/preview/1006210.jpg', page)
-        self.assertIn('folio=f49v&amp;locus=f49v.3%2C%2AL0', page)
-        self.assertIn('folio=f76r&amp;locus=f76r.37%2C%2AL0', page)
-        self.assertIn('folio=f15v&amp;locus=f15v.2%2C%2BP0', page)
-        self.assertIn('poror.orshy', page)
-        self.assertIn('occurs 1 time', page)
-        self.assertIn('occurs 2 times', page)
-        self.assertIn('records 9 detached signs', page)
-        status, _, docs = self.request("/docs/numbers")
-        self.assertEqual(status, 200)
-        self.assertIn(b'f49v.33,*L0', docs)
+    def test_removed_routes_are_not_found(self):
+        for route in ("/compose", "/languages", "/languages/latin", "/parsig", "/numbers",
+                      "/api/generate", "/api/parse", "/api/keyboard", "/api/corpus-hypergraph",
+                      "/api/language-comparison"):
+            with self.subTest(route=route):
+                self.assertEqual(self.request(route)[0], 404)
 
     def test_transcription_glyph_assets_are_available_from_the_loopback_server(self):
         status, headers, js = self.request('/assets/transcription-glyphs.js')
@@ -92,24 +79,12 @@ class WorkspaceTest(unittest.TestCase):
             self.assertEqual(list(workers.map(fetch, assets)), [200] * len(assets))
 
     def test_readonly_routes_keep_parameters_and_unicode(self):
-        with patch.object(self.server.research, "parse", return_value={"valid": False}) as parse:
-            status, _, body = self.request("/api/parse?text=daiin%20%E1%B5%AB")
+        with patch.object(self.server.research, "rankings", return_value={"rows": []}) as rankings:
+            status, _, body = self.request("/api/rankings?query=daiin%20%E1%B5%AB&kind=glyphs")
             self.assertEqual(status, 200)
-            self.assertEqual(json.loads(body), {"valid": False})
-            parse.assert_called_once_with("daiin ᵫ")
-        with patch.object(self.server.research, "context", return_value={"generated": "daiin ol"}) as context:
-            status, _, body = self.request("/api/generate?word=daiin&before=0&after=1&exclude=f1r&seed=42")
-            self.assertEqual(status, 200)
-            self.assertEqual(json.loads(body)["generated"], "daiin ol")
-            context.assert_called_once_with("daiin", exclude="f1r", before=0, after=1, seed=42)
-
-    def test_keyboard_inventory_exposes_joined_glyphs(self):
-        status, _, body = self.request("/api/keyboard")
-        self.assertEqual(status, 200)
-        glyphs = json.loads(body)["glyphs"]
-        self.assertIn("cph", glyphs)
-        self.assertIn("'", glyphs)
-        self.assertNotIn("w", glyphs)
+            self.assertEqual(json.loads(body), {"rows": []})
+            rankings.assert_called_once_with(alphabet="eva", edition=None, kind="glyphs", query="daiin ᵫ",
+                                             limit=100, offset=0)
 
     def test_download_and_request_validation(self):
         (self.data_dir / "eva.sqlite3").write_bytes(b"test database")
@@ -120,7 +95,7 @@ class WorkspaceTest(unittest.TestCase):
         self.assertEqual((status, headers["Content-Length"], body), (200, "13", b""))
         self.assertEqual(self.request("/download/sqlite?alphabet=..%2F..%2Fprivate")[0], 400)
         self.assertEqual(self.request("/api/rankings?offset=0&offset=2")[0], 400)
-        self.assertEqual(self.request("/api/generate?word=daiin&seed=one")[0], 400)
+        self.assertEqual(self.request("/api/rankings?limit=one")[0], 400)
         self.assertEqual(self.request("/assets/../index.html")[0], 404)
         self.assertEqual(self.request("/", headers={"Host": "untrusted.example"})[0], 400)
 
