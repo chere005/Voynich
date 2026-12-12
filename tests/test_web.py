@@ -52,7 +52,7 @@ class WorkspaceTest(unittest.TestCase):
                 self.assertNotIn(b'Voynich Lab', body)
 
     def test_pages_link_assets_by_content_version(self):
-        for route, names in [("/", ["lab.js", "lab.css", "transcription-glyphs.js"]),
+        for route, names in [("/", ["lab.js", "lab.css", "transcription-glyphs.js", "glyph-outlines.js"]),
                              ("/graph", ["graph.js", "graph.css", "lab.js", "corpus-graph.js",
                                          "corpus-layout.js", "corpus-wire.js"]),
                              ("/robustness", ["robustness.js", "robustness.css"])]:

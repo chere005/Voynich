@@ -5,7 +5,7 @@ root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$root"
 
 host=ssh.nyc1.nearlyfreespeech.net
-bundle=$(mktemp -d)
+bundle=$(mktemp -d "${TMPDIR:-/tmp}/voynich.XXXXXXXX")
 stage=
 cleanup() {
   rm -rf "$bundle"
@@ -36,6 +36,7 @@ live=/home/public/voynich
 
 test -x "$front/workspace.cgi"
 test -s "$front/assets/transcription-glyphs.js"
+test -s "$front/assets/glyph-outlines.js"
 test -s "$front/assets/corpus-layout.js"
 test -s "$front/assets/corpus-graph.js"
 test -s "$front/assets/corpus-wire.js"

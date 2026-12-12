@@ -70,7 +70,7 @@ function corpusHypergraph(data, scope, onFocus, onGroup) {
   const relationScale = local ? occurrenceScale(edges.map(([, count]) => count), 3.2, 8.5) : null;
   const glyphOptions = { alphabet: data.alphabet, partial: true };
   const romanFont = '600 12px ui-monospace, monospace';
-  const handwritingFont = '17px "Fairfax EVA HD", Georgia, serif';
+  const handwriting = new Map();
   const dictionary = new Map(words.map(([word], index) => [word, index]));
   const incidence = words.map(() => []);
   const allGroups = edges.map(([members], index) => {
@@ -98,7 +98,6 @@ function corpusHypergraph(data, scope, onFocus, onGroup) {
   let lastFocused = -2;
   let orbitEnabled = true;
   let mapExtent = layoutExtent;
-  let handwritingReady = false;
   let focused = -1;
   let active = -1;
   let page = 0;
@@ -148,32 +147,42 @@ function corpusHypergraph(data, scope, onFocus, onGroup) {
     countKey.replaceChildren(...keys);
   }
 
+  function labelGlyphs(index) {
+    if (!handwriting.has(index)) {
+      const face = window.VoynichGlyphs.text(words[index][0], glyphOptions);
+      // Only retain paths for recently visible labels as the corpus rotates.
+      if (handwriting.size >= 256) handwriting.delete(handwriting.keys().next().value);
+      handwriting.set(index, window.VoynichGlyphs.canvas(face, 20));
+    }
+    return handwriting.get(index);
+  }
+
   function paintLabels(indices, theme, highlighted) {
-    const showHandwriting = handwritingReady && document.documentElement.dataset.evaGlyphs !== 'off';
+    const showHandwriting = document.documentElement.dataset.evaGlyphs !== 'off';
     ctx.lineJoin = 'round';
+    ctx.font = romanFont;
     const boxes = [];
     const size = markerScale();
+    const available = Math.max(1, viewport.width - 12);
     for (const index of indices) {
       const x = positions[2 * index] * camera.scale + camera.x;
       const y = positions[2 * index + 1] * camera.scale + camera.y;
       if (x < 0 || y < 0 || x > viewport.width || y > viewport.height) continue;
       const label = words[index][0];
-      ctx.font = romanFont;
-      const width = ctx.measureText(label).width;
-      const handwriting = showHandwriting ? window.VoynichGlyphs?.text(label, glyphOptions) : '';
-      let labelWidth = width;
-      if (handwriting) {
-        ctx.font = handwritingFont;
-        labelWidth += 7 + ctx.measureText(handwriting).width;
-      }
+      const width = Math.min(available, ctx.measureText(label).width);
+      const hand = showHandwriting ? labelGlyphs(index) : null;
+      const stacked = hand && width + 8 + hand.width > available;
+      const labelWidth = stacked ? Math.min(available, Math.max(width, hand.width)) : width + (hand ? 8 + hand.width : 0);
       const radius = wordRadii[index] * size;
       const padding = radius + 5;
       const right = x + padding;
       const left = x - padding - labelWidth;
-      const start = right + labelWidth <= viewport.width - 3 ? right : Math.max(3, left);
-      const baseline = Math.max(18, y - 5);
-      if (boxes.some(box => Math.abs(box.baseline - baseline) < 20 && start - 3 < box.right && start + labelWidth + 3 > box.left)) continue;
-      boxes.push({ baseline, left: start - 3, right: start + labelWidth + 3 });
+      const start = right + labelWidth <= viewport.width - 6 ? right : Math.max(6, left);
+      const baseline = Math.max(stacked ? 40 : 20, y - 5);
+      const top = baseline - (stacked ? 38 : 19);
+      const bottom = baseline + 6;
+      if (boxes.some(box => top < box.bottom && bottom > box.top && start - 3 < box.right && start + labelWidth + 3 > box.left)) continue;
+      boxes.push({ top, bottom, left: start - 3, right: start + labelWidth + 3 });
       if (highlighted.has(index)) {
         ctx.beginPath();
         ctx.arc(x, y, radius + 2.5, 0, 2 * Math.PI);
@@ -184,13 +193,17 @@ function corpusHypergraph(data, scope, onFocus, onGroup) {
       ctx.lineWidth = 3;
       ctx.strokeStyle = theme.paper;
       ctx.fillStyle = theme.ink;
-      ctx.font = romanFont;
-      ctx.strokeText(label, start, baseline);
-      ctx.fillText(label, start, baseline);
-      if (handwriting) {
-        ctx.font = handwritingFont;
-        ctx.strokeText(handwriting, start + width + 7, baseline);
-        ctx.fillText(handwriting, start + width + 7, baseline);
+      const romanY = stacked ? baseline - 23 : baseline;
+      ctx.strokeText(label, start, romanY, available);
+      ctx.fillText(label, start, romanY, available);
+      if (hand) {
+        ctx.save();
+        ctx.translate(stacked ? start : start + width + 8, baseline);
+        if (hand.width > available) ctx.scale(available / hand.width, 1);
+        ctx.fillStyle = highlighted.has(index) ? theme.selection : theme.accent;
+        ctx.stroke(hand.path);
+        ctx.fill(hand.path);
+        ctx.restore();
       }
     }
   }
@@ -902,11 +915,6 @@ function corpusHypergraph(data, scope, onFocus, onGroup) {
   visibility.observe(canvas);
   const theme = new MutationObserver(redraw);
   theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-eva-glyphs'] });
-  document.fonts.load(handwritingFont, 'a\u{FF409}').then(fonts => {
-    if (signal.aborted || !fonts.length) return;
-    handwritingReady = true;
-    redraw();
-  }).catch(() => {});
   const viewControls = [orbitButton, panButton, spinButton, frontButton, topButton, sideButton, perspectiveButton, rotateLeft, rotateRight,
     $('#corpus-graph-zoom-in'), $('#corpus-graph-zoom-out'), $('#corpus-graph-fit')];
   let fitRequested = false;

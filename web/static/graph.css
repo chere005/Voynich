@@ -37,7 +37,7 @@
 .graph-canvas svg { display: block; width: 100%; min-width: 490px; height: auto; color: var(--ink); }
 .graph-canvas text { fill: var(--ink); font: 14px/1 system-ui, sans-serif; }
 .graph-canvas .graph-word-svg { font: 650 17px/1 ui-monospace, monospace; }
-.graph-canvas .graph-word-hand { font: 16px/1 'Fairfax EVA HD', Georgia, serif; pointer-events: none; }
+.graph-canvas .graph-word-hand { fill: var(--ink); pointer-events: none; }
 :root:not([data-eva-glyphs='off']) .graph-canvas .graph-paired-roman { font-size: 14px; transform: translateY(-15px); }
 :root[data-eva-glyphs='off'] .graph-canvas .graph-root-count { transform: translateY(-10px); }
 .graph-canvas .graph-small-svg { font-size: 12px; fill: var(--muted); }

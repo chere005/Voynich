@@ -29,7 +29,8 @@ function link(text, href, className) {
 }
 
 const glyphPreference = 'voynich-eva-glyphs';
-const supportedEVA = /^[a-vx-z']+$/i;
+const glyphsAvailable = Boolean(window.VoynichOutlines && window.VoynichTranscriptionGlyphs);
+const evaGroups = /\{([^{}]+)\}|(c@\d{3};h)|@\d{3};|c[kfpt]h|sh|./gu;
 const unknownGlyph = '⋯';
 const unknownGlyphHint = 'Unmapped manuscript glyphs are shown as ⋯.';
 const strokeGlyphHint = 'Sign containing stroke ';
@@ -39,25 +40,36 @@ function mappedGlyph(map, key) {
   return map && Object.hasOwn(map, key) ? map[key] : undefined;
 }
 
-function glyphUnit(unit, alphabet, maps, kind) {
-  const direct = mappedGlyph(kind === 'character' ? maps?.characters : undefined, unit) || mappedGlyph(maps?.glyphs, unit);
-  if (direct) return direct;
-  if (alphabet === 'eva') {
-    if (supportedEVA.test(unit)) return unit;
-    if (unit.startsWith('{') && unit.endsWith('}')) return glyphWord(unit.slice(1, -1), alphabet, maps);
-    return mappedGlyph(maps?.extended, unit) || unknownGlyph;
+// The transcription stays intact. Fairfax uses selected capitals to join strokes.
+function evaHand(word, maps) {
+  function sign(unit) {
+    if (/^[a-vx-zAEFHIKOPSTY']$/.test(unit)) return unit;
+    return mappedGlyph(maps.extended, unit) || mappedGlyph(maps.glyphs, unit) || unknownGlyph;
   }
-  return unknownGlyph;
+  return word.replace(evaGroups, (unit, explicit, bench) => {
+    const group = explicit || bench;
+    if (!group) return mappedGlyph(maps.joins, unit) || sign(unit);
+    const equivalent = mappedGlyph(maps.glyphs, group);
+    if (equivalent) return equivalent;
+    const parts = group.match(/@\d{3};|./gu);
+    return parts.map((part, index) =>
+      sign(index < parts.length - 1 ? mappedGlyph(maps.connectors, part) || part : part)).join('');
+  });
+}
+
+function glyphUnit(unit, alphabet, maps, kind) {
+  if (alphabet === 'eva') return evaHand(unit, maps);
+  const direct = mappedGlyph(kind === 'character' ? maps?.characters : undefined, unit) || mappedGlyph(maps?.glyphs, unit);
+  return direct || unknownGlyph;
 }
 
 function glyphWord(word, alphabet, maps) {
+  if (alphabet === 'eva') return evaHand(word, maps);
   const whole = mappedGlyph(maps?.glyphs, word);
   if (whole) return whole;
-  if (alphabet === 'eva' && supportedEVA.test(word)) return word;
 
   let units;
-  if (alphabet === 'eva') units = word.match(/\{[^{}]+\}|@\d{3};|./gu);
-  else if (alphabet === 'sta') units = word.match(/[A-Z][a-z0-9]|@\d{3};|./gu);
+  if (alphabet === 'sta') units = word.match(/[A-Z][a-z0-9]|@\d{3};|./gu);
   else if (alphabet === 'aaa') units = word.match(/[a-z]\d(?:[:~][a-z]\d)*|@\d{3};|./gu);
   else if (maps?.glyphs) {
     let keys = glyphKeys.get(maps.glyphs);
@@ -79,8 +91,9 @@ function glyphWord(word, alphabet, maps) {
 }
 
 function glyphText(text, { alphabet = 'eva', unit = 'reading', partial = false } = {}) {
-  if (typeof text !== 'string' || !text.trim()) return '';
+  if (!glyphsAvailable || typeof text !== 'string' || !text.trim()) return '';
   const maps = window.VoynichTranscriptionGlyphs?.[alphabet];
+  if (!maps) return unknownGlyph;
   const encoded = text.trim();
   let shown;
   if (unit === 'glyph' || unit === 'character') shown = glyphUnit(encoded, alphabet, maps, unit);
@@ -93,11 +106,68 @@ function glyphText(text, { alphabet = 'eva', unit = 'reading', partial = false }
   return shown.replace(/⋯+/g, unknownGlyph);
 }
 
+// Use the same contours and advances in inline readings, diagrams, and canvas
+// labels. A browser that blocks downloadable fonts must never show Latin text here.
+const glyphSVG = 'http://www.w3.org/2000/svg';
+const missingSign = [840, 'M60 250h120v120H60zM360 250h120v120H360zM660 250h120v120H660z'];
+
+function layoutGlyphs(face, draw) {
+  let offset = 0;
+  for (const sign of face) {
+    const [advance, path] = window.VoynichOutlines.signs[sign] || missingSign;
+    if (path) draw(offset, path);
+    offset += advance;
+  }
+  return offset;
+}
+
+function glyphGroup(face) {
+  const group = document.createElementNS(glyphSVG, 'g');
+  const width = layoutGlyphs(face, (offset, data) => {
+    const path = document.createElementNS(glyphSVG, 'path');
+    path.setAttribute('d', data);
+    path.setAttribute('transform', `translate(${offset} 0)`);
+    group.append(path);
+  });
+  return { group, width };
+}
+
+function inlineGlyphs(face) {
+  const { ascent, descent, units } = window.VoynichOutlines;
+  const fragment = document.createDocumentFragment();
+  for (const part of face.match(/\s+|\S+/gu) || []) {
+    if (!part.trim()) {
+      fragment.append(part);
+      continue;
+    }
+    const svg = document.createElementNS(glyphSVG, 'svg');
+    const { group, width } = glyphGroup(part);
+    svg.setAttribute('viewBox', `0 ${-ascent} ${width} ${ascent + descent}`);
+    svg.setAttribute('width', `${width / units}em`);
+    group.setAttribute('transform', 'scale(1 -1)');
+    svg.append(group);
+    fragment.append(svg);
+  }
+  return fragment;
+}
+
+const signPaths = new Map();
+function canvasGlyphs(face, size) {
+  const path = new Path2D();
+  const scale = size / window.VoynichOutlines.units;
+  const width = layoutGlyphs(face, (offset, data) => {
+    if (!signPaths.has(data)) signPaths.set(data, new Path2D(data));
+    path.addPath(signPaths.get(data), new DOMMatrix([scale, 0, 0, -scale, offset * scale, 0]));
+  });
+  return { path, width: width * scale };
+}
+
 function setGlyphs(element, text, options) {
   const face = glyphText(text, options);
   element.classList.add('eva-companion');
   element.setAttribute('aria-hidden', 'true');
-  element.dataset.evaText = face;
+  element.replaceChildren();
+  if (face) element.append(inlineGlyphs(face));
   element.hidden = !face;
   const group = face && options?.alphabet === 'aaa' && options.unit === 'character'
     && mappedGlyph(window.VoynichTranscriptionGlyphs?.aaa?.context, text.trim());
@@ -114,7 +184,9 @@ function appendGlyphs(parent, text, options) {
   return element;
 }
 
-window.VoynichGlyphs = Object.freeze({ append: appendGlyphs, set: setGlyphs, text: glyphText });
+window.VoynichGlyphs = Object.freeze({
+  append: appendGlyphs, set: setGlyphs, text: glyphText, group: glyphGroup, canvas: canvasGlyphs,
+});
 
 function installGlyphPreference() {
   const toggle = $('#eva-glyph-switch');
@@ -123,6 +195,12 @@ function installGlyphPreference() {
   function apply(enabled) {
     root.dataset.evaGlyphs = enabled ? 'on' : 'off';
     toggle.setAttribute('aria-pressed', String(enabled));
+  }
+  if (!glyphsAvailable) {
+    apply(false);
+    toggle.disabled = true;
+    toggle.textContent = 'Glyphs unavailable';
+    return;
   }
   let saved;
   try { saved = localStorage.getItem(glyphPreference); } catch { /* The toggle still works in this tab. */ }

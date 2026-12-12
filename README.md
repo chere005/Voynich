@@ -72,6 +72,8 @@ The [robustness report](data/robustness.json) recomputes seven published statist
 
 The tests run against local data. The facsimile index comes from Yale’s original IIIF manifest. The embedded `.wm` is ready to open. Rebuilding its scan assets via `python3 tools/build_facsimile.py` uses Pillow and Yale’s IIIF server. See [facsimile provenance](facsimile/README.md) for coverage and image credits.
 
+The graphs and readings draw the same Voynichese outlines even when the browser blocks web fonts. Rebuild the transcription tables with `python3 tools/build_transcription_glyphs.py` and the outlines with `python3 tools/build_glyph_outlines.py`. Only the second command requires fontTools.
+
 `tools/deploy-nfs.sh` builds the hosted edition from the committed source and publishes it at `/voynich/`.
 
 ## Sources and reading

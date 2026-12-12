@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/lab.css">
   <script src="/assets/transcription-glyphs.js" defer></script>
+  <script src="/assets/glyph-outlines.js" defer></script>
   <script src="/assets/lab.js" defer></script>
   <!-- feature-assets -->
 </head>
@@ -190,15 +191,15 @@
             <p><strong>IVTFF</strong> (Intermediate Voynich MS Transliteration File Format) records text, addresses, and notes.</p>
             <ul class="guide-links">
               <li><code>.</code> marks a word gap and <code>,</code> an uncertain gap. <code>&lt;-&gt;</code> and <code>&lt;~&gt;</code> mark gaps interrupted by a drawing.</li>
-              <li><code>?</code> means one unreadable character and <code>???</code> an unknown number. <span class="eva-pair"><code>[s:r]</code><span class="eva-glyph eva-companion" data-eva-text="s r" aria-hidden="true"></span></span> gives alternatives, most likely first.</li>
-              <li><span class="eva-pair"><code>{ck}</code><span class="eva-glyph eva-companion" data-eva-text="ck" aria-hidden="true"></span></span> marks joined characters. <span class="eva-pair"><code>@194;</code><span class="eva-glyph eva-companion" data-voynich-reading="@194;" aria-hidden="true"></span></span> encodes an extended character.</li>
+              <li><code>?</code> means one unreadable character and <code>???</code> an unknown number. <span class="eva-pair"><code>[s:r]</code><span class="eva-glyph eva-companion" data-voynich-reading="s r" aria-hidden="true"></span></span> gives alternatives, most likely first.</li>
+              <li><span class="eva-pair"><code>{ck}</code><span class="eva-glyph eva-companion" data-voynich-reading="{ck}" aria-hidden="true"></span></span> marks joined characters. <span class="eva-pair"><code>@194;</code><span class="eva-glyph eva-companion" data-voynich-reading="@194;" aria-hidden="true"></span></span> encodes an extended character.</li>
               <li><code>&lt;%&gt;</code> and <code>&lt;$&gt;</code> mark paragraph boundaries. <code>&lt;!…&gt;</code> is a transcriber’s note.</li>
             </ul>
             <p><a href="https://www.voynich.nu/software/ivtt/IVTFF_format.pdf#page=20">IVTFF specification, §§ 6.4–6.7</a></p>
           </section>
           <section id="counting">
             <h2>How frequencies work</h2>
-            <p>Choose a system and edition. EVA counts <span class="eva-pair"><code>ch</code><span class="eva-glyph eva-companion" data-eva-text="ch" aria-hidden="true"></span></span> as one glyph and two characters.</p>
+            <p>Choose a system and edition. EVA counts <span class="eva-pair"><code>ch</code><span class="eva-glyph eva-companion" data-voynich-reading="ch" aria-hidden="true"></span></span> as one glyph and two characters.</p>
             <p><strong>Voynichese glyphs</strong> shows the handwriting beside each notation. Cuva and AAA show representative forms. <code>⋯</code> marks an unavailable glyph. <a href="/facsimiles?folio=f68r2&amp;locus=f68r2.31%2C%40Cc">Unreadable signs on f68r2</a> · <a href="/docs/voynich-font-license">Font license</a></p>
             <p>A token is one occurrence of a word or glyph. Equal counts share ranks. Defaults join uncertain gaps and skip unreadable words.</p>
             <p>Filters preserve ranks. Select a word for its concordance.</p>

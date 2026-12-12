@@ -11,7 +11,21 @@ RESEARCH = ROOT / 'EXTERNALRESEARCH'
 STATIC = ROOT / 'web/static'
 ESCAPE = re.compile(r'@[0-9]{3};|[^{}]')
 EVA_HAND = frozenset("'abcdefghijklmnopqrstuvxyzAEFHIKOPSTY")
+EVA_CONNECTORS = {letter.lower(): letter for letter in EVA_HAND if letter.isupper()}
+EVA_JOINS = {'sh': 'Sh', 'ckh': 'cKh', 'cth': 'cTh', 'cph': 'cPh', 'cfh': 'cFh'}
+EVA_GROUPS = re.compile(r'\{([^{}]+)\}|' + '|'.join(EVA_JOINS))
 AAA_STROKE = re.compile('[a-z][0-9]')
+
+
+def eva_display(value):
+    """Apply the five implicit IVTT joins and explicit EVA ligatures."""
+    def connect(match):
+        if match[1] is None:
+            return EVA_JOINS[match[0]]
+        units = ESCAPE.findall(match[1])
+        return ''.join(EVA_CONNECTORS.get(unit, unit) for unit in units[:-1]) + units[-1]
+
+    return EVA_GROUPS.sub(connect, value)
 
 
 def native_map(font, name):
@@ -47,7 +61,8 @@ def extended_hand(data):
     extended = {}
     for code in range(128, 256):
         letter = bytes([code]).decode('cp1252', errors='ignore')
-        if not letter or letter.isspace():
+        # Browsers hide the soft hyphen. Keep the native private-use mapping for @173;.
+        if not letter or letter.isspace() or letter == '\u00ad':
             continue
         point = ord(letter)
         for index in range(count):
@@ -90,15 +105,23 @@ def build_glyph_maps(font, bitrans, slot_source):
         return ''.join(signs) if signs and all(signs) else None
 
     def render_eva(value):
-        return native_render(eva, value)
+        return native_render(eva, eva_display(value))
 
     def render_v101(value):
         return native_render(v101_font, value)
 
+    sta_eva = rules(bitrans, 'STA-Eva_def')
+    sta_v101 = shapes(rules(bitrans, 'STA-v101_def'), render_v101)
+    # A few rare EVA signs have no outline in the EVA encoding. Use only
+    # documented V101 equivalents for the very same STA sign.
+    alternatives = {
+        reading.strip('{}'): sta_v101[code] for code, reading in sta_eva.items()
+        if code in sta_v101 and '@' in reading and not render_eva(reading)
+    }
     sta = {
         **shapes(rules(bitrans, 'STA-Eva_Eint'), render_eva),
-        **shapes(rules(bitrans, 'STA-v101_def'), render_v101),
-        **shapes(rules(bitrans, 'STA-Eva_def'), render_eva),
+        **sta_v101,
+        **shapes(sta_eva, render_eva),
     }
     slot_to_eva = slot_source.split('public static String toEva(String txt)', 1)[1].split('return txt;', 1)[0]
     slot_codes = dict(re.findall(r'txt\.replace\("([A-Z])", "([a-z]+)"\)', slot_to_eva))
@@ -126,7 +149,7 @@ def build_glyph_maps(font, bitrans, slot_source):
     # The standalone Z denotes the pedestal in the FSG alphabet description.
     fsg.setdefault('Z', 'ch')
     return {
-        'eva': {'extended': eva_font},
+        'eva': {'extended': eva_font, 'glyphs': alternatives, 'joins': EVA_JOINS, 'connectors': EVA_CONNECTORS},
         'currier': {'glyphs': shapes(rules(bitrans, 'Curr-Eva_def'), render_eva)},
         'fsg': {'glyphs': fsg},
         'v101': {'glyphs': v101_font},

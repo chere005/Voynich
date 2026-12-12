@@ -118,8 +118,14 @@
     const handwriting = window.VoynichGlyphs?.text(word, { alphabet, partial: true });
     if (!handwriting) return [roman];
     roman.classList.add('graph-paired-roman');
-    const face = svg('text', { ...attributes, y: y + 12, class: 'graph-word-svg graph-word-hand eva-companion', 'aria-hidden': 'true' }, shortWord(handwriting, 10));
-    return [roman, face];
+    const { group, width } = window.VoynichGlyphs.group(handwriting);
+    const scale = 19 / window.VoynichOutlines.units;
+    const horizontal = Math.min(scale, (anchor === 'middle' ? 140 : 120) / width);
+    const start = anchor === 'middle' ? x - width * horizontal / 2 : x;
+    group.setAttribute('class', 'graph-word-svg graph-word-hand eva-companion');
+    group.setAttribute('aria-hidden', 'true');
+    group.setAttribute('transform', `translate(${start} ${y + 12}) scale(${horizontal} ${-scale})`);
+    return [roman, group];
   }
 
   function resetWord(word) {

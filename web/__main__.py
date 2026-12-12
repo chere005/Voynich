@@ -38,6 +38,7 @@ _ASSETS = {
     "lab.css": (_STATIC / "lab.css", "text/css; charset=utf-8"),
     "lab.js": (_STATIC / "lab.js", "text/javascript; charset=utf-8"),
     "transcription-glyphs.js": (_STATIC / "transcription-glyphs.js", "text/javascript; charset=utf-8"),
+    "glyph-outlines.js": (_STATIC / "glyph-outlines.js", "text/javascript; charset=utf-8"),
     "corpus-graph.js": (_STATIC / "corpus-graph.js", "text/javascript; charset=utf-8"),
     "corpus-layout.js": (_STATIC / "corpus-layout.js", "text/javascript; charset=utf-8"),
     "corpus-wire.js": (_STATIC / "corpus-wire.js", "text/javascript; charset=utf-8"),
