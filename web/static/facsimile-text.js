@@ -4,8 +4,6 @@
   const panel = document.getElementById('folio-text');
   if (!panel || workspaceRoute() !== '/facsimiles') return;
   const get = (id) => document.getElementById(id);
-  const stage = get('scan-stage');
-  const image = get('folio-image');
   const surfaceSelect = get('folio-surface');
   const viewControl = get('folio-text-mode');
   const boxControl = get('folio-overlay-mode');
@@ -19,29 +17,20 @@
   const status = get('folio-text-status');
   const copy = get('copy-folio-text');
   const showWord = get('show-folio-word');
-  const layer = document.createElement('div');
-  layer.id = 'folio-word-layer';
-  layer.className = 'folio-word-layer';
-  layer.setAttribute('role', 'group');
-  layer.setAttribute('aria-label', 'Word boxes on the scan');
-  stage.append(layer);
-
-  let packet;
+  const views = new Map();
+  let current;
   let surface;
   let selected;
-  let pending;
   let visibleTier = 'safe';
-  let tokens = new Map();
-  let matches = new Map();
   const number = new Intl.NumberFormat();
 
   function tokenKey(locus, position) {
     return `${locus}:${position}`;
   }
 
-  function buildIndexes() {
-    tokens = new Map();
-    matches = new Map();
+  function buildIndexes(surface) {
+    const tokens = new Map();
+    const matches = new Map();
     for (const line of surface.loci) {
       for (const token of line.tokens) {
         const key = tokenKey(line.locus, token.position);
@@ -52,9 +41,10 @@
         if (!tokens.has(key)) tokens.set(key, { key, line, matches: [] });
         const entry = tokens.get(key);
         entry.matches.push(match);
-        matches.set(match.id, entry);
+        matches.set(match.id, { match, entry });
       }
     }
+    return { tokens, matches, surface };
   }
 
   function plainText(mode = viewControl.value) {
@@ -102,35 +92,43 @@
     refreshText();
   }
 
-  function boxFor(match) {
-    return boxControl.value === 'safe' ? match.safe_box : match.box || match.safe_box;
-  }
-
   function setBoxMode(mode) {
     if (mode !== 'off') visibleTier = mode;
     boxControl.value = mode;
-    boxToggle.setAttribute('aria-pressed', String(mode !== 'off' && !boxToggle.disabled));
     drawBoxes();
   }
 
-  function drawBoxes() {
-    layer.replaceChildren();
-    layer.hidden = !surface || boxControl.value === 'off' || image.hidden || !image.complete || !image.naturalWidth;
-    if (layer.hidden) return;
-    const { width, height } = packet.scan;
+  function drawLayer(view) {
+    const { layer, pane, index } = view;
+    const { image } = pane;
+    layer.hidden = !index || boxControl.value === 'off' || image.hidden || !image.complete || !image.naturalWidth;
+    if (layer.hidden) {
+      layer.replaceChildren();
+      view.drawn = undefined;
+      return;
+    }
+    // Keep keyboard focus when the facing scan finishes loading or becomes active.
+    const safe = boxControl.value === 'safe' && index.surface.default_boxes > 0;
+    if (view.drawn === index && view.safe === safe) {
+      if (view !== current || !selected) {
+        for (const box of layer.querySelectorAll('[aria-pressed="true"]')) box.setAttribute('aria-pressed', 'false');
+      }
+      return;
+    }
+    view.drawn = index;
+    view.safe = safe;
+    const { width, height } = view.packet.scan;
     const fragment = document.createDocumentFragment();
-    for (const [id, entry] of matches) {
-      const match = entry.matches.find((candidate) => candidate.id === id);
-      const box = boxFor(match);
+    for (const [id, { match, entry }] of index.matches) {
+      const box = safe ? match.safe_box : match.box || match.safe_box;
       if (!box) continue;
       const [x0, y0, x1, y1] = box;
-      const button = document.createElement('button');
+      const button = node('button', undefined, 'folio-word-box');
       button.type = 'button';
-      button.className = 'folio-word-box';
       button.dataset.key = entry.key;
       button.dataset.match = id;
       button.setAttribute('aria-label', `${match.word || 'Unreadable word'}, ${entry.line.locus}`);
-      button.setAttribute('aria-pressed', String(selected?.key === entry.key));
+      button.setAttribute('aria-pressed', String(view === current && selected?.key === entry.key));
       button.tabIndex = fragment.firstChild ? -1 : 0;
       Object.assign(button.style, {
         left: `${100 * x0 / width}%`, top: `${100 * y0 / height}%`,
@@ -138,7 +136,14 @@
       });
       fragment.append(button);
     }
-    layer.append(fragment);
+    layer.replaceChildren(fragment);
+  }
+
+  function drawBoxes() {
+    boxToggle.disabled = ![...views.values()].some(view => view.index?.surface.located);
+    boxToggle.title = boxToggle.disabled ? 'No word boxes on this scan' : 'Show or hide word boxes';
+    boxToggle.setAttribute('aria-pressed', String(boxControl.value !== 'off' && !boxToggle.disabled));
+    for (const view of views.values()) drawLayer(view);
   }
 
   function addAction(fragment, caption, path, options) {
@@ -172,7 +177,7 @@
   }
 
   function highlight(entry) {
-    for (const container of [layer, lineList]) {
+    for (const container of [current.layer, lineList]) {
       for (const active of container.querySelectorAll('[aria-pressed="true"]')) active.setAttribute('aria-pressed', 'false');
       for (const picked of container.querySelectorAll(`[data-key="${CSS.escape(entry.key)}"]`)) picked.setAttribute('aria-pressed', 'true');
     }
@@ -191,7 +196,7 @@
   }
 
   function inspect(key, matchId) {
-    const entry = tokens.get(key);
+    const entry = current.index.tokens.get(key);
     if (!entry) return;
     const match = matchId ? entry.matches.find((candidate) => candidate.id === matchId) : null;
     selected = entry;
@@ -233,15 +238,14 @@
     if (match && !panel.hidden) detail.scrollIntoView({ block: 'nearest' });
   }
 
-  function activateSurface(folio) {
-    surface = packet.surfaces.find((item) => item.folio === folio);
+  function activateSurface(folio, keepTier = false) {
+    surface = current.packet.surfaces.find((item) => item.folio === folio);
     selected = undefined;
     detail.hidden = true;
-    buildIndexes();
-    visibleTier = surface.default_boxes ? 'safe' : 'all';
-    boxToggle.disabled = boxControl.disabled = !surface.located;
+    if (current.index?.surface !== surface) current.index = buildIndexes(surface);
+    if (!keepTier || !surface.default_boxes) visibleTier = surface.default_boxes ? 'safe' : 'all';
+    boxControl.disabled = !surface.located;
     boxControl.querySelector('[value="safe"]').disabled = !surface.default_boxes;
-    boxToggle.title = surface.located ? 'Show or hide word boxes on the scan' : 'No word boxes on this surface';
     const itemLabel = surface.loci.length === 1 ? 'text item' : 'text items';
     status.textContent = `${surface.folio} · ${number.format(surface.loci.length)} ${itemLabel} · ` +
       `${number.format(surface.located)} boxed word segments` +
@@ -264,46 +268,82 @@
     else highlightLine(line);
   }
 
-  function openPage(scan) {
-    pending?.abort();
-    packet = surface = selected = undefined;
-    layer.replaceChildren();
-    lineList.replaceChildren();
-    plain.value = '';
-    for (const reset of [layer, lineList, textPair, detail, get('folio-text-controls')]) reset.hidden = true;
-    copy.disabled = true;
-    copy.textContent = 'Copy text';
-    boxToggle.disabled = true;
-    boxToggle.setAttribute('aria-pressed', 'false');
-    boxToggle.title = 'No word boxes on this scan';
-    panel.scrollTop = 0;
-    if (!scan) return;
-    status.textContent = 'Loading transcription…';
-    const request = new AbortController();
-    pending = request;
-    const query = new URLSearchParams({ page: scan.id });
-    fetch(workspacePath(`/api/facsimile-text?${query}`), { signal: request.signal }).then((response) => {
+  // The sidebar follows the selected page. Each visible scan has its own
+  // transcription request and coordinate system, including the facing page.
+  function displayPage(match) {
+    const data = current.packet;
+    if (!data?.surfaces.length) {
+      status.textContent = data ? 'No ZL3b text for this scan.' : current.error || 'Loading transcription…';
+      drawBoxes();
+      return;
+    }
+    surfaceSelect.replaceChildren(...data.surfaces.map((item) => new Option(item.folio, item.folio)));
+    const location = new URLSearchParams(window.location.search);
+    const requested = location.get('folio');
+    if (data.surfaces.some((item) => item.folio === requested)) surfaceSelect.value = requested;
+    get('folio-surface-control').hidden = data.surfaces.length === 1;
+    get('folio-text-controls').hidden = false;
+    copy.disabled = false;
+    activateSurface(surfaceSelect.value, Boolean(current.index));
+    const target = current.index.matches.get(match);
+    if (target) inspect(target.entry.key, match);
+    else restoreSourceLink(location);
+  }
+
+  function mount(pane) {
+    const layer = node('div', undefined, 'folio-word-layer');
+    layer.hidden = true;
+    layer.setAttribute('role', 'group');
+    layer.setAttribute('aria-label', 'Word boxes on ' + pane.page.label);
+    pane.stage.append(layer);
+    const controller = new AbortController();
+    const { signal } = controller;
+    const view = { pane, layer, controller };
+    views.set(pane, view);
+    bindWords(layer, view);
+    pane.image.addEventListener('load', () => drawLayer(view), { signal });
+    pane.image.addEventListener('error', () => { layer.hidden = true; }, { signal });
+    const query = new URLSearchParams({ page: pane.page.id });
+    fetch(workspacePath(`/api/facsimile-text?${query}`), { signal }).then((response) => {
       if (!response.ok) throw new Error('Could not load transcription.');
       return response.json();
     }).then((data) => {
-      if (request.signal.aborted || data.scan.id !== scan.id) return;
-      packet = data;
-      if (!data.surfaces.length) {
-        status.textContent = 'No ZL3b text for this scan.';
-        return;
+      if (signal.aborted || data.scan.id !== pane.page.id) return;
+      view.packet = data;
+      if (view === current) displayPage();
+      else if (data.surfaces.length) {
+        view.index = buildIndexes(data.surfaces[0]);
+        drawBoxes();
       }
-      surfaceSelect.replaceChildren(...data.surfaces.map((item) => new Option(item.folio, item.folio)));
-      const location = new URLSearchParams(window.location.search);
-      const requested = location.get('folio');
-      if (data.surfaces.some((item) => item.folio === requested)) surfaceSelect.value = requested;
-      get('folio-surface-control').hidden = data.surfaces.length === 1;
-      get('folio-text-controls').hidden = false;
-      copy.disabled = false;
-      activateSurface(surfaceSelect.value);
-      restoreSourceLink(location);
     }).catch((error) => {
-      if (!request.signal.aborted) status.textContent = error.message;
+      if (signal.aborted) return;
+      view.error = error.message;
+      if (view === current) status.textContent = view.error;
     });
+  }
+
+  function openPage(layout) {
+    const panes = layout?.panes || [];
+    for (const [pane, view] of views) {
+      if (panes.includes(pane)) continue;
+      view.controller.abort();
+      views.delete(pane);
+    }
+    for (const pane of panes) if (!views.has(pane)) mount(pane);
+    const next = views.get(panes.find(pane => pane.page === layout.active));
+    if (current === next) {
+      drawBoxes();
+      return;
+    }
+    current = next;
+    surface = selected = undefined;
+    lineList.replaceChildren();
+    plain.value = '';
+    for (const reset of [lineList, textPair, detail, get('folio-text-controls')]) reset.hidden = true;
+    copy.disabled = true;
+    copy.textContent = 'Copy text';
+    panel.scrollTop = 0;
+    if (current) displayPage(layout.match);
   }
 
   function keyboardMove(event) {
@@ -334,21 +374,21 @@
       panel.scrollTop = 0;
     }
   });
-  image.addEventListener('load', drawBoxes);
-  image.addEventListener('error', () => { layer.hidden = true; });
-  for (const container of [layer, lineList]) {
+  function bindWords(container, view) {
     container.addEventListener('keydown', keyboardMove);
     container.addEventListener('click', (event) => {
       const button = event.target.closest('[data-key]');
-      if (!button) return;
+      if (!button || (view && view !== current)) return;
       const previous = container.querySelector('[tabindex="0"]');
       if (previous) previous.tabIndex = -1;
       button.tabIndex = 0;
       inspect(button.dataset.key, button.dataset.match);
     });
   }
+  bindWords(lineList);
   showWord.addEventListener('click', () => {
     if (!selected) return;
+    const { layer } = current;
     let box = layer.querySelector(`[data-key="${CSS.escape(selected.key)}"]`);
     if (!box) {
       setBoxMode('all');

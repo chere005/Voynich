@@ -626,7 +626,9 @@ function facsimiles() {
   const search = $('#folio-query');
   const viewer = $('#folio-view');
   const body = $('#scan-body');
-  const img = $('#folio-image');
+  const spread = $('#scan-spread');
+  const panel = $('#folio-text');
+  const title = $('#folio-title');
   const zoom = $('#zoom');
   const preceding = $('#folio-prev');
   const following = $('#folio-next');
@@ -635,13 +637,137 @@ function facsimiles() {
   installScanDrag(body);
   let entries = [];
   let active;
+  let panes = [];
   let centerX = .5;
   let centerY = .5;
-  let previewSize = 0;
-  let fallbackWasTried = false;
-  let loadingFull = false;
 
-  // Store the focal point relative to the page, independent of the viewer's layout.
+  // Pair adjacent verso and recto scans in the manifest. A scan of an
+  // unfolded sheet can already show several folios and needs the whole viewer.
+  function isSide(page, side) {
+    if (!page || page.width >= page.height) return false;
+    if (!page.folios.length) return page.label === (side === 'v' ? '[Inside front cover]' : '[Back flyleaf recto]');
+    return page.folios.length === 1 && /^f\d+[rv]1?$/.test(page.folios[0]) && page.folios[0].includes(side);
+  }
+
+  function visiblePages(width, height, gap) {
+    if (!panel.hidden) return [active];
+    const index = entries.indexOf(active);
+    const start = isSide(active, 'v') ? index : index - 1;
+    const left = entries[start];
+    const right = entries[start + 1];
+    if (!isSide(left, 'v') || !isSide(right, 'r')) return [active];
+    const a = left.width / left.height;
+    const b = right.width / right.height;
+    // Reserve 340px of horizontal space per leaf and at least 80% of
+    // the single-page height. A short viewport or zoom should not cost a page.
+    const availableHeight = (width - gap) / (a + b);
+    return availableHeight * Math.min(a, b) >= 340 && availableHeight >= height * .8 ? [left, right] : [active];
+  }
+
+  function updateLoadButton() {
+    const loading = panes.some(pane => pane.loading);
+    const loaded = panes.every(pane => pane.original);
+    const retry = panes.some(pane => pane.failed);
+    const multiple = panes.length > 1;
+    loadFull.disabled = loading || loaded;
+    if (loading) loadFull.textContent = multiple ? 'Loading originals…' : 'Loading original…';
+    else if (loaded) loadFull.textContent = multiple ? 'Originals loaded' : 'Original loaded';
+    else loadFull.textContent = (retry ? 'Retry' : 'Load') + (multiple ? ' originals in viewer' : ' original in viewer');
+  }
+
+  function createPane(page) {
+    const stage = node('div', undefined, 'scan-stage');
+    stage.dataset.scan = page.id;
+    const image = node('img');
+    image.draggable = false;
+    image.alt = 'Manuscript scan ' + page.label;
+    const error = node('p', `Scan ${page.label} unavailable. Try the Yale record.`, 'scan-message');
+    error.setAttribute('role', 'status');
+    error.hidden = true;
+    stage.append(image, error);
+    const pane = { page, stage, image, preview: page.preview_local || page.preview, previewSize: 0 };
+    image.addEventListener('load', () => {
+      error.hidden = true;
+      if (pane.loading) {
+        pane.loading = false;
+        pane.original = true;
+      } else pane.previewSize = image.naturalWidth;
+      updateLoadButton();
+    });
+    image.addEventListener('error', () => {
+      if (pane.loading) {
+        pane.loading = false;
+        pane.failed = true;
+        image.src = pane.preview;
+        updateLoadButton();
+      } else if (pane.preview !== page.thumbnail) {
+        pane.preview = page.thumbnail;
+        image.src = pane.preview;
+      } else {
+        image.hidden = true;
+        error.hidden = false;
+      }
+    });
+    image.src = pane.preview;
+    stage.addEventListener('click', (event) => focusPage(page, event.target.closest('[data-match]')?.dataset.match));
+    return pane;
+  }
+
+  function openFull(pane) {
+    if (pane.loading || pane.original) return;
+    pane.loading = true;
+    pane.failed = false;
+    pane.image.hidden = false;
+    pane.image.src = pane.page.full;
+    updateLoadButton();
+  }
+
+  function updateCaption(match) {
+    const first = entries.indexOf(panes[0].page);
+    const last = first + panes.length - 1;
+    preceding.disabled = first === 0;
+    following.disabled = last === entries.length - 1;
+    const scans = panes.length === 2 ? `Scans ${first + 1}–${last + 1}` : `Scan ${first + 1}`;
+    message($('#folio-index'), `${scans} of ${number.format(entries.length)}`);
+    if (panes.length === 1) message(title, active.label);
+    for (const { page, stage, image, tab } of panes) {
+      const current = page === active;
+      stage.dataset.active = String(current);
+      image.id = current ? 'folio-image' : 'facing-image';
+      if (tab) tab.setAttribute('aria-pressed', String(current));
+    }
+    for (const card of container.querySelectorAll('[data-page]')) card.setAttribute('aria-pressed', String(card.dataset.page === active.id));
+    $('#open-full').href = active.full;
+    $('#open-source').href = active.source;
+    updateLoadButton();
+    document.dispatchEvent(new CustomEvent('facsimile:scan', { detail: { panes, active, match } }));
+  }
+
+  function focusPage(page, match) {
+    if (page === active) return;
+    active = page;
+    history.pushState(null, '', route('/facsimiles', { page: page.id }));
+    updateCaption(match);
+  }
+
+  function showPages(pages) {
+    panes = pages.map(page => panes.find(pane => pane.page === page) || createPane(page));
+    spread.replaceChildren(...panes.map(pane => pane.stage));
+    title.replaceChildren();
+    for (const pane of panes) {
+      pane.tab = undefined;
+      if (panes.length === 1) continue;
+      const tab = node('button', pane.page.label);
+      tab.type = 'button';
+      tab.setAttribute('aria-label', 'Select ' + pane.page.label);
+      tab.addEventListener('click', () => focusPage(pane.page));
+      title.append(tab);
+      pane.tab = tab;
+    }
+    updateCaption();
+  }
+
+  // Remember the focal point within the scan or spread, independent of zoom.
   body.addEventListener('scroll', () => {
     const { clientWidth, clientHeight, scrollWidth, scrollHeight } = body;
     if (!clientWidth || !clientHeight) return;
@@ -653,13 +779,32 @@ function facsimiles() {
     if (!active || !body.clientWidth || !body.clientHeight) return;
     const width = body.clientWidth;
     const height = body.clientHeight;
-    const ratio = active.width / active.height;
-    const fitWidth = Math.min(width, height * ratio);
+    const gutter = parseFloat(getComputedStyle(spread).columnGap);
+    const pages = visiblePages(width, height, gutter);
+    const changed = pages.length !== panes.length || pages.some((page, i) => page !== panes[i].page);
+    const refocus = changed && !reset && zoom.value !== zoom.min;
+    // Keep the zoomed-in point on the selected leaf as the sidebar changes.
+    const previous = panes.find(pane => pane.page === active);
+    let pageX = centerX;
+    if (refocus && previous && panes.length === 2) {
+      const x = spread.clientWidth * centerX - (previous === panes[0] ? 0 : panes[0].stage.clientWidth + gutter);
+      pageX = x > 0 && x < previous.stage.clientWidth ? x / previous.stage.clientWidth : .5;
+    }
+    if (changed) showPages(pages);
+    else if (reset) updateCaption();
+    const gap = pages.length === 2 ? gutter : 0;
+    const ratio = pages.reduce((sum, page) => sum + page.width / page.height, 0);
+    const scanHeight = Math.min(height, (width - gap) / ratio) * Number(zoom.value) / 100;
+    const scanWidth = scanHeight * ratio + gap;
+    for (const { stage, page } of panes) {
+      stage.style.width = scanHeight * page.width / page.height + 'px';
+      stage.style.height = scanHeight + 'px';
+    }
     if (reset) centerX = centerY = .5;
-    const scanWidth = fitWidth * Number(zoom.value) / 100;
-    const scanHeight = scanWidth / ratio;
-    img.style.width = scanWidth + 'px';
-    img.style.height = scanHeight + 'px';
+    if (refocus) {
+      const offset = pages[0] === active ? 0 : panes[0].stage.clientWidth + gap;
+      centerX = (offset + pageX * scanHeight * active.width / active.height) / scanWidth;
+    }
     body.scrollTo(scanWidth * centerX - width / 2, scanHeight * centerY - height / 2);
     body.classList.toggle('can-pan', zoom.value !== zoom.min);
     $('#zoom-out').disabled = zoom.value === zoom.min;
@@ -672,29 +817,11 @@ function facsimiles() {
     if (!selected) return;
     active = selected;
     if (navigate) history.pushState(null, '', route('/facsimiles', { page: id }));
-    for (const card of container.querySelectorAll('[data-page]')) card.setAttribute('aria-pressed', String(card.dataset.page === id));
-    const index = entries.indexOf(active);
     viewer.hidden = false;
-    message($('#folio-title'), active.label);
-    message($('#folio-index'), `Scan ${number.format(index + 1)} of ${number.format(entries.length)}`);
-    $('#open-full').href = active.full;
-    $('#open-source').href = active.source;
-    $('#folio-error').hidden = true;
-    preceding.disabled = index === 0;
-    following.disabled = index === entries.length - 1;
     zoom.value = zoom.min;
-    previewSize = 0;
-    fallbackWasTried = false;
-    loadingFull = false;
-    img.hidden = false;
-    img.alt = 'Manuscript scan ' + active.label;
-    img.src = active.preview_local || active.preview;
-    loadFull.disabled = false;
-    loadFull.textContent = 'Load original in viewer';
     sizeScan(true);
-    document.dispatchEvent(new CustomEvent('facsimile:scan', { detail: active }));
     if (scroll && !viewer.classList.contains('is-fullscreen')) {
-      $('#folio-title').focus({ preventScroll: true });
+      title.focus({ preventScroll: true });
       viewer.scrollIntoView({ block: 'start' });
     }
   }
@@ -706,7 +833,8 @@ function facsimiles() {
     viewer.hidden = true;
     active = undefined;
     document.dispatchEvent(new CustomEvent('facsimile:scan', { detail: null }));
-    img.removeAttribute('src');
+    panes = [];
+    spread.replaceChildren();
     for (const card of container.querySelectorAll('[data-page]')) card.setAttribute('aria-pressed', 'false');
     if (navigate && previous) container.querySelector(`[data-page="${CSS.escape(previous.id)}"]`)?.focus();
   }
@@ -753,48 +881,18 @@ function facsimiles() {
     }
   }
 
-  function openFull() {
-    if (!active || loadingFull || img.src === active.full) return;
-    loadingFull = true;
-    loadFull.disabled = true;
-    loadFull.textContent = 'Loading original…';
-    img.src = active.full;
-  }
-
-  img.addEventListener('load', () => {
-    if (!active) return;
-    if (loadingFull) {
-      loadFull.textContent = 'Original loaded';
-      loadingFull = false;
-    } else previewSize = img.naturalWidth;
-    sizeScan();
-  });
-  img.addEventListener('error', () => {
-    if (!active) return;
-    if (loadingFull) {
-      loadingFull = false;
-      loadFull.disabled = false;
-      loadFull.textContent = 'Retry original in viewer';
-      img.src = fallbackWasTried ? active.thumbnail : active.preview_local || active.preview;
-      return;
-    }
-    if (!fallbackWasTried) {
-      fallbackWasTried = true;
-      img.src = active.thumbnail;
-      return;
-    }
-    img.hidden = true;
-    $('#folio-error').hidden = false;
-  });
   function updateZoom() {
     sizeScan();
-    if (zoom.value !== zoom.min && previewSize && img.clientWidth > previewSize) openFull();
+    for (const pane of panes) {
+      if (zoom.value !== zoom.min && pane.previewSize && pane.image.clientWidth > pane.previewSize && !pane.failed) openFull(pane);
+    }
   }
   zoom.addEventListener('input', updateZoom);
   $('#zoom-in').addEventListener('click', () => { zoom.stepUp(); updateZoom(); });
   $('#zoom-out').addEventListener('click', () => { zoom.stepDown(); updateZoom(); });
   $('#zoom-fit').addEventListener('click', () => { zoom.value = zoom.min; sizeScan(true); });
   new ResizeObserver(() => sizeScan()).observe(body);
+  new MutationObserver(() => sizeScan()).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
   document.addEventListener('keydown', (event) => {
     if (!active || (!viewer.contains(event.target) && !viewer.classList.contains('is-fullscreen'))) return;
     if (event.key === 'Escape') return exitFullScreen();
@@ -805,10 +903,10 @@ function facsimiles() {
     else return;
     event.preventDefault();
   });
-  preceding.addEventListener('click', () => select(entries[entries.indexOf(active) - 1]?.id, true, false));
-  following.addEventListener('click', () => select(entries[entries.indexOf(active) + 1]?.id, true, false));
+  preceding.addEventListener('click', () => select(entries[entries.indexOf(panes[0].page) - 1]?.id, true, false));
+  following.addEventListener('click', () => select(entries[entries.indexOf(panes.at(-1).page) + 1]?.id, true, false));
   $('#close-folio').addEventListener('click', () => close());
-  loadFull.addEventListener('click', openFull);
+  loadFull.addEventListener('click', () => panes.forEach(openFull));
   container.addEventListener('click', (event) => {
     const id = event.target.closest('[data-page]')?.dataset.page;
     if (id) select(id);

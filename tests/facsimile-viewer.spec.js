@@ -18,6 +18,97 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
 });
 
+async function expectScans(page, ...ids) {
+  const stages = page.locator('#scan-spread .scan-stage:visible');
+  await expect.poll(() => stages.evaluateAll(nodes => nodes
+    .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+    .map(node => node.dataset.scan))).toEqual(ids);
+}
+
+test('a wide viewer fits facing leaves, zooms and turns the whole spread', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 850 });
+  await page.goto(base + 'facsimiles?page=1006078');
+  await expectScans(page, '1006078');
+  await page.locator('#toggle-transcript').click();
+  await expectScans(page, '1006077', '1006078');
+  await expect(page.locator('#folio-index')).toHaveText('Scans 4–5 of 213');
+  const left = page.locator('[data-scan="1006077"] img');
+  const right = page.locator('[data-scan="1006078"] img');
+  const a = await left.boundingBox();
+  const b = await right.boundingBox();
+  expect(a.x + a.width).toBeLessThanOrEqual(b.x + 1);
+  expect(a.y + a.height / 2).toBeCloseTo(b.y + b.height / 2, 0);
+  const body = page.locator('#scan-body');
+  await expect.poll(() => body.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  for (let i = 0; i < 4; i++) await page.locator('#zoom-in').click();
+  expect((await left.boundingBox()).width).toBeCloseTo(a.width * 2, 0);
+  expect((await right.boundingBox()).width).toBeCloseTo(b.width * 2, 0);
+  await expect.poll(() => body.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+  await page.locator('#zoom-fit').click();
+  expect((await left.boundingBox()).width).toBeCloseTo(a.width, 0);
+  expect((await right.boundingBox()).width).toBeCloseTo(b.width, 0);
+  await page.locator('#folio-next').click();
+  await expectScans(page, '1006079', '1006080');
+  await page.locator('#folio-prev').click();
+  await expectScans(page, '1006077', '1006078');
+});
+
+test('reflow preserves a linked word and a facing-page selection follows its own scan', async ({ page }) => {
+  const wide = { width: 1440, height: 850 };
+  await page.setViewportSize(wide);
+  const link = base + 'facsimiles?folio=f2r&locus=f2r.1%2C%40P0&position=3&word=daiin';
+  await page.goto(link);
+  const sidebar = page.locator('#toggle-transcript');
+  const word = page.locator('#folio-selected-word');
+  await expect(word).toHaveText('daiin');
+  await sidebar.click();
+  await expectScans(page, '1006077', '1006078');
+  await page.setViewportSize({ width: 375, height: 760 });
+  await expectScans(page, '1006078');
+  await page.setViewportSize(wide);
+  await expectScans(page, '1006077', '1006078');
+  await sidebar.click();
+  await expectScans(page, '1006078');
+  await expect(page).toHaveURL(link);
+  await expect(word).toHaveText('daiin');
+  await sidebar.click();
+  const neighbor = page.locator('[data-scan="1006077"]');
+  const box = neighbor.locator('.folio-word-box').first();
+  await expect(box).toBeVisible();
+  const scan = await neighbor.locator('img').boundingBox();
+  const bounds = await box.boundingBox();
+  // The first f1v word starts at (592, 1805) on its 2804 × 3797 canvas.
+  expect((bounds.x - scan.x) / scan.width).toBeCloseTo(592 / 2804, 2);
+  expect((bounds.y - scan.y) / scan.height).toBeCloseTo(1805 / 3797, 2);
+  await box.click();
+  await sidebar.click();
+  await expectScans(page, '1006077');
+  await expect(word).toHaveText('kchsy');
+  await expect(page.locator('#folio-word-reference')).toContainText('f1v.1');
+  await expect(page.locator('#open-source')).toHaveAttribute('href', /child_oid=1006077/);
+});
+
+test('choosing a word on the facing page keeps the selected box tier', async ({ page }) => {
+  await page.goto(base + 'facsimiles?page=1006080');
+  await page.locator('#folio-overlay-mode').selectOption('all');
+  await page.locator('#toggle-transcript').click();
+  const box = page.locator('[data-match="f2v.3.w2"]');
+  await box.click();
+  await expect(box).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#toggle-transcript').click();
+  await expectScans(page, '1006079');
+  await expect(page.locator('#folio-overlay-mode')).toHaveValue('all');
+  await expect(page.locator('#folio-selected-word')).toHaveText('chor');
+});
+
+test('the front cover remains alone with the sidebar collapsed', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 850 });
+  await page.goto(base + 'facsimiles?page=1006074');
+  await page.locator('#toggle-transcript').click();
+  await expectScans(page, '1006074');
+  await expect(page.locator('#folio-prev')).toBeDisabled();
+});
+
 test('word boxes and the EVA panel operate independently and preserve the selection', async ({ page }) => {
   await page.goto(base + 'facsimiles?folio=f1r');
   const boxes = page.locator('#toggle-boxes');
@@ -51,13 +142,15 @@ test('fullscreen keeps both controls, zoom and navigation available', async ({ p
   await expect(page.locator('#folio-view:fullscreen')).toBeVisible();
   await page.locator('#toggle-boxes').click();
   await page.locator('#toggle-transcript').click();
+  await expectScans(page, '1006203');
   await expect.poll(async () => (await page.locator('#folio-image').boundingBox()).width)
     .toBeCloseTo(page.viewportSize().width, 0);
   await page.locator('#zoom-in').click();
   await expect(page.locator('#zoom-value')).toHaveText('125%');
   await page.locator('#folio-next').click();
   await expect(page.locator('#toggle-boxes')).toBeEnabled();
-  await expect(page.locator('.folio-word-layer')).toBeHidden();
+  await expectScans(page, '1006204');
+  await expect(page.locator('.folio-word-layer:visible')).toHaveCount(0);
   await expect(page.locator('#folio-text')).toBeHidden();
   await expect(page.locator('#zoom-value')).toHaveText('100%');
   await page.keyboard.press('Escape');
