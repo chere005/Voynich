@@ -36,6 +36,10 @@ live=/home/public/voynich
 
 test -x "$front/workspace.cgi"
 test -s "$front/assets/transcription-glyphs.js"
+test -s "$front/assets/corpus-layout.js"
+test -s "$front/assets/corpus-graph.js"
+test -s "$front/assets/corpus-wire.js"
+test -s "$incoming/tools/wolfram_hypergraph.wls"
 grep -Fxq "sys.path.insert(0, '$app')" "$front/workspace.cgi"
 test ! -L "$app" && test ! -L "$live"
 (cd "$incoming" && REQUEST_METHOD=GET REQUEST_URI=/voynich/api/catalog \
@@ -62,7 +66,9 @@ trap - EXIT
 if [ ! -e "$backup/app" ] && [ ! -e "$backup/web" ]; then rmdir "$backup"; fi
 REMOTE
 
-for path in '' graph facsimiles convert robustness guide api/catalog api/robustness; do
+for path in '' graph facsimiles convert robustness guide api/catalog api/robustness \
+  'api/graph?mode=hypergraph&word=daiin' 'api/corpus-hypergraph?folio=f1r&window=0&ordered=1' \
+  docs/wolfram-hypergraph.wls; do
   curl --fail --silent --show-error --retry 4 --retry-delay 1 --max-time 20 \
     -o /dev/null "https://seancheren.com/voynich/$path"
 done

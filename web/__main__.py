@@ -18,7 +18,7 @@ from urllib.parse import parse_qs, urlsplit
 from voynich import Research
 from voynich.conversion import convert, parallel_readings
 from voynich.facsimile_text import corpus_text, page_text
-from voynich.graphs import word_graph
+from voynich.graphs import corpus_hypergraph, word_graph
 
 _ROOT = Path(__file__).resolve().parent.parent
 _STATIC = Path(__file__).resolve().parent / "static"
@@ -38,6 +38,9 @@ _ASSETS = {
     "lab.css": (_STATIC / "lab.css", "text/css; charset=utf-8"),
     "lab.js": (_STATIC / "lab.js", "text/javascript; charset=utf-8"),
     "transcription-glyphs.js": (_STATIC / "transcription-glyphs.js", "text/javascript; charset=utf-8"),
+    "corpus-graph.js": (_STATIC / "corpus-graph.js", "text/javascript; charset=utf-8"),
+    "corpus-layout.js": (_STATIC / "corpus-layout.js", "text/javascript; charset=utf-8"),
+    "corpus-wire.js": (_STATIC / "corpus-wire.js", "text/javascript; charset=utf-8"),
     "icon.svg": (_STATIC / "icon.svg", "image/svg+xml"),
     "favicon.ico": (_STATIC / "favicon.ico", "image/x-icon"),
     "apple-touch-icon.png": (_STATIC / "apple-touch-icon.png", "image/png"),
@@ -57,6 +60,7 @@ _DOCS = {
     "/docs/slot-data-notice": _ROOT / "EXTERNALRESEARCH/specifications/slot-data-notice.txt",
     "/docs/slot-code-license": _ROOT / "EXTERNALRESEARCH/specifications/slot-code-license.txt",
     "/docs/research-source-lock": _ROOT / "EXTERNALRESEARCH/source-lock.json",
+    "/docs/wolfram-hypergraph.wls": _ROOT / "tools/wolfram_hypergraph.wls",
 }
 _POLICIES = {
     "X-Content-Type-Options": "nosniff",
@@ -65,7 +69,7 @@ _POLICIES = {
     "Content-Security-Policy": (
         "default-src 'none'; connect-src 'self'; style-src 'self'; script-src 'self'; "
         "font-src 'self'; img-src 'self' https://collections.library.yale.edu; "
-        "base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        "worker-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
     ),
 }
 _LOOPBACK = frozenset({"127.0.0.1", "localhost"})
@@ -105,6 +109,10 @@ def _page_template(path: str, base_path: str = "") -> bytes:
         marker = "<!-- viewer-tools -->" if path == "/facsimiles" else "<!-- feature-view -->"
         template = template.replace(marker, (_STATIC / f"{feature}.html").read_text(encoding="utf8"), 1)
         assets = f'<link rel="stylesheet" href="/assets/{feature}.css">\n'
+        if feature == "graph":
+            assets += '<script src="/assets/corpus-wire.js" defer></script>\n'
+            assets += ('<script src="/assets/corpus-graph.js" '
+                       'data-layout-src="/assets/corpus-layout.js" defer></script>\n')
         assets += f'<script src="/assets/{feature}.js" defer></script>\n'
         template = template.replace("<!-- feature-assets -->", assets, 1)
 
@@ -187,7 +195,20 @@ class WorkspaceRoutes:
                                   alphabet=options.get("alphabet", "eva"), edition=options.get("edition"),
                                   compare=options.get("compare", ""), folio=options.get("folio", ""),
                                   language=options.get("language", ""), include_uncertain=options.get("uncertain", "1") == "1",
-                                  limit=_integer(options, "limit", 7)))
+                                  limit=_integer(options, "limit", 7), window=_integer(options, "window", 3)))
+        elif path in ("/api/corpus-hypergraph", "/api/corpus-hypergraph/evidence"):
+            members = None
+            if path.endswith("/evidence"):
+                indices = options.get("members", "")
+                if not re.fullmatch(r"[0-9]{1,9}(?:,[0-9]{1,9}){0,4}", indices):
+                    raise ValueError("Enter comma-separated word indices for the selected context")
+                members = tuple(map(int, indices.split(",")))
+            self._json(corpus_hypergraph(
+                research, alphabet=options.get("alphabet", "eva"), edition=options.get("edition"),
+                window=_integer(options, "window", 3), folio=options.get("folio", ""),
+                language=options.get("language", ""), include_uncertain=options.get("uncertain", "1") == "1",
+                members=members, ordered=options.get("ordered", "0") == "1",
+            ))
         elif path == "/api/convert":
             self._json(convert(options.get("text", ""), options.get("mode", "segment")))
         elif path == "/api/parallel":

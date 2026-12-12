@@ -10,7 +10,15 @@
   const status = $('#graph-status');
   const mode = fields.mode;
   const units = $('#graph-units');
+  const corpusPane = $('#corpus-graph-results');
   const graphPane = $('#graph-results');
+  const spatialPane = $('#graph-spatial-view');
+  const corpusSpatialHost = $('#corpus-spatial-host');
+  const wordSpatialHost = $('#word-spatial-host');
+  const displaySwitch = $('#word-graph-display');
+  const wordSpatialButton = $('#word-graph-spatial');
+  const wordOrderedButton = $('#word-graph-ordered');
+  const windowSize = $('#graph-window');
   const queryGlyphs = [fields.word, fields.compare].map(input => {
     const preview = node('span', undefined, 'graph-field-preview eva-preview-block');
     input.labels[0].append(preview);
@@ -20,9 +28,33 @@
   let catalog;
   let result;
   let pending;
+  let corpus;
+  let wordGraph;
+  let preferWordSpatial = true;
+
+  function showWordDisplay(spatial) {
+    preferWordSpatial = spatial;
+    if (!wordGraph) return;
+    wordSpatialButton.setAttribute('aria-pressed', String(spatial));
+    wordOrderedButton.setAttribute('aria-pressed', String(!spatial));
+    wordSpatialHost.hidden = !spatial;
+    visual.hidden = spatial;
+    if (spatial) wordGraph.reveal();
+  }
+
+  function disposeWordGraph() {
+    wordGraph?.dispose();
+    wordGraph = undefined;
+    displaySwitch.hidden = true;
+    wordSpatialHost.hidden = true;
+    visual.hidden = false;
+  }
 
   function options(select, entries, value) {
-    select.replaceChildren(...entries.map((entry) => new Option(entry.label, entry.id)));
+    select.replaceChildren(...entries.map(({ id, label }) => {
+      const code = select === fields.alphabet ? id.toUpperCase() : id;
+      return new Option(label.toUpperCase().startsWith(code) ? label : code + ' · ' + label, id);
+    }));
     if (entries.some((entry) => entry.id === value)) select.value = value;
   }
 
@@ -37,6 +69,20 @@
     $('#graph-folio-filter').hidden = folios;
     fields.compare.disabled = !folios;
     fields.folio.disabled = folios;
+    const full = mode.value === 'corpus';
+    $('#graph-word-label').firstChild.nodeValue = full ? 'Find word' : 'Word';
+    fields.word.required = !full;
+    fields.word.placeholder = full ? 'Optional' : '';
+    const context = full || mode.value === 'hypergraph';
+    $('#graph-window-control').hidden = !context;
+    windowSize.disabled = !context;
+    for (const option of windowSize.options) {
+      if (['0', '2'].includes(option.value)) {
+        option.hidden = !full;
+        option.disabled = !full;
+      }
+    }
+    if (!full && ['0', '2'].includes(windowSize.value)) windowSize.value = '3';
   }
 
   function svg(tag, attributes = {}, text) {
@@ -123,6 +169,116 @@
     diagram.append(center);
     visual.replaceChildren(diagram);
     selection.replaceChildren(withGlyphs(node('code', data.word), data.word, data.alphabet), ' · Select a word to recenter.');
+  }
+
+  function drawHypergraph(data) {
+    const groups = data.hyperedges;
+    if (!groups.length) {
+      visual.replaceChildren(node('p', 'No word groups match.', 'graph-empty'));
+      evidence.replaceChildren();
+      message(selection, '');
+      return;
+    }
+    const related = [...new Set(groups.flatMap(group => group.members.filter(word => word !== data.word)))];
+    const width = 720;
+    const height = Math.max(244, 72 + Math.max(related.length * wordRowPitch, groups.length * 46));
+    const diagonal = (x1, y1, x2, y2) => `M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}`;
+    const pitch = (index, size) => 52 + (height - 72) * (index + .5) / size;
+    const graph = svg('svg', { viewBox: `0 0 ${width} ${height}`, role: 'group', 'aria-label': 'Hypergraph of word groups around ' + data.word });
+    const layers = [svg('g'), svg('g'), svg('g'), svg('g')];
+    const [labels, lines, diamonds, vertices] = layers;
+    graph.append(...layers);
+    for (const [x, text] of [[24, 'ANCHOR'], [306, 'GROUPS'], [535, 'WORDS']]) labels.append(svg('text', { x, y: 25, class: 'graph-small-svg' }, text));
+    const anchorY = height / 2;
+    const anchor = svg('g', { class: 'graph-root' });
+    anchor.append(svg('rect', { x: 21, y: anchorY - wordBoxHeight / 2, width: 159, height: wordBoxHeight, rx: 8 }),
+      ...svgWord(data.word, data.alphabet, 100, anchorY + 4, 'middle'));
+    vertices.append(anchor);
+    const wordRows = new Map(related.map((word, index) => [word, pitch(index, related.length)]));
+    const groupList = node('ol', undefined, 'hypergraph-list');
+    const examples = node('div', undefined, 'hypergraph-examples');
+
+    function select(index, showEvidence = false, fromSpatial = false, manual = false) {
+      const group = groups[index];
+      for (const entry of graph.querySelectorAll('[data-hyper-group]')) entry.classList.toggle('is-active', Number(entry.dataset.hyperGroup) === index);
+      for (const entry of diamonds.children) entry.setAttribute('aria-current', String(Number(entry.dataset.hyperGroup) === index));
+      for (const entry of groupList.querySelectorAll('button')) entry.setAttribute('aria-pressed', String(Number(entry.dataset.hyperGroup) === index));
+      if (!fromSpatial) wordGraph?.selectGroup(index, manual);
+      if (!group) {
+        examples.replaceChildren();
+        selection.replaceChildren(withGlyphs(node('code', data.word), data.word, data.alphabet), ' · Select a group for evidence.');
+        return;
+      }
+      const list = node('ul');
+      const precise = data.alphabet === 'eva' && data.edition === 'ZL3b';
+      for (const example of group.examples) {
+        const item = node('li');
+        const sequence = example.sequence.join(' ');
+        item.append(withGlyphs(node('code', sequence), sequence, data.alphabet),
+          folioLink(example.folio, example.locus, example.locus, precise ? example.anchor_position : null));
+        list.append(item);
+      }
+      examples.replaceChildren(node('h3', `Group ${index + 1} · ${number.format(group.count)} matches`), list);
+      selection.replaceChildren(withGlyphs(node('code', group.members.join(' · ')), group.members.join(' '), data.alphabet));
+      if (showEvidence && matchMedia('(max-width: 800px)').matches) examples.scrollIntoView({ block: 'nearest' });
+    }
+
+    groups.forEach((group, index) => {
+      const y = pitch(index, groups.length);
+      const attrs = { class: 'hypergraph-line', 'data-hyper-group': index, 'aria-hidden': 'true' };
+      lines.append(svg('path', { ...attrs, d: diagonal(180, anchorY, 310, y) }));
+      for (const word of group.members) if (word !== data.word) {
+        lines.append(svg('path', { ...attrs, d: diagonal(350, y, 525, wordRows.get(word)) }));
+      }
+      const entry = svg('a', { class: 'hypergraph-diamond', href: `#hypergraph-group-${index + 1}`, 'data-hyper-group': index,
+        'aria-label': `Group ${index + 1}: ${group.members.join(', ')}. ${group.count} matches.` });
+      entry.append(svg('path', { d: `M330,${y - 19} L350,${y} L330,${y + 19} L310,${y} Z` }),
+        svg('text', { x: 330, y: y + 4, 'text-anchor': 'middle' }, index + 1),
+        svg('title', {}, `${group.count} matches on ${group.folios} ${group.folios === 1 ? 'folio' : 'folios'}`));
+      entry.addEventListener('click', event => { event.preventDefault(); select(index, true, false, true); });
+      diamonds.append(entry);
+      const button = node('button', undefined, 'hypergraph-choice');
+      button.id = `hypergraph-group-${index + 1}`;
+      button.type = 'button';
+      button.dataset.hyperGroup = index;
+      button.addEventListener('click', () => select(index, false, false, true));
+      const members = withGlyphs(node('code', group.members.join(' · ')), group.members.join(' '), data.alphabet);
+      button.append(node('span', `Group ${index + 1}`), members, node('span', `${number.format(group.count)} matches · ${number.format(group.folios)} ${group.folios === 1 ? 'folio' : 'folios'}`));
+      const item = node('li');
+      item.append(button);
+      groupList.append(item);
+    });
+    for (const [word, y] of wordRows) {
+      const target = svg('a', { class: 'graph-node', href: route('/graph', { ...query(), word }), 'aria-label': `Graph ${word}` });
+      target.append(svg('rect', { x: 525, y: y - wordBoxHeight / 2, width: 174, height: wordBoxHeight, rx: 6 }),
+        ...svgWord(word, data.alphabet, 536, y + 4));
+      target.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        resetWord(word);
+        fields.word.focus();
+      });
+      vertices.append(target);
+    }
+    visual.replaceChildren(graph);
+    evidence.replaceChildren(examples, groupList);
+    const counts = new Map([[data.word, 0], ...related.map(word => [word, 0])]);
+    const countBasis = data.word_counts ? 'occurrences' : 'matching windows';
+    if (data.word_counts) {
+      for (const [word, count] of data.word_counts) counts.set(word, count);
+    } else {
+      for (const group of groups) for (const member of new Set(group.members)) counts.set(member, counts.get(member) + group.count);
+    }
+    const words = [...counts];
+    const indices = new Map(words.map(([word], index) => [word, index]));
+    const edges = groups.map(group => [group.members.map(word => indices.get(word)), group.count, group.folios]);
+    displaySwitch.hidden = false;
+    wordSpatialHost.append(spatialPane);
+    wordSpatialHost.hidden = !preferWordSpatial;
+    wordGraph = corpusHypergraph({ words, edges, alphabet: data.alphabet, anchor: data.word, countBasis }, {},
+      word => { if (word !== data.word) resetWord(word); }, index => select(index, false, true));
+    showWordDisplay(preferWordSpatial);
+    select(-1);
   }
 
   function drawFolios(data) {
@@ -221,6 +377,7 @@
 
   function render(data) {
     const folios = data.mode === 'folios';
+    const hypergraph = data.mode === 'hypergraph';
     graphPane.hidden = false;
     $('#graph-scale').hidden = !folios;
     const legend = $('#graph-legend');
@@ -230,14 +387,18 @@
       entry.append(withGlyphs(node('code', word), word, data.alphabet));
       return entry;
     }));
-    $('#graph-title').textContent = { folios: 'Frequency by folio', neighbors: 'Word connections' }[data.mode];
-    $('#graph-description').textContent = { folios: 'Folios follow edition order.', neighbors: 'Links count adjacent words in one locus.' }[data.mode];
+    $('#graph-title').textContent = { folios: 'Frequency by folio', neighbors: 'Word connections', hypergraph: 'Word hypergraph' }[data.mode];
+    $('#graph-description').textContent = { folios: 'Folios follow edition order.', neighbors: 'Links count adjacent words in one locus.',
+      hypergraph: 'Diamonds link groups of consecutive words.' }[data.mode];
     const caseQuery = { word: data.word, alphabet: data.alphabet, edition: data.edition };
     $('#graph-concordance').href = route('/', caseQuery) + '#rankings';
     $('#graph-convert').href = route('/convert', caseQuery);
-    if (folios) drawFolios(data);
-    else drawConnections(data);
-    renderEvidence(data);
+    if (hypergraph) drawHypergraph(data);
+    else {
+      if (folios) drawFolios(data);
+      else drawConnections(data);
+      renderEvidence(data);
+    }
   }
 
   function query() {
@@ -252,15 +413,58 @@
     pending = options;
     message(status, 'Loading graph…');
     try {
-      const data = await read('/api/graph', options);
-      if (pending !== options) return;
-      result = data;
-      render(result);
-      message(status, `${number.format(result.occurrences)} occurrences on ${number.format(result.surfaces)} folios`);
+      if (options.mode === 'corpus') {
+        const scope = { ...options };
+        delete scope.mode;
+        delete scope.word;
+        scope.ordered = '1';
+        const key = new URLSearchParams(scope).toString();
+        if (corpus?.key !== key) {
+          const data = await read('/api/corpus-hypergraph', scope);
+          if (pending !== options) return;
+          corpus?.view.dispose();
+          disposeWordGraph();
+          graphPane.hidden = true;
+          corpusPane.hidden = false;
+          corpusSpatialHost.append(spatialPane);
+          const view = corpusHypergraph(data, scope, focusedWord => {
+            if (mode.value !== 'corpus') return;
+            fields.word.value = focusedWord;
+            if (pending?.mode === 'corpus') {
+              if (focusedWord) pending.word = focusedWord;
+              else delete pending.word;
+            }
+            renderQueryGlyphs();
+            history.replaceState(null, '', route('/graph', query()));
+          });
+          corpus = { key, data, view };
+        }
+        const { data, view } = corpus;
+        corpusPane.hidden = false;
+        view.focusWord(options.word || '');
+        $('#corpus-graph-totals').textContent = `${number.format(data.words.length)} words · ${number.format(data.edges.length)} ordered relations · ${number.format(data.windows)} windows`;
+        message(status, '');
+      } else {
+        const data = await read('/api/graph', options);
+        if (pending !== options) return;
+        corpus?.view.dispose();
+        corpus = undefined;
+        corpusPane.hidden = true;
+        disposeWordGraph();
+        result = data;
+        render(result);
+        message(status, result.mode === 'hypergraph'
+          ? `${number.format(result.hyperedges.length)} of ${number.format(result.group_total)} word ${result.group_total === 1 ? 'group' : 'groups'}`
+          : `${number.format(result.occurrences)} occurrences on ${number.format(result.surfaces)} folios`);
+      }
       history.replaceState(null, '', route('/graph', options));
     } catch (error) {
       if (pending !== options) return;
       graphPane.hidden = true;
+      corpusPane.hidden = true;
+      corpus?.view.dispose();
+      corpus = undefined;
+      disposeWordGraph();
       message(status, error.message, true);
     } finally {
       if (pending === options) pending = undefined;
@@ -276,7 +480,11 @@
   function exportCSV() {
     if (!result) return;
     const header = ['edition', 'anchor'];
-    const rows = result.mode === 'neighbors'
+    const rows = result.mode === 'hypergraph'
+      ? [[...header, 'window_size', 'group', 'windows', 'folios', 'example_locus', 'window_position', 'anchor_position', 'example_order'],
+        ...result.hyperedges.flatMap(group => group.examples.map(example => [result.edition, result.word, result.window,
+          group.members.join(' '), group.count, group.folios, example.locus, example.position, example.anchor_position, example.sequence.join(' ')]))]
+      : result.mode === 'neighbors'
       ? [[...header, 'direction', 'word', 'occurrences', 'folios', 'example_locus'], ...[...result.before, ...result.after].map(row => [result.edition, result.word, row.direction, row.word, row.count, row.folios, row.locus])]
       : [[...header, 'comparison', 'folio', 'words', 'occurrences', 'comparison_occurrences', 'rate_per_1000', 'comparison_rate_per_1000'],
         ...result.folios.map(row => [result.edition, result.word, result.compare, row.folio, row.tokens, row.count, row.comparison_count, row.rate, row.comparison_rate])];
@@ -295,21 +503,49 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  function exportCorpus(format) {
+    if (!corpus) return;
+    const { data } = corpus;
+    const filename = 'voynich-hypergraph-' + data.edition;
+    if (format === 'json') {
+      save(JSON.stringify({ ...data, positions: corpus.view.coordinates(), spatial_positions: corpus.view.spatialCoordinates() }),
+        'application/json;charset=utf-8', filename + '.json');
+      return;
+    }
+    const rows = [['alphabet', 'edition', 'window', 'word_sequence', 'windows', 'folios']];
+    for (const [members, count, folios] of data.edges) {
+      rows.push([data.alphabet, data.edition, data.window || '2–5', members.map(index => data.words[index][0]).join(' '), count, folios]);
+    }
+    saveCSV(rows, filename + '.csv');
+  }
+
   form.addEventListener('submit', (event) => { event.preventDefault(); update(); });
   fields.alphabet.addEventListener('change', () => { editionOptions(); renderQueryGlyphs(); });
-  mode.addEventListener('change', () => {
-    if (!fields.word.value.trim()) fields.word.value = 'daiin';
+  $('#graph-mode').addEventListener('change', () => {
+    if (mode.value === 'corpus') {
+      windowSize.value = '0';
+      fields.word.value = '';
+    } else if (!fields.word.value.trim()) fields.word.value = result?.word || 'daiin';
     showFilters();
     if (form.checkValidity()) update();
   });
+  windowSize.addEventListener('change', () => { if (form.checkValidity()) update(); });
+  wordSpatialButton.addEventListener('click', () => showWordDisplay(true));
+  wordOrderedButton.addEventListener('click', () => showWordDisplay(false));
   units.addEventListener('change', () => { if (result?.mode === 'folios') drawFolios(result); });
   $('#graph-export').addEventListener('click', exportCSV);
+  $('#corpus-graph-csv').addEventListener('click', () => exportCorpus('csv'));
+  $('#corpus-graph-json').addEventListener('click', () => exportCorpus('json'));
   read('/api/catalog').then((data) => {
     catalog = data;
     options(fields.alphabet, catalog.alphabets, params.get('alphabet') || catalog.default_alphabet);
     editionOptions(params.get('edition'));
     for (const name of ['word', 'mode', 'compare', 'folio', 'language']) if (params.has(name)) fields[name].value = params.get(name);
     if (!mode.value) mode.value = 'neighbors';
+    const width = params.get('window');
+    if (['0', '2', '3', '4', '5'].includes(width)) windowSize.value = width;
+    else if (mode.value === 'corpus') windowSize.value = '0';
+    if (mode.value === 'corpus' && !params.has('word')) fields.word.value = '';
     fields.uncertain.checked = params.get('uncertain') !== '0';
     $('#graph-filters').open = ['compare', 'folio', 'language'].some(name => params.has(name)) || !fields.uncertain.checked;
     showFilters();

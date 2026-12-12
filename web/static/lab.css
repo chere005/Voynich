@@ -117,7 +117,7 @@ code, .transliterated, .rank-term { font-family: ui-monospace, 'SF Mono', Consol
 .hero-copy { padding: 3.2rem 1.15rem 2.9rem 0; align-self: center; }
 .hero h1 { margin-bottom: 1rem; }
 .hero-copy > p:not(.eyebrow) { max-width: 42ch; color: var(--muted); margin-bottom: 1.3rem; }
-.hero .text-link { display: inline-block; margin: .5rem 0 .5rem .72rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.15rem; }
 .hero-image { position: relative; margin: 0; background: var(--photo); min-height: 360px; overflow: hidden; isolation: isolate; }
 .hero-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; mix-blend-mode: normal; }
 .hero-image img:not([src]) { visibility: hidden; }
@@ -229,6 +229,10 @@ button.rank-term { color: var(--accent); border: 0; background: none; text-align
   .header-inner nav a { padding-inline: .44rem; font-size: .81rem; }
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero-copy { padding: 1.6rem 0 1.1rem; }
+  .hero-actions { gap: .7rem 1rem; }
+  .hero-actions .button { width: 100%; }
+  .concordance > .section-head { flex-direction: column; gap: .55rem; }
+  .concordance-actions { justify-content: start; }
   .hero-image { min-height: 195px; border-radius: 8px 8px 0 0; }
   .workspace { padding-block: 1.6rem 2.6rem; }
   .corpus-grid, .guide-layout { grid-template-columns: minmax(0, 1fr); }

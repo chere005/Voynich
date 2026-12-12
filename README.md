@@ -22,11 +22,15 @@ Open [the local workspace](http://127.0.0.1:8769/). Python’s standard library 
 | --- | --- |
 | Corpus | Choose a transliteration alphabet and edition. Rank words, glyph units, or individual encoded characters. Filter the ranks, or select a word to see every occurrence with its locus and source line. Download any database. |
 | Manuscript | Search the 213 scans by Yale label or IVTFF page ID. Select a word on the image or a token in the transcript. Copy the folio’s ZL3b text, or download all 227 transcription surfaces as plain text or original IVTFF. [Text and alignment provenance](facsimile/TEXT.md) |
-| Graphs | See which words stand directly before and after a word, or chart its rate across folios against a second word. Filter by Currier group, include or exclude uncertain readings, and export CSV. |
+| Graphs | Explore a [word hypergraph](https://seancheren.com/voynich/graph?mode=hypergraph) or the [full corpus hypergraph](https://seancheren.com/voynich/graph?mode=corpus) with Voynichese glyphs beside the transcription. Inspect immediate neighbors or compare word frequencies across folios. |
 | Robustness | Compare seven published statistics across every large edition in every alphabet, on matched lines and under both spacing rules. See which ones move with the transcriber, the alphabet, or the spacing, and export the full table. |
 | Convert | Round-trip Extended EVA into explicit glyph units, apply the archived Bitrans rules with loss diagnostics, or read every archived edition of one locus side by side. |
 
 EVA is a transliteration convention. Its letters label glyph shapes and carry no sound values. Counts depend on the edition, the segmentation, and the spacing policy, so every table names all three.
+
+The word hypergraph groups consecutive runs of three to five words by their distinct members. It shows the seven most frequent groups with at least three distinct words containing the selected word. Choose a diamond to see the original word order and open the source scans. Switch between a 3D view and an ordered diagram.
+
+The full corpus hypergraph keeps every readable word and counts ordered sequences of two to five words. Runs stop at locus boundaries, transcription breaks and excluded readings. Filter by folio or Currier group, trace a word, or select a relation for examples. Download the relations as CSV or the graph as JSON. The accompanying Wolfram script renders the JSON with Wolfram Engine.
 
 ## Use the databases directly
 

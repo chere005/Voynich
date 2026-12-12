@@ -319,7 +319,9 @@ function corpus() {
       const heading = $('#concordance-word');
       heading.textContent = word;
       appendGlyphs(heading, word, { alphabet: alphabet.value, unit: 'word', partial: true });
-      $('#graph-word-link').href = route('/graph', { word, alphabet: alphabet.value, edition: edition.value });
+      const graphQuery = { word, alphabet: alphabet.value, edition: edition.value };
+      $('#graph-word-link').href = route('/graph', graphQuery);
+      $('#hypergraph-word-link').href = route('/graph', { ...graphQuery, mode: 'hypergraph' });
     }
     message(concordanceStatus, 'Loading occurrences…');
     try {

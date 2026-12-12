@@ -53,7 +53,8 @@ class WorkspaceTest(unittest.TestCase):
 
     def test_pages_link_assets_by_content_version(self):
         for route, names in [("/", ["lab.js", "lab.css", "transcription-glyphs.js"]),
-                             ("/graph", ["graph.js", "graph.css", "lab.js"]),
+                             ("/graph", ["graph.js", "graph.css", "lab.js", "corpus-graph.js",
+                                         "corpus-layout.js", "corpus-wire.js"]),
                              ("/robustness", ["robustness.js", "robustness.css"])]:
             page = self.request(route)[2].decode()
             self.assertNotRegex(page, r'(?:href|src)="/assets/[^"?]+"')
@@ -74,7 +75,7 @@ class WorkspaceTest(unittest.TestCase):
 
     def test_removed_routes_are_not_found(self):
         for route in ("/compose", "/languages", "/languages/latin", "/parsig", "/numbers",
-                      "/api/generate", "/api/parse", "/api/keyboard", "/api/corpus-hypergraph",
+                      "/api/generate", "/api/parse", "/api/keyboard",
                       "/api/language-comparison"):
             with self.subTest(route=route):
                 self.assertEqual(self.request(route)[0], 404)

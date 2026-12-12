@@ -27,7 +27,6 @@ class HostedTest(unittest.TestCase):
                 status, headers, content = self.request('/voynich' + page)
                 self.assertEqual(status, 200)
                 self.assertIn("frame-ancestors 'none'", headers['Content-Security-Policy'])
-                self.assertNotIn('worker-src', headers['Content-Security-Policy'])
                 html = content.decode()
                 self.assertIn('name="workspace-base" content="/voynich"', html)
                 self.assertRegex(html, r'src="/voynich/assets/lab\.js\?v=[0-9a-f]{12}"')
@@ -36,6 +35,37 @@ class HostedTest(unittest.TestCase):
                 self.assertTrue(internal)
                 self.assertTrue(all(target.startswith('/voynich/') for target in internal))
                 self.assertIn('https://', html)
+
+    def test_hypergraph_assets_and_download_under_the_mount(self):
+        home = self.request('/voynich/')[2]
+        hero = home.split(b'class="hero-actions"', 1)[1].split(b'</div>', 1)[0]
+        self.assertIn(b'href="/voynich/graph?mode=hypergraph"', hero)
+        status, headers, page = self.request('/voynich/graph')
+        self.assertEqual(status, 200)
+        self.assertIn(b'name="mode" value="hypergraph"', page)
+        self.assertIn(b'name="mode" value="corpus"', page)
+        self.assertIn("worker-src 'self'", headers['Content-Security-Policy'])
+        self.assertRegex(page, rb'data-layout-src="/voynich/assets/corpus-layout\.js\?v=[0-9a-f]{12}"')
+        self.assertIn(b'href="/voynich/docs/wolfram-hypergraph.wls"', page)
+        status, _, script = self.request('/voynich/docs/wolfram-hypergraph.wls')
+        self.assertEqual(status, 200)
+        self.assertIn(b'WolframModelPlot', script)
+
+    def test_hypergraph_requests_keep_the_requested_context_and_order(self):
+        with patch('web.__main__.word_graph', return_value={'hyperedges': []}) as graph:
+            status, _, body = self.request('/voynich/api/graph', query='mode=hypergraph&word=daiin&window=4')
+            self.assertEqual((status, json.loads(body)), (200, {'hyperedges': []}))
+            self.assertEqual(graph.call_args.kwargs['mode'], 'hypergraph')
+            self.assertEqual(graph.call_args.kwargs['window'], 4)
+        with patch('web.__main__.corpus_hypergraph', return_value={'edges': []}) as graph:
+            path = '/voynich/api/corpus-hypergraph'
+            query = 'alphabet=sta&edition=ZL3b&folio=f2r&window=0&ordered=1&uncertain=0'
+            self.assertEqual(self.request(path, query=query)[0], 200)
+            self.assertEqual(graph.call_args.kwargs, dict(alphabet='sta', edition='ZL3b', folio='f2r',
+                             language='', window=0, ordered=True, include_uncertain=False, members=None))
+            self.assertEqual(self.request(path + '/evidence', query=query + '&members=3,2,3')[0], 200)
+            self.assertEqual(graph.call_args.kwargs['members'], (3, 2, 3))
+            self.assertEqual(self.request(path + '/evidence', query='members=1,,2')[0], 400)
 
     def test_scope_and_read_only_method_boundary(self):
         for path in ['/voynich-other/', '/api/catalog', '/voynich/workspace.cgi']:
