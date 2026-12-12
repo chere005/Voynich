@@ -53,6 +53,49 @@ test('a wide viewer fits facing leaves, zooms and turns the whole spread', async
   await expectScans(page, '1006077', '1006078');
 });
 
+test('Ctrl+wheel zooms the scan under the pointer and leaves ordinary scrolling alone', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 850 });
+  await page.goto(base + 'facsimiles?page=1006078');
+  await expectScans(page, '1006078');
+  const zoom = page.locator('#zoom-value');
+  const wheel = (selector, deltaY, ctrlKey = true) => page.locator(selector).evaluate((el, options) => {
+    const { left, top, width, height } = el.getBoundingClientRect();
+    const event = new WheelEvent('wheel', {
+      ...options, clientX: left + width * .4, clientY: top + height * .4, bubbles: true, cancelable: true,
+    });
+    el.dispatchEvent(event);
+    return event.defaultPrevented;
+  }, { deltaY, ctrlKey });
+  expect(await wheel('#folio-text', -100)).toBe(false);
+  expect(await wheel('#folio-image', -100, false)).toBe(false);
+  await expect(zoom).toHaveText('100%');
+  expect(await wheel('#folio-image', -100)).toBe(true);
+  await expect(zoom).toHaveText('125%');
+  expect(await wheel('#folio-image', 100)).toBe(true);
+  expect(await wheel('#folio-image', 100)).toBe(true);
+  await expect(zoom).toHaveText('100%');
+
+  await page.locator('#toggle-transcript').click();
+  await expectScans(page, '1006077', '1006078');
+  for (let i = 0; i < 4; i++) await page.locator('#zoom-in').click();
+  const facing = page.locator('#facing-image');
+  const before = await facing.boundingBox();
+  const x = before.x + .4 * before.width;
+  const y = before.y + .4 * before.height;
+  await page.mouse.move(x, y);
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0, -100);
+  await page.keyboard.up('Control');
+  await expect(zoom).toHaveText('225%');
+  const after = await facing.boundingBox();
+  expect(Math.abs(after.x + .4 * after.width - x)).toBeLessThan(1);
+  expect(Math.abs(after.y + .4 * after.height - y)).toBeLessThan(1);
+  await expect(page.locator('#folio-image')).toHaveAttribute('alt', 'Manuscript scan 2r');
+  for (let i = 0; i < 8; i++) expect(await wheel('#facing-image', -100)).toBe(true);
+  await expect(zoom).toHaveText('400%');
+  await expect(page.locator('#zoom-in')).toBeDisabled();
+});
+
 test('reflow preserves a linked word and a facing-page selection follows its own scan', async ({ page }) => {
   const wide = { width: 1440, height: 850 };
   await page.setViewportSize(wide);

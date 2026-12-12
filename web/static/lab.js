@@ -891,6 +891,35 @@ function facsimiles() {
   $('#zoom-in').addEventListener('click', () => { zoom.stepUp(); updateZoom(); });
   $('#zoom-out').addEventListener('click', () => { zoom.stepDown(); updateZoom(); });
   $('#zoom-fit').addEventListener('click', () => { zoom.value = zoom.min; sizeScan(true); });
+  let lastWheelTime = -Infinity;
+  let wheelDistance = 0;
+  body.addEventListener('wheel', (event) => {
+    if (!active || !event.ctrlKey || !event.deltaY) return;
+    event.preventDefault();
+
+    // Respond immediately, then group fine trackpad deltas into zoom steps.
+    const continuing = event.timeStamp - lastWheelTime < 150 && wheelDistance * event.deltaY > 0;
+    lastWheelTime = event.timeStamp;
+    if (continuing && event.deltaMode === WheelEvent.DOM_DELTA_PIXEL) {
+      wheelDistance += event.deltaY;
+      if (Math.abs(wheelDistance) < 50) return;
+    }
+    wheelDistance = Math.sign(event.deltaY);
+
+    const previous = zoom.value;
+    if (event.deltaY < 0) zoom.stepUp();
+    else zoom.stepDown();
+    if (zoom.value === previous) return;
+
+    // Anchor to the hovered leaf so the fixed gap between pages doesn't drift.
+    const leaf = event.target.closest('.scan-stage') || spread;
+    const before = leaf.getBoundingClientRect();
+    const x = (event.clientX - before.left) / before.width;
+    const y = (event.clientY - before.top) / before.height;
+    updateZoom();
+    const after = leaf.getBoundingClientRect();
+    body.scrollBy(after.left + x * after.width - event.clientX, after.top + y * after.height - event.clientY);
+  }, { passive: false });
   new ResizeObserver(() => sizeScan()).observe(body);
   new MutationObserver(() => sizeScan()).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
   document.addEventListener('keydown', (event) => {
