@@ -53,6 +53,7 @@ class WorkspaceTest(unittest.TestCase):
 
     def test_pages_link_assets_by_content_version(self):
         for route, names in [("/", ["lab.js", "lab.css", "transcription-glyphs.js", "glyph-outlines.js"]),
+                             ("/facsimiles", ["lab.js", "lab.css", "facsimile-text.js", "facsimile-text.css"]),
                              ("/graph", ["graph.js", "graph.css", "lab.js", "corpus-graph.js",
                                          "corpus-layout.js", "corpus-wire.js"]),
                              ("/robustness", ["robustness.js", "robustness.css"])]:

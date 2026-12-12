@@ -9,6 +9,8 @@
   const surfaceSelect = get('folio-surface');
   const viewControl = get('folio-text-mode');
   const boxControl = get('folio-overlay-mode');
+  const boxToggle = get('toggle-boxes');
+  const textToggle = get('toggle-transcript');
   const lineList = get('folio-text-lines');
   const textPair = get('folio-text-pair');
   const plain = get('folio-text-plain');
@@ -18,6 +20,7 @@
   const copy = get('copy-folio-text');
   const showWord = get('show-folio-word');
   const layer = document.createElement('div');
+  layer.id = 'folio-word-layer';
   layer.className = 'folio-word-layer';
   layer.setAttribute('role', 'group');
   layer.setAttribute('aria-label', 'Word boxes on the scan');
@@ -27,6 +30,7 @@
   let surface;
   let selected;
   let pending;
+  let visibleTier = 'safe';
   let tokens = new Map();
   let matches = new Map();
   const number = new Intl.NumberFormat();
@@ -102,6 +106,13 @@
     return boxControl.value === 'safe' ? match.safe_box : match.box || match.safe_box;
   }
 
+  function setBoxMode(mode) {
+    if (mode !== 'off') visibleTier = mode;
+    boxControl.value = mode;
+    boxToggle.setAttribute('aria-pressed', String(mode !== 'off' && !boxToggle.disabled));
+    drawBoxes();
+  }
+
   function drawBoxes() {
     layer.replaceChildren();
     layer.hidden = !surface || boxControl.value === 'off' || image.hidden || !image.complete || !image.naturalWidth;
@@ -172,7 +183,7 @@
     lineList.querySelector('.is-selected')?.classList.remove('is-selected');
     const row = lineList.querySelector(`[data-locus="${CSS.escape(line.locus)}"]`);
     row?.classList.add('is-selected');
-    if (row && !lineList.hidden) {
+    if (row && !panel.hidden && !lineList.hidden) {
       const edge = lineList.getBoundingClientRect();
       const bounds = row.getBoundingClientRect();
       if (bounds.bottom > edge.bottom || bounds.top < edge.top) lineList.scrollTop += bounds.top - edge.top - 12;
@@ -219,7 +230,7 @@
     showWord.hidden = !entry.matches.length;
     detail.hidden = false;
     highlight(entry);
-    if (match && window.matchMedia('(max-width: 850px)').matches) detail.scrollIntoView({ block: 'nearest' });
+    if (match && !panel.hidden) detail.scrollIntoView({ block: 'nearest' });
   }
 
   function activateSurface(folio) {
@@ -227,15 +238,17 @@
     selected = undefined;
     detail.hidden = true;
     buildIndexes();
-    if (boxControl.value !== 'off') boxControl.value = surface.default_boxes ? 'safe' : 'all';
-    boxControl.disabled = !surface.located;
+    visibleTier = surface.default_boxes ? 'safe' : 'all';
+    boxToggle.disabled = boxControl.disabled = !surface.located;
+    boxControl.querySelector('[value="safe"]').disabled = !surface.default_boxes;
+    boxToggle.title = surface.located ? 'Show or hide word boxes on the scan' : 'No word boxes on this surface';
     const itemLabel = surface.loci.length === 1 ? 'text item' : 'text items';
     status.textContent = `${surface.folio} · ${number.format(surface.loci.length)} ${itemLabel} · ` +
       `${number.format(surface.located)} boxed word segments` +
       (surface.grade ? ` · Alignment grade ${surface.grade}` : '') +
       (surface.located ? '' : '. The text is available below.');
     drawTranscript();
-    drawBoxes();
+    setBoxMode(boxControl.value === 'off' ? 'off' : visibleTier);
   }
 
   function restoreSourceLink(query) {
@@ -260,6 +273,10 @@
     for (const reset of [layer, lineList, textPair, detail, get('folio-text-controls')]) reset.hidden = true;
     copy.disabled = true;
     copy.textContent = 'Copy text';
+    boxToggle.disabled = true;
+    boxToggle.setAttribute('aria-pressed', 'false');
+    boxToggle.title = 'No word boxes on this scan';
+    panel.scrollTop = 0;
     if (!scan) return;
     status.textContent = 'Loading transcription…';
     const request = new AbortController();
@@ -307,7 +324,16 @@
   document.addEventListener('facsimile:scan', (event) => openPage(event.detail));
   surfaceSelect.addEventListener('change', () => activateSurface(surfaceSelect.value));
   viewControl.addEventListener('change', refreshText);
-  boxControl.addEventListener('change', drawBoxes);
+  boxControl.addEventListener('change', () => setBoxMode(boxControl.value));
+  boxToggle.addEventListener('click', () => setBoxMode(boxControl.value === 'off' ? visibleTier : 'off'));
+  textToggle.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    textToggle.setAttribute('aria-expanded', String(!panel.hidden));
+    if (!panel.hidden && selected) {
+      highlightLine(selected.line);
+      panel.scrollTop = 0;
+    }
+  });
   image.addEventListener('load', drawBoxes);
   image.addEventListener('error', () => { layer.hidden = true; });
   for (const container of [layer, lineList]) {
@@ -325,8 +351,7 @@
     if (!selected) return;
     let box = layer.querySelector(`[data-key="${CSS.escape(selected.key)}"]`);
     if (!box) {
-      boxControl.value = 'all';
-      drawBoxes();
+      setBoxMode('all');
       box = layer.querySelector(`[data-key="${CSS.escape(selected.key)}"]`);
     }
     if (box) {

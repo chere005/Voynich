@@ -554,6 +554,72 @@ function corpus() {
   }).catch((error) => message(catalogStatus, error.message, true));
 }
 
+function installFullScreen(viewer) {
+  const toggle = $('#folio-fullscreen');
+  const dialog = $('#folio-dialog');
+
+  function sync() {
+    const expanded = document.fullscreenElement === viewer || dialog.open;
+    viewer.classList.toggle('is-fullscreen', expanded);
+    toggle.querySelector('span').textContent = expanded ? 'Exit full screen' : 'Full screen';
+    if (viewer.hidden) return;
+    if (!expanded) viewer.scrollIntoView({ block: 'start' });
+    toggle.focus({ preventScroll: true });
+  }
+
+  function exit() {
+    if (document.fullscreenElement === viewer) document.exitFullscreen();
+    if (dialog.open) dialog.close();
+  }
+
+  toggle.addEventListener('click', async () => {
+    if (viewer.classList.contains('is-fullscreen')) return exit();
+    if (document.fullscreenEnabled) {
+      try {
+        await viewer.requestFullscreen();
+        return;
+      } catch { /* Fall back to a viewport-sized dialog when the browser declines. */ }
+    }
+    if (viewer.hidden) return;
+    dialog.append(viewer);
+    dialog.showModal();
+    sync();
+  });
+  viewer.addEventListener('fullscreenchange', sync);
+  dialog.addEventListener('close', () => {
+    dialog.before(viewer);
+    sync();
+  });
+  return exit;
+}
+
+function installScanDrag(body) {
+  let drag;
+  body.addEventListener('pointerdown', (event) => {
+    // Touch scrolling already pans the scan. Leave clicks on word boxes intact.
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !body.classList.contains('can-pan')) return;
+    drag = { x: event.clientX, y: event.clientY, left: body.scrollLeft, top: body.scrollTop };
+  });
+  body.addEventListener('pointermove', (event) => {
+    if (!drag || !(event.buttons & 1)) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!body.hasPointerCapture(event.pointerId)) {
+      if (Math.hypot(dx, dy) < 4) return;
+      body.setPointerCapture(event.pointerId);
+      body.classList.add('panning');
+    }
+    body.scrollTo(drag.left - dx, drag.top - dy);
+  });
+  function stop() {
+    drag = undefined;
+    body.classList.remove('panning');
+  }
+  body.addEventListener('pointerup', stop);
+  body.addEventListener('pointercancel', stop);
+  body.addEventListener('pointerleave', stop);
+}
+
 function facsimiles() {
   const container = $('#folio-grid');
   const status = $('#folio-status');
@@ -565,19 +631,40 @@ function facsimiles() {
   const preceding = $('#folio-prev');
   const following = $('#folio-next');
   const loadFull = $('#load-full');
+  const exitFullScreen = installFullScreen(viewer);
+  installScanDrag(body);
   let entries = [];
   let active;
+  let centerX = .5;
+  let centerY = .5;
   let previewSize = 0;
   let fallbackWasTried = false;
   let loadingFull = false;
 
+  // Store the focal point relative to the page, independent of the viewer's layout.
+  body.addEventListener('scroll', () => {
+    const { clientWidth, clientHeight, scrollWidth, scrollHeight } = body;
+    if (!clientWidth || !clientHeight) return;
+    centerX = (body.scrollLeft + clientWidth / 2) / scrollWidth;
+    centerY = (body.scrollTop + clientHeight / 2) / scrollHeight;
+  });
+
   function sizeScan(reset = false) {
-    if (!active) return;
+    if (!active || !body.clientWidth || !body.clientHeight) return;
+    const width = body.clientWidth;
+    const height = body.clientHeight;
     const ratio = active.width / active.height;
-    const fitWidth = Math.min(body.clientWidth, body.clientHeight * ratio);
-    img.style.width = Math.ceil(fitWidth * Number(zoom.value) / 100) + 'px';
+    const fitWidth = Math.min(width, height * ratio);
+    if (reset) centerX = centerY = .5;
+    const scanWidth = fitWidth * Number(zoom.value) / 100;
+    const scanHeight = scanWidth / ratio;
+    img.style.width = scanWidth + 'px';
+    img.style.height = scanHeight + 'px';
+    body.scrollTo(scanWidth * centerX - width / 2, scanHeight * centerY - height / 2);
+    body.classList.toggle('can-pan', zoom.value !== zoom.min);
+    $('#zoom-out').disabled = zoom.value === zoom.min;
+    $('#zoom-in').disabled = zoom.value === zoom.max;
     $('#zoom-value').value = zoom.value + '%';
-    if (reset) body.scrollTo(0, 0);
   }
 
   function select(id, navigate = true, scroll = true) {
@@ -595,7 +682,7 @@ function facsimiles() {
     $('#folio-error').hidden = true;
     preceding.disabled = index === 0;
     following.disabled = index === entries.length - 1;
-    zoom.value = '100';
+    zoom.value = zoom.min;
     previewSize = 0;
     fallbackWasTried = false;
     loadingFull = false;
@@ -606,7 +693,7 @@ function facsimiles() {
     loadFull.textContent = 'Load original in viewer';
     sizeScan(true);
     document.dispatchEvent(new CustomEvent('facsimile:scan', { detail: active }));
-    if (scroll) {
+    if (scroll && !viewer.classList.contains('is-fullscreen')) {
       $('#folio-title').focus({ preventScroll: true });
       viewer.scrollIntoView({ block: 'start' });
     }
@@ -615,6 +702,7 @@ function facsimiles() {
   function close(navigate = true) {
     if (navigate) history.pushState(null, '', workspacePath('/facsimiles'));
     const previous = active;
+    exitFullScreen();
     viewer.hidden = true;
     active = undefined;
     document.dispatchEvent(new CustomEvent('facsimile:scan', { detail: null }));
@@ -698,11 +786,25 @@ function facsimiles() {
     img.hidden = true;
     $('#folio-error').hidden = false;
   });
-  zoom.addEventListener('input', () => {
+  function updateZoom() {
     sizeScan();
-    if (previewSize && img.clientWidth > previewSize) openFull();
+    if (zoom.value !== zoom.min && previewSize && img.clientWidth > previewSize) openFull();
+  }
+  zoom.addEventListener('input', updateZoom);
+  $('#zoom-in').addEventListener('click', () => { zoom.stepUp(); updateZoom(); });
+  $('#zoom-out').addEventListener('click', () => { zoom.stepDown(); updateZoom(); });
+  $('#zoom-fit').addEventListener('click', () => { zoom.value = zoom.min; sizeScan(true); });
+  new ResizeObserver(() => sizeScan()).observe(body);
+  document.addEventListener('keydown', (event) => {
+    if (!active || (!viewer.contains(event.target) && !viewer.classList.contains('is-fullscreen'))) return;
+    if (event.key === 'Escape') return exitFullScreen();
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+        event.target === body || event.target.closest('input, textarea, select, [data-key]')) return;
+    if (event.key === 'ArrowLeft') preceding.click();
+    else if (event.key === 'ArrowRight') following.click();
+    else return;
+    event.preventDefault();
   });
-  window.addEventListener('resize', () => sizeScan());
   preceding.addEventListener('click', () => select(entries[entries.indexOf(active) - 1]?.id, true, false));
   following.addEventListener('click', () => select(entries[entries.indexOf(active) + 1]?.id, true, false));
   $('#close-folio').addEventListener('click', () => close());
