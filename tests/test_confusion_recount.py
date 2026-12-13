@@ -17,6 +17,12 @@ FILES = {"ZL3b": "ZL3b.txt", "RF1b": "RF1b.txt", "IT2a": "IT2a.txt", "VT0e": "VT
          "GC2a-0": "GC2a_0.txt", "FG2a": "FG2a.txt", "CD2a-0": "CD2a_0.txt"}
 UNKNOWN = {"?", "Z1", "Z5", "z0"}
 GAP = "-"
+# RF1b is generated from ZL3b and GC2a, and VT0e from Takahashi's reading: these pairs are not pooled.
+DERIVED_EDITION, DERIVED_PAIR = "RF1b", ("IT2a", "VT0e")
+
+
+def _pooled(pair):
+    return DERIVED_EDITION not in pair and pair != DERIVED_PAIR
 
 
 def _read(name):
@@ -110,6 +116,17 @@ class IndependentRecountTest(unittest.TestCase):
                         if b != GAP:
                             word[1].append(b)
             cls.columns[left, right], cls.words[left, right] = columns, words
+        pooled = Counter()
+        for pair, columns in cls.columns.items():
+            if _pooled(pair):
+                for (a, b), n in columns.items():
+                    if {a, b}.isdisjoint(UNKNOWN | {GAP, ".", ","}):
+                        pooled[a, b] += n
+        cls.tables = {}
+        for a, b in pooled:
+            if a != b:
+                low, high = sorted((a, b))
+                cls.tables[low, high] = (pooled[low, low], pooled[high, high], pooled[low, high] + pooled[high, low])
 
     def test_shared_lines_and_inventories(self):
         self.assertEqual(len(self.keys), self.report["method"]["lines"])
@@ -138,19 +155,12 @@ class IndependentRecountTest(unittest.TestCase):
                         family["same_family" if a[0] == b[0] else "other_family"] += n
                 self.assertEqual(family, record["substitutions"])
 
+    def test_held_out_pairs(self):
+        for record in self.report["pairs"]:
+            self.assertEqual(bool(record["dependent"]), not _pooled(tuple(record["editions"])), record["editions"])
+
     def test_every_distinction(self):
-        pooled = Counter()
-        for pair, columns in self.columns.items():
-            if pair != ("IT2a", "VT0e"):
-                for (a, b), n in columns.items():
-                    if {a, b}.isdisjoint(UNKNOWN | {GAP, ".", ","}):
-                        pooled[a, b] += n
-        expected = {}
-        for a, b in pooled:
-            if a != b:
-                low, high = sorted((a, b))
-                aa, bb, ab = pooled[low, low], pooled[high, high], pooled[low, high] + pooled[high, low]
-                expected[low, high] = (aa, bb, ab)
+        expected = self.tables
         reported = {tuple(d["glyphs"]): d for d in self.report["distinctions"]}
         self.assertEqual(set(expected), set(reported))
         for key, (aa, bb, ab) in expected.items():
@@ -160,41 +170,57 @@ class IndependentRecountTest(unittest.TestCase):
 
     def test_merged_alphabets_and_word_identity(self):
         weight = Counter()
+        for edition, counts in self.glyphs.items():
+            if edition != DERIVED_EDITION:
+                weight.update({g: n for g, n in counts.items() if g not in UNKNOWN and g not in ".,"})
         for counts in self.glyphs.values():
-            weight.update({g: n for g, n in counts.items() if g not in UNKNOWN and g not in ".,"})
+            weight.update({g: 0 for g in counts if g not in UNKNOWN and g not in ".,"})
         words = Counter()
         for pair, counted in self.words.items():
-            if pair != ("IT2a", "VT0e"):
+            if _pooled(pair):
                 words.update(counted)
         minimum = self.report["method"]["min_count"]
+        # Kappa as the report states it, to six places, orders the pairs and meets the threshold.
+        scored = {pair: round(_kappa(*table), 6) for pair, table in self.tables.items()
+                  if min(2 * table[0], 2 * table[1]) + table[2] >= minimum}
+
+        def identical(counted, mapping):
+            same = total = 0
+            for (x, y), n in counted.items():
+                if UNKNOWN.isdisjoint(x) and UNKNOWN.isdisjoint(y):
+                    total += n
+                    same += n * ([mapping.get(s, s) for s in x] == [mapping.get(s, s) for s in y])
+            return same / total
+
         for alphabet in self.report["alphabets"]:
-            group = {g: g for g in weight}
-
-            def root(g):
-                while group[g] != g:
-                    g = group[g]
-                return g
-
-            for d in self.report["distinctions"]:
-                aa, bb = d["same"]
-                if min(2 * aa, 2 * bb) + d["swapped"] >= minimum and d["kappa"] < alphabet["threshold"]:
-                    a, b = root(d["glyphs"][0]), root(d["glyphs"][1])
-                    group[max(a, b)] = min(a, b)
+            threshold = alphabet["threshold"]
+            label = {g: g for g in weight}
+            weak = sorted(scored, key=lambda pair: (scored[pair], pair))
+            weak = [pair for pair in weak if scored[pair] < threshold]
+            for a, b in weak:
+                if label[a] == label[b]:
+                    continue
+                left = [g for g in label if label[g] == label[a]]
+                right = [g for g in label if label[g] == label[b]]
+                if any(scored.get(tuple(sorted((x, y))), -2) >= threshold for x in left for y in right):
+                    continue
+                for g in right:
+                    label[g] = label[a]
             members = {}
-            for g in weight:
-                members.setdefault(root(g), []).append(g)
+            for g in sorted(weight):
+                members.setdefault(label[g], []).append(g)
             lead = {g: max(m, key=lambda x: (weight[x], [-ord(c) for c in x])) for m in members.values() for g in m}
-            with self.subTest(threshold=alphabet["threshold"]):
-                self.assertEqual(len(members), alphabet["size"])
+            apart = [[a, b] for a, b in weak if label[a] != label[b]]
+            with self.subTest(threshold=threshold):
+                self.assertEqual((len(members), len(weak), apart), (alphabet["size"], alphabet["weak"], alphabet["apart"]))
                 self.assertEqual(sorted(sorted(m) for m in members.values() if len(m) > 1),
                                  sorted(sorted(g) for g in alphabet["groups"]))
-                for wanted, mapping in (("words_before", {}), ("words_after", lead)):
-                    same = total = 0
-                    for (x, y), n in words.items():
-                        if UNKNOWN.isdisjoint(x) and UNKNOWN.isdisjoint(y):
-                            total += n
-                            same += n * ([mapping.get(s, s) for s in x] == [mapping.get(s, s) for s in y])
-                    self.assertAlmostEqual(same / total, alphabet[wanted], places=5)
+                self.assertEqual({g: lead[g] for g in lead if lead[g] != g},
+                                 {m: group[0] for group in alphabet["groups"] for m in group[1:]})
+                self.assertAlmostEqual(identical(words, {}), alphabet["words_before"], places=5)
+                self.assertAlmostEqual(identical(words, lead), alphabet["words_after"], places=5)
+                for record, share in zip(self.report["pairs"], alphabet["pairs"]):
+                    self.assertAlmostEqual(identical(self.words[tuple(record["editions"])], lead), share, places=5)
 
 
 if __name__ == "__main__":

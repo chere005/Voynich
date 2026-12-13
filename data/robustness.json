@@ -18,6 +18,7 @@
    "Ab": "A2",
    "Ba": "B1",
    "Bb": "B1",
+   "Aa": "A3",
    "Qa": "Q1",
    "Ca": "C1",
    "La": "L1",
@@ -15193,85 +15194,85 @@
    "loci": 5385,
    "measures": {
     "entropy": {
-     "h2_characters": 2.463126,
-     "h1_characters": 3.96496,
-     "h2_within_characters": 2.539047,
-     "symbols_characters": 160,
-     "h2_glyphs": 2.463126,
-     "h1_glyphs": 3.96496,
-     "h2_within_glyphs": 2.539047,
-     "symbols_glyphs": 160
+     "h2_characters": 2.447776,
+     "h1_characters": 3.942437,
+     "h2_within_characters": 2.522604,
+     "symbols_characters": 159,
+     "h2_glyphs": 2.447776,
+     "h1_glyphs": 3.942437,
+     "h2_within_glyphs": 2.522604,
+     "symbols_glyphs": 159
     },
     "word_length": {
-     "type_mean_characters": 5.254801,
-     "type_variance_characters": 2.324633,
-     "type_skewness_characters": 0.231604,
+     "type_mean_characters": 5.277179,
+     "type_variance_characters": 2.324204,
+     "type_skewness_characters": 0.221197,
      "token_mean_characters": 4.152698,
-     "binomial_tvd_characters": 0.030217,
-     "type_mean_glyphs": 5.254801,
-     "type_variance_glyphs": 2.324633,
-     "type_skewness_glyphs": 0.231604,
+     "binomial_tvd_characters": 0.030746,
+     "type_mean_glyphs": 5.277179,
+     "type_variance_glyphs": 2.324204,
+     "type_skewness_glyphs": 0.221197,
      "token_mean_glyphs": 4.152698,
-     "binomial_tvd_glyphs": 0.030217
+     "binomial_tvd_glyphs": 0.030746
     },
     "zipf": {
      "tokens": 37787,
-     "types": 8905,
-     "hapax_share": 0.709938,
-     "word_entropy": 10.650052,
+     "types": 8720,
+     "hapax_share": 0.707225,
+     "word_entropy": 10.600807,
      "groups": 37848,
-     "group_types": 8964,
-     "group_entropy": 10.659596,
-     "zipf_slope": -0.994702,
-     "zipf_r2": 0.98039
+     "group_types": 8779,
+     "group_entropy": 10.61043,
+     "zipf_slope": -0.998584,
+     "zipf_r2": 0.980184
     },
     "adjacent": {
      "pairs": 32384,
-     "identical": 278,
-     "expected": 266.740316,
-     "rate": 0.008584,
-     "ratio": 1.042212
+     "identical": 282,
+     "expected": 269.758174,
+     "rate": 0.008708,
+     "ratio": 1.045381
     },
     "repeats": {
      "windows_2": 32384,
-     "repeated_share_2": 0.209579,
-     "shuffled_mean_2": 0.159667,
-     "shuffled_max_2": 0.164124,
-     "ratio_2": 1.312601,
+     "repeated_share_2": 0.215168,
+     "shuffled_mean_2": 0.164919,
+     "shuffled_max_2": 0.169436,
+     "ratio_2": 1.304686,
      "windows_3": 27965,
-     "repeated_share_3": 0.012981,
-     "shuffled_mean_3": 0.002271,
-     "shuffled_max_3": 0.003504,
-     "ratio_3": 5.716535
+     "repeated_share_3": 0.01341,
+     "shuffled_mean_3": 0.002378,
+     "shuffled_max_3": 0.003647,
+     "ratio_3": 5.639098
     },
     "currier": {
      "pages_a": 114,
      "pages_b": 83,
      "words": {
-      "observed": 0.497781,
-      "null_mean": 0.23403,
-      "null_max": 0.251084,
+      "observed": 0.49345,
+      "null_mean": 0.229231,
+      "null_max": 0.245693,
       "exceeds_null": true
      },
      "glyphs": {
-      "observed": 0.022355,
-      "null_mean": 0.001719,
-      "null_max": 0.003367,
+      "observed": 0.022303,
+      "null_mean": 0.001704,
+      "null_max": 0.003279,
       "exceeds_null": true
      }
     },
     "line_edges": {
      "lines": 4103,
      "first": {
-      "observed": 0.20815,
-      "null_mean": 0.004981,
-      "null_max": 0.007044,
+      "observed": 0.206932,
+      "null_mean": 0.004927,
+      "null_max": 0.007037,
       "exceeds_null": true
      },
      "last": {
-      "observed": 0.089124,
-      "null_mean": 0.003408,
-      "null_max": 0.005059,
+      "observed": 0.0891,
+      "null_mean": 0.003346,
+      "null_max": 0.005014,
       "exceeds_null": true
      }
     }
@@ -15288,85 +15289,85 @@
    "loci": 5385,
    "measures": {
     "entropy": {
-     "h2_characters": 2.459554,
-     "h1_characters": 3.959581,
-     "h2_within_characters": 2.533891,
-     "symbols_characters": 161,
-     "h2_glyphs": 2.459554,
-     "h1_glyphs": 3.959581,
-     "h2_within_glyphs": 2.533891,
-     "symbols_glyphs": 161
+     "h2_characters": 2.444211,
+     "h1_characters": 3.93714,
+     "h2_within_characters": 2.517603,
+     "symbols_characters": 160,
+     "h2_glyphs": 2.444211,
+     "h1_glyphs": 3.93714,
+     "h2_within_glyphs": 2.517603,
+     "symbols_glyphs": 160
     },
     "word_length": {
-     "type_mean_characters": 5.198093,
-     "type_variance_characters": 2.27904,
-     "type_skewness_characters": 0.214913,
+     "type_mean_characters": 5.220411,
+     "type_variance_characters": 2.279513,
+     "type_skewness_characters": 0.203549,
      "token_mean_characters": 4.080985,
-     "binomial_tvd_characters": 0.031855,
-     "type_mean_glyphs": 5.198093,
-     "type_variance_glyphs": 2.27904,
-     "type_skewness_glyphs": 0.214913,
+     "binomial_tvd_characters": 0.032343,
+     "type_mean_glyphs": 5.220411,
+     "type_variance_glyphs": 2.279513,
+     "type_skewness_glyphs": 0.203549,
      "token_mean_glyphs": 4.080985,
-     "binomial_tvd_glyphs": 0.031855
+     "binomial_tvd_glyphs": 0.032343
     },
     "zipf": {
      "tokens": 38464,
-     "types": 8703,
-     "hapax_share": 0.705619,
-     "word_entropy": 10.555843,
+     "types": 8525,
+     "hapax_share": 0.703343,
+     "word_entropy": 10.506379,
      "groups": 38525,
-     "group_types": 8757,
-     "group_entropy": 10.565026,
-     "zipf_slope": -1.0022,
-     "zipf_r2": 0.981536
+     "group_types": 8579,
+     "group_entropy": 10.51564,
+     "zipf_slope": -1.006236,
+     "zipf_r2": 0.981365
     },
     "adjacent": {
      "pairs": 33057,
-     "identical": 290,
-     "expected": 281.927519,
-     "rate": 0.008773,
-     "ratio": 1.028633
+     "identical": 294,
+     "expected": 285.350536,
+     "rate": 0.008894,
+     "ratio": 1.030312
     },
     "repeats": {
      "windows_2": 33057,
-     "repeated_share_2": 0.224037,
-     "shuffled_mean_2": 0.171607,
-     "shuffled_max_2": 0.176755,
-     "ratio_2": 1.305528,
+     "repeated_share_2": 0.23042,
+     "shuffled_mean_2": 0.177012,
+     "shuffled_max_2": 0.181958,
+     "ratio_2": 1.301718,
      "windows_3": 28620,
-     "repeated_share_3": 0.014361,
-     "shuffled_mean_3": 0.002748,
-     "shuffled_max_3": 0.003599,
-     "ratio_3": 5.225683
+     "repeated_share_3": 0.01485,
+     "shuffled_mean_3": 0.002898,
+     "shuffled_max_3": 0.003669,
+     "ratio_3": 5.123568
     },
     "currier": {
      "pages_a": 114,
      "pages_b": 83,
      "words": {
-      "observed": 0.487247,
-      "null_mean": 0.225111,
-      "null_max": 0.240854,
+      "observed": 0.482874,
+      "null_mean": 0.22051,
+      "null_max": 0.235911,
       "exceeds_null": true
      },
      "glyphs": {
-      "observed": 0.022376,
-      "null_mean": 0.001708,
-      "null_max": 0.0038,
+      "observed": 0.022323,
+      "null_mean": 0.001694,
+      "null_max": 0.003744,
       "exceeds_null": true
      }
     },
     "line_edges": {
      "lines": 4103,
      "first": {
-      "observed": 0.210378,
-      "null_mean": 0.005116,
-      "null_max": 0.008008,
+      "observed": 0.20899,
+      "null_mean": 0.00505,
+      "null_max": 0.007858,
       "exceeds_null": true
      },
      "last": {
-      "observed": 0.090593,
-      "null_mean": 0.00342,
-      "null_max": 0.005151,
+      "observed": 0.090569,
+      "null_mean": 0.003365,
+      "null_max": 0.005069,
       "exceeds_null": true
      }
     }
@@ -15383,85 +15384,85 @@
    "loci": 2185,
    "measures": {
     "entropy": {
-     "h2_characters": 2.395831,
-     "h1_characters": 3.932311,
-     "h2_within_characters": 2.447941,
-     "symbols_characters": 120,
-     "h2_glyphs": 2.395831,
-     "h1_glyphs": 3.932311,
-     "h2_within_glyphs": 2.447941,
-     "symbols_glyphs": 120
+     "h2_characters": 2.381941,
+     "h1_characters": 3.911264,
+     "h2_within_characters": 2.431337,
+     "symbols_characters": 119,
+     "h2_glyphs": 2.381941,
+     "h1_glyphs": 3.911264,
+     "h2_within_glyphs": 2.431337,
+     "symbols_glyphs": 119
     },
     "word_length": {
-     "type_mean_characters": 4.905069,
-     "type_variance_characters": 2.150959,
-     "type_skewness_characters": 0.252138,
+     "type_mean_characters": 4.922815,
+     "type_variance_characters": 2.151091,
+     "type_skewness_characters": 0.242843,
      "token_mean_characters": 3.998462,
-     "binomial_tvd_characters": 0.030749,
-     "type_mean_glyphs": 4.905069,
-     "type_variance_glyphs": 2.150959,
-     "type_skewness_glyphs": 0.252138,
+     "binomial_tvd_characters": 0.031799,
+     "type_mean_glyphs": 4.922815,
+     "type_variance_glyphs": 2.151091,
+     "type_skewness_glyphs": 0.242843,
      "token_mean_glyphs": 3.998462,
-     "binomial_tvd_glyphs": 0.030749
+     "binomial_tvd_glyphs": 0.031799
     },
     "zipf": {
      "tokens": 16259,
-     "types": 4182,
-     "hapax_share": 0.697991,
-     "word_entropy": 9.915004,
+     "types": 4107,
+     "hapax_share": 0.694911,
+     "word_entropy": 9.87203,
      "groups": 16263,
-     "group_types": 4186,
-     "group_entropy": 9.916361,
-     "zipf_slope": -1.040877,
-     "zipf_r2": 0.977446
+     "group_types": 4111,
+     "group_entropy": 9.873397,
+     "zipf_slope": -1.047362,
+     "zipf_r2": 0.977289
     },
     "adjacent": {
      "pairs": 14072,
-     "identical": 150,
-     "expected": 144.147183,
-     "rate": 0.010659,
-     "ratio": 1.040603
+     "identical": 152,
+     "expected": 146.111563,
+     "rate": 0.010802,
+     "ratio": 1.040301
     },
     "repeats": {
      "windows_2": 14072,
-     "repeated_share_2": 0.199261,
-     "shuffled_mean_2": 0.148326,
-     "shuffled_max_2": 0.151649,
-     "ratio_2": 1.343394,
+     "repeated_share_2": 0.204875,
+     "shuffled_mean_2": 0.153113,
+     "shuffled_max_2": 0.156623,
+     "ratio_2": 1.338067,
      "windows_3": 11906,
-     "repeated_share_3": 0.011843,
-     "shuffled_mean_3": 0.002633,
+     "repeated_share_3": 0.012515,
+     "shuffled_mean_3": 0.002784,
      "shuffled_max_3": 0.003864,
-     "ratio_3": 4.497608
+     "ratio_3": 4.494721
     },
     "currier": {
      "pages_a": 86,
      "pages_b": 45,
      "words": {
-      "observed": 0.599377,
-      "null_mean": 0.269284,
-      "null_max": 0.31455,
+      "observed": 0.595611,
+      "null_mean": 0.264679,
+      "null_max": 0.310535,
       "exceeds_null": true
      },
      "glyphs": {
-      "observed": 0.042982,
-      "null_mean": 0.003188,
-      "null_max": 0.009391,
+      "observed": 0.042965,
+      "null_mean": 0.003171,
+      "null_max": 0.009376,
       "exceeds_null": true
      }
     },
     "line_edges": {
      "lines": 2162,
      "first": {
-      "observed": 0.16317,
-      "null_mean": 0.007001,
-      "null_max": 0.009925,
+      "observed": 0.161747,
+      "null_mean": 0.006908,
+      "null_max": 0.00992,
       "exceeds_null": true
      },
      "last": {
-      "observed": 0.068171,
-      "null_mean": 0.006159,
-      "null_max": 0.009326,
+      "observed": 0.068136,
+      "null_mean": 0.006031,
+      "null_max": 0.009037,
       "exceeds_null": true
      }
     }
@@ -15478,85 +15479,85 @@
    "loci": 2185,
    "measures": {
     "entropy": {
-     "h2_characters": 2.392188,
-     "h1_characters": 3.927812,
-     "h2_within_characters": 2.443017,
-     "symbols_characters": 120,
-     "h2_glyphs": 2.392188,
-     "h1_glyphs": 3.927812,
-     "h2_within_glyphs": 2.443017,
-     "symbols_glyphs": 120
+     "h2_characters": 2.378219,
+     "h1_characters": 3.906823,
+     "h2_within_characters": 2.426586,
+     "symbols_characters": 119,
+     "h2_glyphs": 2.378219,
+     "h1_glyphs": 3.906823,
+     "h2_within_glyphs": 2.426586,
+     "symbols_glyphs": 119
     },
     "word_length": {
-     "type_mean_characters": 4.857247,
-     "type_variance_characters": 2.107297,
-     "type_skewness_characters": 0.192538,
+     "type_mean_characters": 4.87658,
+     "type_variance_characters": 2.102735,
+     "type_skewness_characters": 0.185729,
      "token_mean_characters": 3.943767,
-     "binomial_tvd_characters": 0.028306,
-     "type_mean_glyphs": 4.857247,
-     "type_variance_glyphs": 2.107297,
-     "type_skewness_glyphs": 0.192538,
+     "binomial_tvd_characters": 0.018146,
+     "type_mean_glyphs": 4.87658,
+     "type_variance_glyphs": 2.102735,
+     "type_skewness_glyphs": 0.185729,
      "token_mean_glyphs": 3.943767,
-     "binomial_tvd_glyphs": 0.028306
+     "binomial_tvd_glyphs": 0.018146
     },
     "zipf": {
      "tokens": 16485,
-     "types": 4112,
-     "hapax_share": 0.694553,
-     "word_entropy": 9.849176,
+     "types": 4035,
+     "hapax_share": 0.691698,
+     "word_entropy": 9.80484,
      "groups": 16489,
-     "group_types": 4116,
-     "group_entropy": 9.850535,
-     "zipf_slope": -1.051911,
-     "zipf_r2": 0.977334
+     "group_types": 4039,
+     "group_entropy": 9.80621,
+     "zipf_slope": -1.057297,
+     "zipf_r2": 0.977274
     },
     "adjacent": {
      "pairs": 14297,
-     "identical": 156,
-     "expected": 151.165243,
-     "rate": 0.010911,
-     "ratio": 1.031983
+     "identical": 158,
+     "expected": 153.419134,
+     "rate": 0.011051,
+     "ratio": 1.029859
     },
     "repeats": {
      "windows_2": 14297,
-     "repeated_share_2": 0.209694,
-     "shuffled_mean_2": 0.15832,
-     "shuffled_max_2": 0.1643,
-     "ratio_2": 1.324497,
+     "repeated_share_2": 0.21501,
+     "shuffled_mean_2": 0.16365,
+     "shuffled_max_2": 0.168567,
+     "ratio_2": 1.313844,
      "windows_3": 12131,
-     "repeated_share_3": 0.012447,
-     "shuffled_mean_3": 0.002819,
+     "repeated_share_3": 0.013272,
+     "shuffled_mean_3": 0.002951,
      "shuffled_max_3": 0.003957,
-     "ratio_3": 4.415205
+     "ratio_3": 4.497207
     },
     "currier": {
      "pages_a": 86,
      "pages_b": 45,
      "words": {
-      "observed": 0.591809,
-      "null_mean": 0.26136,
-      "null_max": 0.300621,
+      "observed": 0.587848,
+      "null_mean": 0.256687,
+      "null_max": 0.295894,
       "exceeds_null": true
      },
      "glyphs": {
-      "observed": 0.042993,
-      "null_mean": 0.003206,
-      "null_max": 0.009718,
+      "observed": 0.042975,
+      "null_mean": 0.003189,
+      "null_max": 0.009593,
       "exceeds_null": true
      }
     },
     "line_edges": {
      "lines": 2162,
      "first": {
-      "observed": 0.164464,
-      "null_mean": 0.007144,
-      "null_max": 0.011989,
+      "observed": 0.162921,
+      "null_mean": 0.007065,
+      "null_max": 0.011986,
       "exceeds_null": true
      },
      "last": {
-      "observed": 0.068952,
-      "null_mean": 0.005979,
-      "null_max": 0.009047,
+      "observed": 0.068936,
+      "null_mean": 0.005862,
+      "null_max": 0.008982,
       "exceeds_null": true
      }
     }
@@ -15573,69 +15574,69 @@
    "loci": 2001,
    "measures": {
     "entropy": {
-     "h2_characters": 2.222417,
-     "h1_characters": 3.948183,
-     "h2_within_characters": 2.250573,
-     "symbols_characters": 81,
-     "h2_glyphs": 2.222417,
-     "h1_glyphs": 3.948183,
-     "h2_within_glyphs": 2.250573,
-     "symbols_glyphs": 81
+     "h2_characters": 2.207435,
+     "h1_characters": 3.925378,
+     "h2_within_characters": 2.237246,
+     "symbols_characters": 80,
+     "h2_glyphs": 2.207435,
+     "h1_glyphs": 3.925378,
+     "h2_within_glyphs": 2.237246,
+     "symbols_glyphs": 80
     },
     "word_length": {
-     "type_mean_characters": 5.158304,
-     "type_variance_characters": 2.346671,
-     "type_skewness_characters": 0.330554,
+     "type_mean_characters": 5.182125,
+     "type_variance_characters": 2.345534,
+     "type_skewness_characters": 0.323999,
      "token_mean_characters": 4.277236,
-     "binomial_tvd_characters": 0.039538,
-     "type_mean_glyphs": 5.158304,
-     "type_variance_glyphs": 2.346671,
-     "type_skewness_glyphs": 0.330554,
+     "binomial_tvd_characters": 0.04028,
+     "type_mean_glyphs": 5.182125,
+     "type_variance_glyphs": 2.345534,
+     "type_skewness_glyphs": 0.323999,
      "token_mean_glyphs": 4.277236,
-     "binomial_tvd_glyphs": 0.039538
+     "binomial_tvd_glyphs": 0.04028
     },
     "zipf": {
      "tokens": 17422,
-     "types": 4245,
-     "hapax_share": 0.698233,
-     "word_entropy": 9.802546,
+     "types": 4151,
+     "hapax_share": 0.695254,
+     "word_entropy": 9.751677,
      "groups": 17432,
-     "group_types": 4255,
-     "group_entropy": 9.805832,
-     "zipf_slope": -1.077285,
-     "zipf_r2": 0.97774
+     "group_types": 4161,
+     "group_entropy": 9.754993,
+     "zipf_slope": -1.082432,
+     "zipf_r2": 0.977693
     },
     "adjacent": {
      "pairs": 15416,
-     "identical": 142,
-     "expected": 142.191797,
-     "rate": 0.009211,
-     "ratio": 0.998651
+     "identical": 144,
+     "expected": 143.498168,
+     "rate": 0.009341,
+     "ratio": 1.003497
     },
     "repeats": {
      "windows_2": 15416,
-     "repeated_share_2": 0.222626,
-     "shuffled_mean_2": 0.16249,
-     "shuffled_max_2": 0.168137,
-     "ratio_2": 1.370087,
+     "repeated_share_2": 0.229242,
+     "shuffled_mean_2": 0.168121,
+     "shuffled_max_2": 0.17417,
+     "ratio_2": 1.363557,
      "windows_3": 13544,
-     "repeated_share_3": 0.013659,
-     "shuffled_mean_3": 0.00268,
-     "shuffled_max_3": 0.004356,
-     "ratio_3": 5.096419
+     "repeated_share_3": 0.01425,
+     "shuffled_mean_3": 0.002809,
+     "shuffled_max_3": 0.004504,
+     "ratio_3": 5.072273
     },
     "currier": null,
     "line_edges": {
      "lines": 1861,
      "first": {
-      "observed": 0.29103,
-      "null_mean": 0.004488,
-      "null_max": 0.007434,
+      "observed": 0.286727,
+      "null_mean": 0.00438,
+      "null_max": 0.007425,
       "exceeds_null": true
      },
      "last": {
-      "observed": 0.098842,
-      "null_mean": 0.00418,
+      "observed": 0.098792,
+      "null_mean": 0.004006,
       "null_max": 0.007044,
       "exceeds_null": true
      }
@@ -15653,70 +15654,70 @@
    "loci": 2001,
    "measures": {
     "entropy": {
-     "h2_characters": 2.219645,
-     "h1_characters": 3.942727,
-     "h2_within_characters": 2.245501,
-     "symbols_characters": 82,
-     "h2_glyphs": 2.219645,
-     "h1_glyphs": 3.942727,
-     "h2_within_glyphs": 2.245501,
-     "symbols_glyphs": 82
+     "h2_characters": 2.204636,
+     "h1_characters": 3.920008,
+     "h2_within_characters": 2.232285,
+     "symbols_characters": 81,
+     "h2_glyphs": 2.204636,
+     "h1_glyphs": 3.920008,
+     "h2_within_glyphs": 2.232285,
+     "symbols_glyphs": 81
     },
     "word_length": {
-     "type_mean_characters": 5.089217,
-     "type_variance_characters": 2.297891,
-     "type_skewness_characters": 0.318615,
+     "type_mean_characters": 5.112293,
+     "type_variance_characters": 2.298545,
+     "type_skewness_characters": 0.31128,
      "token_mean_characters": 4.195395,
-     "binomial_tvd_characters": 0.034759,
-     "type_mean_glyphs": 5.089217,
-     "type_variance_glyphs": 2.297891,
-     "type_skewness_glyphs": 0.318615,
+     "binomial_tvd_characters": 0.034931,
+     "type_mean_glyphs": 5.112293,
+     "type_variance_glyphs": 2.298545,
+     "type_skewness_glyphs": 0.31128,
      "token_mean_glyphs": 4.195395,
-     "binomial_tvd_glyphs": 0.034759
+     "binomial_tvd_glyphs": 0.034931
     },
     "zipf": {
      "tokens": 17764,
-     "types": 4136,
-     "hapax_share": 0.692456,
-     "word_entropy": 9.708975,
+     "types": 4043,
+     "hapax_share": 0.689092,
+     "word_entropy": 9.657886,
      "groups": 17774,
-     "group_types": 4146,
-     "group_entropy": 9.712266,
-     "zipf_slope": -1.090226,
-     "zipf_r2": 0.977604
+     "group_types": 4053,
+     "group_entropy": 9.661207,
+     "zipf_slope": -1.095434,
+     "zipf_r2": 0.977553
     },
     "adjacent": {
      "pairs": 15757,
-     "identical": 149,
-     "expected": 150.579522,
-     "rate": 0.009456,
-     "ratio": 0.98951
+     "identical": 151,
+     "expected": 152.067712,
+     "rate": 0.009583,
+     "ratio": 0.992979
     },
     "repeats": {
      "windows_2": 15757,
-     "repeated_share_2": 0.237418,
-     "shuffled_mean_2": 0.174891,
-     "shuffled_max_2": 0.178397,
-     "ratio_2": 1.357525,
+     "repeated_share_2": 0.244653,
+     "shuffled_mean_2": 0.181008,
+     "shuffled_max_2": 0.184616,
+     "ratio_2": 1.351612,
      "windows_3": 13882,
-     "repeated_share_3": 0.014695,
-     "shuffled_mean_3": 0.003123,
-     "shuffled_max_3": 0.004034,
-     "ratio_3": 4.705882
+     "repeated_share_3": 0.015416,
+     "shuffled_mean_3": 0.003332,
+     "shuffled_max_3": 0.004394,
+     "ratio_3": 4.627027
     },
     "currier": null,
     "line_edges": {
      "lines": 1861,
      "first": {
-      "observed": 0.294697,
-      "null_mean": 0.004636,
-      "null_max": 0.007679,
+      "observed": 0.289632,
+      "null_mean": 0.004514,
+      "null_max": 0.007567,
       "exceeds_null": true
      },
      "last": {
-      "observed": 0.100052,
-      "null_mean": 0.004288,
-      "null_max": 0.007092,
+      "observed": 0.100011,
+      "null_mean": 0.004115,
+      "null_max": 0.006861,
       "exceeds_null": true
      }
     }
@@ -16813,85 +16814,85 @@
    "loci": 5367,
    "measures": {
     "entropy": {
-     "h2_characters": 2.473851,
-     "h1_characters": 3.975213,
-     "h2_within_characters": 2.554126,
-     "symbols_characters": 173,
-     "h2_glyphs": 2.473851,
-     "h1_glyphs": 3.975213,
-     "h2_within_glyphs": 2.554126,
-     "symbols_glyphs": 173
+     "h2_characters": 2.458573,
+     "h1_characters": 3.95271,
+     "h2_within_characters": 2.538032,
+     "symbols_characters": 172,
+     "h2_glyphs": 2.458573,
+     "h1_glyphs": 3.95271,
+     "h2_within_glyphs": 2.538032,
+     "symbols_glyphs": 172
     },
     "word_length": {
-     "type_mean_characters": 5.216925,
-     "type_variance_characters": 2.391818,
-     "type_skewness_characters": 0.309112,
+     "type_mean_characters": 5.238469,
+     "type_variance_characters": 2.394106,
+     "type_skewness_characters": 0.298731,
      "token_mean_characters": 4.108013,
-     "binomial_tvd_characters": 0.042614,
-     "type_mean_glyphs": 5.216925,
-     "type_variance_glyphs": 2.391818,
-     "type_skewness_glyphs": 0.309112,
+     "binomial_tvd_characters": 0.043072,
+     "type_mean_glyphs": 5.238469,
+     "type_variance_glyphs": 2.394106,
+     "type_skewness_glyphs": 0.298731,
      "token_mean_glyphs": 4.108013,
-     "binomial_tvd_glyphs": 0.042614
+     "binomial_tvd_glyphs": 0.043072
     },
     "zipf": {
      "tokens": 38162,
-     "types": 8957,
-     "hapax_share": 0.714078,
-     "word_entropy": 10.610981,
+     "types": 8781,
+     "hapax_share": 0.711992,
+     "word_entropy": 10.562177,
      "groups": 38242,
-     "group_types": 9029,
-     "group_entropy": 10.623225,
-     "zipf_slope": -1.00566,
-     "zipf_r2": 0.980938
+     "group_types": 8853,
+     "group_entropy": 10.574523,
+     "zipf_slope": -1.008689,
+     "zipf_r2": 0.980947
     },
     "adjacent": {
      "pairs": 32756,
-     "identical": 281,
-     "expected": 274.65489,
-     "rate": 0.008579,
-     "ratio": 1.023102
+     "identical": 285,
+     "expected": 278.082085,
+     "rate": 0.008701,
+     "ratio": 1.024877
     },
     "repeats": {
      "windows_2": 32756,
-     "repeated_share_2": 0.218311,
-     "shuffled_mean_2": 0.166521,
-     "shuffled_max_2": 0.168977,
-     "ratio_2": 1.311016,
+     "repeated_share_2": 0.224447,
+     "shuffled_mean_2": 0.171761,
+     "shuffled_max_2": 0.175082,
+     "ratio_2": 1.306743,
      "windows_3": 28321,
-     "repeated_share_3": 0.0131,
-     "shuffled_mean_3": 0.002744,
-     "shuffled_max_3": 0.003531,
-     "ratio_3": 4.774775
+     "repeated_share_3": 0.013594,
+     "shuffled_mean_3": 0.002872,
+     "shuffled_max_3": 0.003672,
+     "ratio_3": 4.732637
     },
     "currier": {
      "pages_a": 114,
      "pages_b": 83,
      "words": {
-      "observed": 0.493239,
-      "null_mean": 0.233064,
-      "null_max": 0.257442,
+      "observed": 0.489094,
+      "null_mean": 0.228534,
+      "null_max": 0.25268,
       "exceeds_null": true
      },
      "glyphs": {
-      "observed": 0.02256,
-      "null_mean": 0.001807,
-      "null_max": 0.003354,
+      "observed": 0.022511,
+      "null_mean": 0.001793,
+      "null_max": 0.00334,
       "exceeds_null": true
      }
     },
     "line_edges": {
      "lines": 4103,
      "first": {
-      "observed": 0.209418,
-      "null_mean": 0.005486,
-      "null_max": 0.008337,
+      "observed": 0.207809,
+      "null_mean": 0.005414,
+      "null_max": 0.008331,
       "exceeds_null": true
      },
      "last": {
-      "observed": 0.090838,
-      "null_mean": 0.004084,
-      "null_max": 0.005602,
+      "observed": 0.090818,
+      "null_mean": 0.004027,
+      "null_max": 0.005441,
       "exceeds_null": true
      }
     }
@@ -16908,85 +16909,85 @@
    "loci": 5367,
    "measures": {
     "entropy": {
-     "h2_characters": 2.469005,
-     "h1_characters": 3.95455,
-     "h2_within_characters": 2.537645,
-     "symbols_characters": 173,
-     "h2_glyphs": 2.469005,
-     "h1_glyphs": 3.95455,
-     "h2_within_glyphs": 2.537645,
-     "symbols_glyphs": 173
+     "h2_characters": 2.453853,
+     "h1_characters": 3.932328,
+     "h2_within_characters": 2.521635,
+     "symbols_characters": 172,
+     "h2_glyphs": 2.453853,
+     "h1_glyphs": 3.932328,
+     "h2_within_glyphs": 2.521635,
+     "symbols_glyphs": 172
     },
     "word_length": {
-     "type_mean_characters": 5.000122,
-     "type_variance_characters": 2.094734,
-     "type_skewness_characters": 0.086912,
+     "type_mean_characters": 5.022012,
+     "type_variance_characters": 2.096643,
+     "type_skewness_characters": 0.07249,
      "token_mean_characters": 3.859408,
-     "binomial_tvd_characters": 0.015532,
-     "type_mean_glyphs": 5.000122,
-     "type_variance_glyphs": 2.094734,
-     "type_skewness_glyphs": 0.086912,
+     "binomial_tvd_characters": 0.015913,
+     "type_mean_glyphs": 5.022012,
+     "type_variance_glyphs": 2.096643,
+     "type_skewness_glyphs": 0.07249,
      "token_mean_glyphs": 3.859408,
-     "binomial_tvd_glyphs": 0.015532
+     "binomial_tvd_glyphs": 0.015913
     },
     "zipf": {
      "tokens": 40621,
-     "types": 8223,
-     "hapax_share": 0.695488,
-     "word_entropy": 10.294072,
+     "types": 8041,
+     "hapax_share": 0.692327,
+     "word_entropy": 10.244984,
      "groups": 40701,
-     "group_types": 8295,
-     "group_entropy": 10.306377,
-     "zipf_slope": -1.032555,
-     "zipf_r2": 0.98266
+     "group_types": 8113,
+     "group_entropy": 10.257385,
+     "zipf_slope": -1.034695,
+     "zipf_r2": 0.982811
     },
     "adjacent": {
      "pairs": 35215,
-     "identical": 310,
-     "expected": 316.356271,
-     "rate": 0.008803,
-     "ratio": 0.979908
+     "identical": 314,
+     "expected": 320.252586,
+     "rate": 0.008917,
+     "ratio": 0.980476
     },
     "repeats": {
      "windows_2": 35215,
-     "repeated_share_2": 0.268068,
-     "shuffled_mean_2": 0.209918,
-     "shuffled_max_2": 0.213517,
-     "ratio_2": 1.277013,
+     "repeated_share_2": 0.274684,
+     "shuffled_mean_2": 0.215882,
+     "shuffled_max_2": 0.21914,
+     "ratio_2": 1.272378,
      "windows_3": 30741,
-     "repeated_share_3": 0.017989,
-     "shuffled_mean_3": 0.003725,
-     "shuffled_max_3": 0.004619,
-     "ratio_3": 4.829694
+     "repeated_share_3": 0.018835,
+     "shuffled_mean_3": 0.003915,
+     "shuffled_max_3": 0.004684,
+     "ratio_3": 4.810968
     },
     "currier": {
      "pages_a": 114,
      "pages_b": 83,
      "words": {
-      "observed": 0.453831,
-      "null_mean": 0.200591,
-      "null_max": 0.219959,
+      "observed": 0.449814,
+      "null_mean": 0.196402,
+      "null_max": 0.215032,
       "exceeds_null": true
      },
      "glyphs": {
-      "observed": 0.022555,
-      "null_mean": 0.001892,
-      "null_max": 0.004825,
+      "observed": 0.022506,
+      "null_mean": 0.001878,
+      "null_max": 0.004822,
       "exceeds_null": true
      }
     },
     "line_edges": {
      "lines": 4103,
      "first": {
-      "observed": 0.211831,
-      "null_mean": 0.005527,
-      "null_max": 0.00741,
+      "observed": 0.209952,
+      "null_mean": 0.005478,
+      "null_max": 0.007332,
       "exceeds_null": true
      },
      "last": {
-      "observed": 0.097517,
-      "null_mean": 0.004154,
-      "null_max": 0.005493,
+      "observed": 0.097499,
+      "null_mean": 0.004109,
+      "null_max": 0.005479,
       "exceeds_null": true
      }
     }
@@ -17003,85 +17004,85 @@
    "loci": 2185,
    "measures": {
     "entropy": {
-     "h2_characters": 2.405331,
-     "h1_characters": 3.94295,
-     "h2_within_characters": 2.45784,
-     "symbols_characters": 145,
-     "h2_glyphs": 2.405331,
-     "h1_glyphs": 3.94295,
-     "h2_within_glyphs": 2.45784,
-     "symbols_glyphs": 145
+     "h2_characters": 2.391354,
+     "h1_characters": 3.921948,
+     "h2_within_characters": 2.441381,
+     "symbols_characters": 144,
+     "h2_glyphs": 2.391354,
+     "h1_glyphs": 3.921948,
+     "h2_within_glyphs": 2.441381,
+     "symbols_glyphs": 144
     },
     "word_length": {
-     "type_mean_characters": 4.883842,
-     "type_variance_characters": 2.204392,
-     "type_skewness_characters": 0.308553,
+     "type_mean_characters": 4.900578,
+     "type_variance_characters": 2.206052,
+     "type_skewness_characters": 0.299932,
      "token_mean_characters": 3.97246,
-     "binomial_tvd_characters": 0.025705,
-     "type_mean_glyphs": 4.883842,
-     "type_variance_glyphs": 2.204392,
-     "type_skewness_glyphs": 0.308553,
+     "binomial_tvd_characters": 0.026508,
+     "type_mean_glyphs": 4.900578,
+     "type_variance_glyphs": 2.206052,
+     "type_skewness_glyphs": 0.299932,
      "token_mean_glyphs": 3.97246,
-     "binomial_tvd_glyphs": 0.025705
+     "binomial_tvd_glyphs": 0.026508
     },
     "zipf": {
      "tokens": 16376,
-     "types": 4227,
-     "hapax_share": 0.703336,
-     "word_entropy": 9.899334,
+     "types": 4154,
+     "hapax_share": 0.701493,
+     "word_entropy": 9.85591,
      "groups": 16380,
-     "group_types": 4231,
-     "group_entropy": 9.900687,
-     "zipf_slope": -1.050178,
-     "zipf_r2": 0.977676
+     "group_types": 4158,
+     "group_entropy": 9.857274,
+     "zipf_slope": -1.055556,
+     "zipf_r2": 0.977597
     },
     "adjacent": {
      "pairs": 14189,
-     "identical": 151,
-     "expected": 147.860426,
-     "rate": 0.010642,
-     "ratio": 1.021233
+     "identical": 153,
+     "expected": 150.007823,
+     "rate": 0.010783,
+     "ratio": 1.019947
     },
     "repeats": {
      "windows_2": 14189,
-     "repeated_share_2": 0.206075,
-     "shuffled_mean_2": 0.153534,
-     "shuffled_max_2": 0.159983,
-     "ratio_2": 1.342208,
+     "repeated_share_2": 0.21122,
+     "shuffled_mean_2": 0.158355,
+     "shuffled_max_2": 0.164916,
+     "ratio_2": 1.333838,
      "windows_3": 12023,
-     "repeated_share_3": 0.011644,
-     "shuffled_mean_3": 0.002662,
+     "repeated_share_3": 0.012476,
+     "shuffled_mean_3": 0.002778,
      "shuffled_max_3": 0.004325,
-     "ratio_3": 4.375
+     "ratio_3": 4.491018
     },
     "currier": {
      "pages_a": 86,
      "pages_b": 45,
      "words": {
-      "observed": 0.598798,
-      "null_mean": 0.270221,
-      "null_max": 0.31456,
+      "observed": 0.595227,
+      "null_mean": 0.265761,
+      "null_max": 0.309529,
       "exceeds_null": true
      },
      "glyphs": {
-      "observed": 0.043277,
-      "null_mean": 0.003602,
-      "null_max": 0.010665,
+      "observed": 0.04326,
+      "null_mean": 0.003587,
+      "null_max": 0.010627,
       "exceeds_null": true
      }
     },
     "line_edges": {
      "lines": 2162,
      "first": {
-      "observed": 0.16555,
-      "null_mean": 0.008149,
-      "null_max": 0.011037,
+      "observed": 0.163996,
+      "null_mean": 0.008041,
+      "null_max": 0.010942,
       "exceeds_null": true
      },
      "last": {
-      "observed": 0.070031,
-      "null_mean": 0.007279,
-      "null_max": 0.010044,
+      "observed": 0.070014,
+      "null_mean": 0.007148,
+      "null_max": 0.010015,
       "exceeds_null": true
      }
     }
@@ -17098,69 +17099,69 @@
    "loci": 2185,
    "measures": {
     "entropy": {
-     "h2_characters": 2.400255,
-     "h1_characters": 3.926448,
-     "h2_within_characters": 2.442284,
-     "symbols_characters": 145,
-     "h2_glyphs": 2.400255,
-     "h1_glyphs": 3.926448,
-     "h2_within_glyphs": 2.442284,
-     "symbols_glyphs": 145
+     "h2_characters": 2.386444,
+     "h1_characters": 3.905655,
+     "h2_within_characters": 2.426085,
+     "symbols_characters": 144,
+     "h2_glyphs": 2.386444,
+     "h1_glyphs": 3.905655,
+     "h2_within_glyphs": 2.426085,
+     "symbols_glyphs": 144
     },
     "word_length": {
-     "type_mean_characters": 4.711886,
-     "type_variance_characters": 1.954352,
-     "type_skewness_characters": 0.091506,
+     "type_mean_characters": 4.729385,
+     "type_variance_characters": 1.952297,
+     "type_skewness_characters": 0.08254,
      "token_mean_characters": 3.783251,
-     "binomial_tvd_characters": 0.018354,
-     "type_mean_glyphs": 4.711886,
-     "type_variance_glyphs": 1.954352,
-     "type_skewness_glyphs": 0.091506,
+     "binomial_tvd_characters": 0.01953,
+     "type_mean_glyphs": 4.729385,
+     "type_variance_glyphs": 1.952297,
+     "type_skewness_glyphs": 0.08254,
      "token_mean_glyphs": 3.783251,
-     "binomial_tvd_glyphs": 0.018354
+     "binomial_tvd_glyphs": 0.01953
     },
     "zipf": {
      "tokens": 17195,
-     "types": 3988,
-     "hapax_share": 0.688566,
-     "word_entropy": 9.696032,
+     "types": 3917,
+     "hapax_share": 0.686495,
+     "word_entropy": 9.653033,
      "groups": 17199,
-     "group_types": 3992,
-     "group_entropy": 9.697385,
-     "zipf_slope": -1.079068,
-     "zipf_r2": 0.977388
+     "group_types": 3921,
+     "group_entropy": 9.654396,
+     "zipf_slope": -1.084212,
+     "zipf_r2": 0.977393
     },
     "adjacent": {
      "pairs": 15008,
-     "identical": 168,
-     "expected": 166.013894,
-     "rate": 0.011194,
-     "ratio": 1.011963
+     "identical": 170,
+     "expected": 168.526493,
+     "rate": 0.011327,
+     "ratio": 1.008743
     },
     "repeats": {
      "windows_2": 15008,
-     "repeated_share_2": 0.234542,
-     "shuffled_mean_2": 0.180454,
-     "shuffled_max_2": 0.183635,
-     "ratio_2": 1.299732,
+     "repeated_share_2": 0.240472,
+     "shuffled_mean_2": 0.186134,
+     "shuffled_max_2": 0.189432,
+     "ratio_2": 1.291928,
      "windows_3": 12842,
-     "repeated_share_3": 0.01573,
-     "shuffled_mean_3": 0.003446,
-     "shuffled_max_3": 0.004594,
-     "ratio_3": 4.564972
+     "repeated_share_3": 0.01682,
+     "shuffled_mean_3": 0.003633,
+     "shuffled_max_3": 0.005062,
+     "ratio_3": 4.630225
     },
     "currier": {
      "pages_a": 86,
      "pages_b": 45,
      "words": {
-      "observed": 0.565626,
-      "null_mean": 0.243816,
-      "null_max": 0.282719,
+      "observed": 0.562026,
+      "null_mean": 0.239628,
+      "null_max": 0.278556,
       "exceeds_null": true
      },
      "glyphs": {
-      "observed": 0.043277,
-      "null_mean": 0.003607,
+      "observed": 0.04326,
+      "null_mean": 0.003592,
       "null_max": 0.012054,
       "exceeds_null": true
      }
@@ -17168,15 +17169,15 @@
     "line_edges": {
      "lines": 2162,
      "first": {
-      "observed": 0.167482,
-      "null_mean": 0.008208,
-      "null_max": 0.011306,
+      "observed": 0.165738,
+      "null_mean": 0.008082,
+      "null_max": 0.011131,
       "exceeds_null": true
      },
      "last": {
-      "observed": 0.074078,
-      "null_mean": 0.007235,
-      "null_max": 0.01053,
+      "observed": 0.074033,
+      "null_mean": 0.007129,
+      "null_max": 0.010516,
       "exceeds_null": true
      }
     }
@@ -17193,70 +17194,70 @@
    "loci": 2001,
    "measures": {
     "entropy": {
-     "h2_characters": 2.233865,
-     "h1_characters": 3.958381,
-     "h2_within_characters": 2.262712,
-     "symbols_characters": 106,
-     "h2_glyphs": 2.233865,
-     "h1_glyphs": 3.958381,
-     "h2_within_glyphs": 2.262712,
-     "symbols_glyphs": 106
+     "h2_characters": 2.218859,
+     "h1_characters": 3.935608,
+     "h2_within_characters": 2.249594,
+     "symbols_characters": 105,
+     "h2_glyphs": 2.218859,
+     "h1_glyphs": 3.935608,
+     "h2_within_glyphs": 2.249594,
+     "symbols_glyphs": 105
     },
     "word_length": {
-     "type_mean_characters": 5.081532,
-     "type_variance_characters": 2.378926,
-     "type_skewness_characters": 0.365663,
+     "type_mean_characters": 5.103771,
+     "type_variance_characters": 2.381737,
+     "type_skewness_characters": 0.358295,
      "token_mean_characters": 4.206875,
-     "binomial_tvd_characters": 0.039961,
-     "type_mean_glyphs": 5.081532,
-     "type_variance_glyphs": 2.378926,
-     "type_skewness_glyphs": 0.365663,
+     "binomial_tvd_characters": 0.039774,
+     "type_mean_glyphs": 5.103771,
+     "type_variance_glyphs": 2.381737,
+     "type_skewness_glyphs": 0.358295,
      "token_mean_glyphs": 4.206875,
-     "binomial_tvd_glyphs": 0.039961
+     "binomial_tvd_glyphs": 0.039774
     },
     "zipf": {
      "tokens": 17716,
-     "types": 4256,
-     "hapax_share": 0.703712,
-     "word_entropy": 9.751743,
+     "types": 4163,
+     "hapax_share": 0.700216,
+     "word_entropy": 9.700982,
      "groups": 17721,
-     "group_types": 4261,
-     "group_entropy": 9.75338,
-     "zipf_slope": -1.085847,
-     "zipf_r2": 0.978442
+     "group_types": 4168,
+     "group_entropy": 9.702634,
+     "zipf_slope": -1.09136,
+     "zipf_r2": 0.978331
     },
     "adjacent": {
      "pairs": 15712,
-     "identical": 145,
-     "expected": 148.385402,
-     "rate": 0.009229,
-     "ratio": 0.977185
+     "identical": 147,
+     "expected": 149.873592,
+     "rate": 0.009356,
+     "ratio": 0.980827
     },
     "repeats": {
      "windows_2": 15712,
-     "repeated_share_2": 0.231988,
-     "shuffled_mean_2": 0.171754,
-     "shuffled_max_2": 0.178017,
-     "ratio_2": 1.3507,
+     "repeated_share_2": 0.239371,
+     "shuffled_mean_2": 0.177991,
+     "shuffled_max_2": 0.185018,
+     "ratio_2": 1.344847,
      "windows_3": 13838,
-     "repeated_share_3": 0.014019,
-     "shuffled_mean_3": 0.002956,
-     "shuffled_max_3": 0.004191,
-     "ratio_3": 4.743276
+     "repeated_share_3": 0.014742,
+     "shuffled_mean_3": 0.003118,
+     "shuffled_max_3": 0.004336,
+     "ratio_3": 4.727694
     },
     "currier": null,
     "line_edges": {
      "lines": 1861,
      "first": {
-      "observed": 0.296277,
-      "null_mean": 0.005389,
-      "null_max": 0.00791,
+      "observed": 0.29053,
+      "null_mean": 0.005257,
+      "null_max": 0.007901,
       "exceeds_null": true
      },
      "last": {
-      "observed": 0.101411,
-      "null_mean": 0.005698,
-      "null_max": 0.009201,
+      "observed": 0.101339,
+      "null_mean": 0.005557,
+      "null_max": 0.009129,
       "exceeds_null": true
      }
     }
@@ -17273,70 +17274,70 @@
    "loci": 2001,
    "measures": {
     "entropy": {
-     "h2_characters": 2.237371,
-     "h1_characters": 3.933913,
-     "h2_within_characters": 2.239012,
-     "symbols_characters": 106,
-     "h2_glyphs": 2.237371,
-     "h1_glyphs": 3.933913,
-     "h2_within_glyphs": 2.239012,
-     "symbols_glyphs": 106
+     "h2_characters": 2.222406,
+     "h1_characters": 3.911483,
+     "h2_within_characters": 2.226107,
+     "symbols_characters": 105,
+     "h2_glyphs": 2.222406,
+     "h1_glyphs": 3.911483,
+     "h2_within_glyphs": 2.226107,
+     "symbols_glyphs": 105
     },
     "word_length": {
-     "type_mean_characters": 4.800365,
-     "type_variance_characters": 2.034162,
-     "type_skewness_characters": 0.099986,
+     "type_mean_characters": 4.8192,
+     "type_variance_characters": 2.039845,
+     "type_skewness_characters": 0.08908,
      "token_mean_characters": 3.89633,
-     "binomial_tvd_characters": 0.019764,
-     "type_mean_glyphs": 4.800365,
-     "type_variance_glyphs": 2.034162,
-     "type_skewness_glyphs": 0.099986,
+     "binomial_tvd_characters": 0.019285,
+     "type_mean_glyphs": 4.8192,
+     "type_variance_glyphs": 2.039845,
+     "type_skewness_glyphs": 0.08908,
      "token_mean_glyphs": 3.89633,
-     "binomial_tvd_glyphs": 0.019764
+     "binomial_tvd_glyphs": 0.019285
     },
     "zipf": {
      "tokens": 19128,
-     "types": 3837,
-     "hapax_share": 0.671097,
-     "word_entropy": 9.443843,
+     "types": 3750,
+     "hapax_share": 0.669333,
+     "word_entropy": 9.393331,
      "groups": 19133,
-     "group_types": 3842,
-     "group_entropy": 9.445469,
-     "zipf_slope": -1.119514,
-     "zipf_r2": 0.978435
+     "group_types": 3755,
+     "group_entropy": 9.39497,
+     "zipf_slope": -1.126155,
+     "zipf_r2": 0.978301
     },
     "adjacent": {
      "pairs": 17124,
-     "identical": 156,
-     "expected": 170.117188,
-     "rate": 0.00911,
-     "ratio": 0.917015
+     "identical": 158,
+     "expected": 171.876706,
+     "rate": 0.009227,
+     "ratio": 0.919264
     },
     "repeats": {
      "windows_2": 17124,
-     "repeated_share_2": 0.286031,
-     "shuffled_mean_2": 0.214888,
-     "shuffled_max_2": 0.219692,
-     "ratio_2": 1.331069,
+     "repeated_share_2": 0.294032,
+     "shuffled_mean_2": 0.222217,
+     "shuffled_max_2": 0.22705,
+     "ratio_2": 1.323172,
      "windows_3": 15247,
-     "repeated_share_3": 0.018561,
-     "shuffled_mean_3": 0.004381,
+     "repeated_share_3": 0.019873,
+     "shuffled_mean_3": 0.004545,
      "shuffled_max_3": 0.005837,
-     "ratio_3": 4.236527
+     "ratio_3": 4.372294
     },
     "currier": null,
     "line_edges": {
      "lines": 1861,
      "first": {
-      "observed": 0.29661,
-      "null_mean": 0.005837,
-      "null_max": 0.008628,
+      "observed": 0.290238,
+      "null_mean": 0.005733,
+      "null_max": 0.008611,
       "exceeds_null": true
      },
      "last": {
-      "observed": 0.107164,
-      "null_mean": 0.00613,
-      "null_max": 0.009043,
+      "observed": 0.107098,
+      "null_mean": 0.005954,
+      "null_max": 0.008964,
       "exceeds_null": true
      }
     }
@@ -18435,7 +18436,7 @@
    },
    "transcribers_merged": {
     "min": 2.340548,
-    "max": 2.405331,
+    "max": 2.391354,
     "min_edition": "FG2a",
     "max_edition": "GC2a-0"
    },
@@ -18470,7 +18471,7 @@
     },
     {
      "family": "GC",
-     "min": 2.405331,
+     "min": 2.391354,
      "max": 2.534799,
      "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-0"
@@ -18518,7 +18519,7 @@
    },
    "transcribers_merged": {
     "min": 2.340548,
-    "max": 2.405331,
+    "max": 2.391354,
     "min_edition": "FG2a",
     "max_edition": "GC2a-0"
    },
@@ -18553,7 +18554,7 @@
     },
     {
      "family": "GC",
-     "min": 2.405331,
+     "min": 2.391354,
      "max": 2.534799,
      "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-0"
@@ -18637,7 +18638,7 @@
     {
      "family": "GC",
      "min": 4.811221,
-     "max": 4.883842,
+     "max": 4.900578,
      "min_cell": "sta/GC2a-0",
      "max_cell": "sta-merged/GC2a-0"
     },
@@ -18695,7 +18696,7 @@
     {
      "family": "RF",
      "min": 0.1632,
-     "max": 0.252138,
+     "max": 0.242843,
      "min_cell": "eva/RF1b-e",
      "max_cell": "sta-merged/RF1b"
     },
@@ -18795,7 +18796,7 @@
     {
      "family": "GC",
      "min": 4.811221,
-     "max": 4.883842,
+     "max": 4.900578,
      "min_cell": "sta/GC2a-0",
      "max_cell": "sta-merged/GC2a-0"
     },
@@ -18853,7 +18854,7 @@
     {
      "family": "RF",
      "min": 0.189874,
-     "max": 0.252138,
+     "max": 0.242843,
      "min_cell": "eva/RF1b-e",
      "max_cell": "sta-merged/RF1b"
     },
@@ -18952,7 +18953,7 @@
     },
     {
      "family": "GC",
-     "min": 9.899334,
+     "min": 9.85591,
      "max": 10.31726,
      "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-0"
@@ -19031,7 +19032,7 @@
     },
     {
      "family": "GC",
-     "min": 0.703336,
+     "min": 0.701493,
      "max": 0.727567,
      "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-0"
@@ -19110,7 +19111,7 @@
     },
     {
      "family": "GC",
-     "min": -1.050178,
+     "min": -1.055556,
      "max": -1.008082,
      "min_cell": "sta-merged/GC2a-0",
      "max_cell": "v101/GC2a"
@@ -19168,7 +19169,7 @@
     },
     {
      "family": "RF",
-     "min": 1.040603,
+     "min": 1.040301,
      "max": 1.061091,
      "min_cell": "sta-merged/RF1b",
      "max_cell": "eva/RF1b-e"
@@ -19189,7 +19190,7 @@
     },
     {
      "family": "GC",
-     "min": 1.021233,
+     "min": 1.019947,
      "max": 1.064963,
      "min_cell": "sta-merged/GC2a-0",
      "max_cell": "v101/GC2a"
@@ -19222,7 +19223,7 @@
    },
    "check": {
     "rule": "above_one",
-    "holds": 164,
+    "holds": 165,
     "total": 204
    }
   },
@@ -19273,7 +19274,7 @@
     {
      "family": "GC",
      "min": 0.151455,
-     "max": 0.206075,
+     "max": 0.21122,
      "min_cell": "sta/GC2a-0",
      "max_cell": "sta-merged/GC2a-0"
     },
@@ -19316,7 +19317,7 @@
    },
    "transcribers_merged": {
     "min": 1.270624,
-    "max": 1.343394,
+    "max": 1.338067,
     "min_edition": "FG2a",
     "max_edition": "RF1b"
    },
@@ -19351,7 +19352,7 @@
     },
     {
      "family": "GC",
-     "min": 1.342208,
+     "min": 1.333838,
      "max": 1.40858,
      "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-1"
@@ -19431,7 +19432,7 @@
     {
      "family": "GC",
      "min": 3.772455,
-     "max": 4.375,
+     "max": 4.491018,
      "min_cell": "sta/GC2a-1",
      "max_cell": "sta-merged/GC2a-0"
     },
@@ -19509,7 +19510,7 @@
     },
     {
      "family": "GC",
-     "min": 0.598798,
+     "min": 0.595227,
      "max": 0.621162,
      "min_cell": "sta-merged/GC2a-0",
      "max_cell": "v101/GC2a"
@@ -19557,7 +19558,7 @@
    },
    "transcribers_merged": {
     "min": 0.036663,
-    "max": 0.043277,
+    "max": 0.04326,
     "min_edition": "FG2a",
     "max_edition": "GC2a-0"
    },
@@ -19592,7 +19593,7 @@
     },
     {
      "family": "GC",
-     "min": 0.043277,
+     "min": 0.04326,
      "max": 0.052435,
      "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-0"
@@ -19640,7 +19641,7 @@
    },
    "transcribers_merged": {
     "min": 0.138124,
-    "max": 0.16555,
+    "max": 0.163996,
     "min_edition": "CD2a-0",
     "max_edition": "GC2a-0"
    },
@@ -19675,7 +19676,7 @@
     },
     {
      "family": "GC",
-     "min": 0.16555,
+     "min": 0.163996,
      "max": 0.169628,
      "min_cell": "sta-merged/GC2a-0",
      "max_cell": "v101/GC2a"
@@ -19723,7 +19724,7 @@
    },
    "transcribers_merged": {
     "min": 0.064274,
-    "max": 0.070031,
+    "max": 0.070014,
     "min_edition": "FG2a",
     "max_edition": "GC2a-0"
    },
@@ -19758,7 +19759,7 @@
     },
     {
      "family": "GC",
-     "min": 0.070031,
+     "min": 0.070014,
      "max": 0.071486,
      "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-0"

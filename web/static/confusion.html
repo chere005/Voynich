@@ -14,7 +14,7 @@
   <section class="panel confusion-panel" id="confusion-distinctions" hidden>
     <div class="section-head"><div><h2>Distinctions</h2><p class="muted" id="confusion-distinction-note"></p></div></div>
     <form class="confusion-controls" id="confusion-form">
-      <div><label for="confusion-show">Show</label><select id="confusion-show" name="show"><option value="merged">Merged at the selected threshold</option><option value="measured">All with enough evidence</option><option value="rare">Too rare to tell</option></select></div>
+      <div><label for="confusion-show">Show</label><select id="confusion-show" name="show"><option value="merged">Below the selected threshold</option><option value="measured">All with enough evidence</option><option value="rare">Too rare to tell</option></select></div>
       <div><label for="confusion-glyph">Glyph</label><input id="confusion-glyph" name="glyph" type="search" placeholder="STA or EVA, such as A3 or a" autocomplete="off"></div>
     </form>
     <div class="table-scroll"><table class="rank-table confusion-table" id="confusion-distinction-table"></table></div>
@@ -34,8 +34,8 @@
       <dt>Too rare to tell</dt>
       <dd id="confusion-minimum"></dd>
       <dt>Merged alphabet</dt>
-      <dd>Glyphs are nodes and distinctions below the threshold are edges. Each connected component becomes one glyph, named by its most frequent member. A glyph only one transcriber uses scores at or below 0 against everything it is aligned with, and a variant between two glyphs joins them, so components grow quickly with the threshold.</dd>
-      <dt>Dependent pairs</dt>
+      <dd>Distinctions with enough evidence are taken from the lowest κ up, ties in STA code order. Each one below the threshold joins the groups of its two glyphs, unless the joined group would hold a distinction at or above the threshold. Distinctions too rare to tell neither join nor block. Each group is named by its most frequent member.</dd>
+      <dt>Held-out pairs</dt>
       <dd id="confusion-dependent"></dd>
     </dl>
     <h3>Prior work</h3>
