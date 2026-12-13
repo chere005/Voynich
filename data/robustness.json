@@ -13,7 +13,28 @@
    "FG2a",
    "CD2a-0"
   ],
-  "h2_threshold": 2.77
+  "h2_threshold": 2.77,
+  "merged_sta": {
+   "Ab": "A2",
+   "Ba": "B1",
+   "Bb": "B1",
+   "Qa": "Q1",
+   "Ca": "C1",
+   "La": "L1",
+   "Lb": "L1",
+   "Lc": "L1",
+   "Ld": "L1",
+   "Le": "L1",
+   "Lf": "L1",
+   "K3": "K2",
+   "P3": "P1",
+   "B8": "B3",
+   "P4": "P2",
+   "F4": "F3",
+   "T5": "T1",
+   "M3": "M1",
+   "E3": "E1"
+  }
  },
  "scopes": {
   "all": {
@@ -14620,6 +14641,3786 @@
      }
     }
    }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "ZL3b",
+   "label": "Zandbergen–Landini 3b · merged STA",
+   "family": "ZL",
+   "source_sha256": "8438ba1c45f47fe1d06b5262cbcdf60ce69158a0edbd4dd802612896f3217e2a",
+   "scope": "all",
+   "spacing": "joined",
+   "loci": 5385,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.453644,
+     "h1_characters": 3.953664,
+     "h2_within_characters": 2.516973,
+     "symbols_characters": 217,
+     "h2_glyphs": 2.453644,
+     "h1_glyphs": 3.953664,
+     "h2_within_glyphs": 2.516973,
+     "symbols_glyphs": 217
+    },
+    "word_length": {
+     "type_mean_characters": 5.507267,
+     "type_variance_characters": 2.848289,
+     "type_skewness_characters": 0.507208,
+     "token_mean_characters": 4.332734,
+     "binomial_tvd_characters": 0.055224,
+     "type_mean_glyphs": 5.507267,
+     "type_variance_glyphs": 2.848289,
+     "type_skewness_glyphs": 0.507208,
+     "token_mean_glyphs": 4.332734,
+     "binomial_tvd_glyphs": 0.055224
+    },
+    "zipf": {
+     "tokens": 36128,
+     "types": 9289,
+     "hapax_share": 0.72785,
+     "word_entropy": 10.812572,
+     "groups": 36278,
+     "group_types": 9429,
+     "group_entropy": 10.835763,
+     "zipf_slope": -0.985707,
+     "zipf_r2": 0.978443
+    },
+    "adjacent": {
+     "pairs": 30682,
+     "identical": 267,
+     "expected": 244.696837,
+     "rate": 0.008702,
+     "ratio": 1.091146
+    },
+    "repeats": {
+     "windows_2": 30682,
+     "repeated_share_2": 0.183137,
+     "shuffled_mean_2": 0.138185,
+     "shuffled_max_2": 0.14181,
+     "ratio_2": 1.325298,
+     "windows_3": 26250,
+     "repeated_share_3": 0.010248,
+     "shuffled_mean_3": 0.00192,
+     "shuffled_max_3": 0.0024,
+     "ratio_3": 5.337302
+    },
+    "currier": {
+     "pages_a": 114,
+     "pages_b": 83,
+     "words": {
+      "observed": 0.517471,
+      "null_mean": 0.256582,
+      "null_max": 0.272563,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.022306,
+      "null_mean": 0.002213,
+      "null_max": 0.004199,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 4102,
+     "first": {
+      "observed": 0.20396,
+      "null_mean": 0.005702,
+      "null_max": 0.007609,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.087562,
+      "null_mean": 0.003501,
+      "null_max": 0.005127,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "ZL3b",
+   "label": "Zandbergen–Landini 3b · merged STA",
+   "family": "ZL",
+   "source_sha256": "8438ba1c45f47fe1d06b5262cbcdf60ce69158a0edbd4dd802612896f3217e2a",
+   "scope": "all",
+   "spacing": "split",
+   "loci": 5385,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.431944,
+     "h1_characters": 3.93151,
+     "h2_within_characters": 2.498174,
+     "symbols_characters": 217,
+     "h2_glyphs": 2.431944,
+     "h1_glyphs": 3.93151,
+     "h2_within_glyphs": 2.498174,
+     "symbols_glyphs": 217
+    },
+    "word_length": {
+     "type_mean_characters": 5.160438,
+     "type_variance_characters": 2.182659,
+     "type_skewness_characters": 0.086894,
+     "token_mean_characters": 4.027292,
+     "binomial_tvd_characters": 0.032535,
+     "type_mean_glyphs": 5.160438,
+     "type_variance_glyphs": 2.182659,
+     "type_skewness_glyphs": 0.086894,
+     "token_mean_glyphs": 4.027292,
+     "binomial_tvd_glyphs": 0.032535
+    },
+    "zipf": {
+     "tokens": 38876,
+     "types": 8215,
+     "hapax_share": 0.696896,
+     "word_entropy": 10.417423,
+     "groups": 39026,
+     "group_types": 8353,
+     "group_entropy": 10.440784,
+     "zipf_slope": -1.01869,
+     "zipf_r2": 0.979347
+    },
+    "adjacent": {
+     "pairs": 33425,
+     "identical": 302,
+     "expected": 301.417281,
+     "rate": 0.009035,
+     "ratio": 1.001933
+    },
+    "repeats": {
+     "windows_2": 33425,
+     "repeated_share_2": 0.239611,
+     "shuffled_mean_2": 0.185578,
+     "shuffled_max_2": 0.188781,
+     "ratio_2": 1.29116,
+     "windows_3": 28945,
+     "repeated_share_3": 0.014268,
+     "shuffled_mean_3": 0.002816,
+     "shuffled_max_3": 0.003731,
+     "ratio_3": 5.067485
+    },
+    "currier": {
+     "pages_a": 114,
+     "pages_b": 83,
+     "words": {
+      "observed": 0.470143,
+      "null_mean": 0.210972,
+      "null_max": 0.234862,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.022291,
+      "null_mean": 0.002122,
+      "null_max": 0.003808,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 4104,
+     "first": {
+      "observed": 0.202894,
+      "null_mean": 0.005815,
+      "null_max": 0.007702,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.091755,
+      "null_mean": 0.003577,
+      "null_max": 0.004711,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "ZL3b",
+   "label": "Zandbergen–Landini 3b · merged STA",
+   "family": "ZL",
+   "source_sha256": "8438ba1c45f47fe1d06b5262cbcdf60ce69158a0edbd4dd802612896f3217e2a",
+   "scope": "shared",
+   "spacing": "joined",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.391058,
+     "h1_characters": 3.923608,
+     "h2_within_characters": 2.430696,
+     "symbols_characters": 158,
+     "h2_glyphs": 2.391058,
+     "h1_glyphs": 3.923608,
+     "h2_within_glyphs": 2.430696,
+     "symbols_glyphs": 158
+    },
+    "word_length": {
+     "type_mean_characters": 5.134713,
+     "type_variance_characters": 2.597944,
+     "type_skewness_characters": 0.493005,
+     "token_mean_characters": 4.155367,
+     "binomial_tvd_characters": 0.045945,
+     "type_mean_glyphs": 5.134713,
+     "type_variance_glyphs": 2.597944,
+     "type_skewness_glyphs": 0.493005,
+     "token_mean_glyphs": 4.155367,
+     "binomial_tvd_glyphs": 0.045945
+    },
+    "zipf": {
+     "tokens": 15634,
+     "types": 4350,
+     "hapax_share": 0.710805,
+     "word_entropy": 10.048829,
+     "groups": 15657,
+     "group_types": 4371,
+     "group_entropy": 10.056399,
+     "zipf_slope": -1.025189,
+     "zipf_r2": 0.977723
+    },
+    "adjacent": {
+     "pairs": 13436,
+     "identical": 140,
+     "expected": 132.630708,
+     "rate": 0.01042,
+     "ratio": 1.055562
+    },
+    "repeats": {
+     "windows_2": 13436,
+     "repeated_share_2": 0.174754,
+     "shuffled_mean_2": 0.131438,
+     "shuffled_max_2": 0.135531,
+     "ratio_2": 1.329558,
+     "windows_3": 11264,
+     "repeated_share_3": 0.009499,
+     "shuffled_mean_3": 0.002073,
+     "shuffled_max_3": 0.003374,
+     "ratio_3": 4.582441
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.615712,
+      "null_mean": 0.290893,
+      "null_max": 0.346005,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.042793,
+      "null_mean": 0.003782,
+      "null_max": 0.009512,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2162,
+     "first": {
+      "observed": 0.159924,
+      "null_mean": 0.008387,
+      "null_max": 0.011649,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.068,
+      "null_mean": 0.006561,
+      "null_max": 0.009097,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "ZL3b",
+   "label": "Zandbergen–Landini 3b · merged STA",
+   "family": "ZL",
+   "source_sha256": "8438ba1c45f47fe1d06b5262cbcdf60ce69158a0edbd4dd802612896f3217e2a",
+   "scope": "shared",
+   "spacing": "split",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.367701,
+     "h1_characters": 3.900845,
+     "h2_within_characters": 2.407972,
+     "symbols_characters": 158,
+     "h2_glyphs": 2.367701,
+     "h1_glyphs": 3.900845,
+     "h2_within_glyphs": 2.407972,
+     "symbols_glyphs": 158
+    },
+    "word_length": {
+     "type_mean_characters": 4.79764,
+     "type_variance_characters": 2.052151,
+     "type_skewness_characters": 0.129535,
+     "token_mean_characters": 3.867381,
+     "binomial_tvd_characters": 0.023315,
+     "type_mean_glyphs": 4.79764,
+     "type_variance_glyphs": 2.052151,
+     "type_skewness_glyphs": 0.129535,
+     "token_mean_glyphs": 3.867381,
+     "binomial_tvd_glyphs": 0.023315
+    },
+    "zipf": {
+     "tokens": 16800,
+     "types": 3899,
+     "hapax_share": 0.681457,
+     "word_entropy": 9.713931,
+     "groups": 16823,
+     "group_types": 3919,
+     "group_entropy": 9.721457,
+     "zipf_slope": -1.0744,
+     "zipf_r2": 0.976184
+    },
+    "adjacent": {
+     "pairs": 14601,
+     "identical": 163,
+     "expected": 161.449503,
+     "rate": 0.011164,
+     "ratio": 1.009604
+    },
+    "repeats": {
+     "windows_2": 14601,
+     "repeated_share_2": 0.224642,
+     "shuffled_mean_2": 0.171968,
+     "shuffled_max_2": 0.178412,
+     "ratio_2": 1.306305,
+     "windows_3": 12429,
+     "repeated_share_3": 0.013034,
+     "shuffled_mean_3": 0.002969,
+     "shuffled_max_3": 0.004667,
+     "ratio_3": 4.390244
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.571064,
+      "null_mean": 0.244131,
+      "null_max": 0.283648,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.042786,
+      "null_mean": 0.003731,
+      "null_max": 0.007731,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2162,
+     "first": {
+      "observed": 0.158487,
+      "null_mean": 0.00835,
+      "null_max": 0.011284,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.071798,
+      "null_mean": 0.006508,
+      "null_max": 0.009491,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "ZL3b",
+   "label": "Zandbergen–Landini 3b · merged STA",
+   "family": "ZL",
+   "source_sha256": "8438ba1c45f47fe1d06b5262cbcdf60ce69158a0edbd4dd802612896f3217e2a",
+   "scope": "rk_b",
+   "spacing": "joined",
+   "loci": 2001,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.210156,
+     "h1_characters": 3.936248,
+     "h2_within_characters": 2.234774,
+     "symbols_characters": 96,
+     "h2_glyphs": 2.210156,
+     "h1_glyphs": 3.936248,
+     "h2_within_glyphs": 2.234774,
+     "symbols_glyphs": 96
+    },
+    "word_length": {
+     "type_mean_characters": 5.496033,
+     "type_variance_characters": 2.97363,
+     "type_skewness_characters": 0.633138,
+     "token_mean_characters": 4.49997,
+     "binomial_tvd_characters": 0.05755,
+     "type_mean_glyphs": 5.496033,
+     "type_variance_glyphs": 2.97363,
+     "type_skewness_glyphs": 0.633138,
+     "token_mean_glyphs": 4.49997,
+     "binomial_tvd_glyphs": 0.05755
+    },
+    "zipf": {
+     "tokens": 16519,
+     "types": 4411,
+     "hapax_share": 0.719111,
+     "word_entropy": 9.948686,
+     "groups": 16571,
+     "group_types": 4460,
+     "group_entropy": 9.965563,
+     "zipf_slope": -1.048408,
+     "zipf_r2": 0.979258
+    },
+    "adjacent": {
+     "pairs": 14491,
+     "identical": 138,
+     "expected": 125.41897,
+     "rate": 0.009523,
+     "ratio": 1.100312
+    },
+    "repeats": {
+     "windows_2": 14491,
+     "repeated_share_2": 0.197502,
+     "shuffled_mean_2": 0.141733,
+     "shuffled_max_2": 0.144849,
+     "ratio_2": 1.393481,
+     "windows_3": 12610,
+     "repeated_share_3": 0.010864,
+     "shuffled_mean_3": 0.00222,
+     "shuffled_max_3": 0.00341,
+     "ratio_3": 4.892857
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 1861,
+     "first": {
+      "observed": 0.287613,
+      "null_mean": 0.004337,
+      "null_max": 0.006872,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.09889,
+      "null_mean": 0.003867,
+      "null_max": 0.006099,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "ZL3b",
+   "label": "Zandbergen–Landini 3b · merged STA",
+   "family": "ZL",
+   "source_sha256": "8438ba1c45f47fe1d06b5262cbcdf60ce69158a0edbd4dd802612896f3217e2a",
+   "scope": "rk_b",
+   "spacing": "split",
+   "loci": 2001,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.191664,
+     "h1_characters": 3.91514,
+     "h2_within_characters": 2.214538,
+     "symbols_characters": 96,
+     "h2_glyphs": 2.191664,
+     "h1_glyphs": 3.91514,
+     "h2_within_glyphs": 2.214538,
+     "symbols_glyphs": 96
+    },
+    "word_length": {
+     "type_mean_characters": 5.099669,
+     "type_variance_characters": 2.205677,
+     "type_skewness_characters": 0.214399,
+     "token_mean_characters": 4.177042,
+     "binomial_tvd_characters": 0.028674,
+     "type_mean_glyphs": 5.099669,
+     "type_variance_glyphs": 2.205677,
+     "type_skewness_glyphs": 0.214399,
+     "token_mean_glyphs": 4.177042,
+     "binomial_tvd_glyphs": 0.028674
+    },
+    "zipf": {
+     "tokens": 17798,
+     "types": 3933,
+     "hapax_share": 0.683956,
+     "word_entropy": 9.622227,
+     "groups": 17850,
+     "group_types": 3981,
+     "group_entropy": 9.639047,
+     "zipf_slope": -1.09791,
+     "zipf_r2": 0.976779
+    },
+    "adjacent": {
+     "pairs": 15768,
+     "identical": 152,
+     "expected": 152.430354,
+     "rate": 0.00964,
+     "ratio": 0.997177
+    },
+    "repeats": {
+     "windows_2": 15768,
+     "repeated_share_2": 0.246956,
+     "shuffled_mean_2": 0.182373,
+     "shuffled_max_2": 0.188102,
+     "ratio_2": 1.354129,
+     "windows_3": 13880,
+     "repeated_share_3": 0.014697,
+     "shuffled_mean_3": 0.002576,
+     "shuffled_max_3": 0.00353,
+     "ratio_3": 5.706294
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 1862,
+     "first": {
+      "observed": 0.28638,
+      "null_mean": 0.004486,
+      "null_max": 0.008087,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.098985,
+      "null_mean": 0.004069,
+      "null_max": 0.00691,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "RF1b",
+   "label": "Reference 1b · merged STA",
+   "family": "RF",
+   "source_sha256": "81c331b7d8e76761e27d350c3b37ccfbe192848e6c8a227bcb5d40fb29259b17",
+   "scope": "all",
+   "spacing": "joined",
+   "loci": 5385,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.463126,
+     "h1_characters": 3.96496,
+     "h2_within_characters": 2.539047,
+     "symbols_characters": 160,
+     "h2_glyphs": 2.463126,
+     "h1_glyphs": 3.96496,
+     "h2_within_glyphs": 2.539047,
+     "symbols_glyphs": 160
+    },
+    "word_length": {
+     "type_mean_characters": 5.254801,
+     "type_variance_characters": 2.324633,
+     "type_skewness_characters": 0.231604,
+     "token_mean_characters": 4.152698,
+     "binomial_tvd_characters": 0.030217,
+     "type_mean_glyphs": 5.254801,
+     "type_variance_glyphs": 2.324633,
+     "type_skewness_glyphs": 0.231604,
+     "token_mean_glyphs": 4.152698,
+     "binomial_tvd_glyphs": 0.030217
+    },
+    "zipf": {
+     "tokens": 37787,
+     "types": 8905,
+     "hapax_share": 0.709938,
+     "word_entropy": 10.650052,
+     "groups": 37848,
+     "group_types": 8964,
+     "group_entropy": 10.659596,
+     "zipf_slope": -0.994702,
+     "zipf_r2": 0.98039
+    },
+    "adjacent": {
+     "pairs": 32384,
+     "identical": 278,
+     "expected": 266.740316,
+     "rate": 0.008584,
+     "ratio": 1.042212
+    },
+    "repeats": {
+     "windows_2": 32384,
+     "repeated_share_2": 0.209579,
+     "shuffled_mean_2": 0.159667,
+     "shuffled_max_2": 0.164124,
+     "ratio_2": 1.312601,
+     "windows_3": 27965,
+     "repeated_share_3": 0.012981,
+     "shuffled_mean_3": 0.002271,
+     "shuffled_max_3": 0.003504,
+     "ratio_3": 5.716535
+    },
+    "currier": {
+     "pages_a": 114,
+     "pages_b": 83,
+     "words": {
+      "observed": 0.497781,
+      "null_mean": 0.23403,
+      "null_max": 0.251084,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.022355,
+      "null_mean": 0.001719,
+      "null_max": 0.003367,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 4103,
+     "first": {
+      "observed": 0.20815,
+      "null_mean": 0.004981,
+      "null_max": 0.007044,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.089124,
+      "null_mean": 0.003408,
+      "null_max": 0.005059,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "RF1b",
+   "label": "Reference 1b · merged STA",
+   "family": "RF",
+   "source_sha256": "81c331b7d8e76761e27d350c3b37ccfbe192848e6c8a227bcb5d40fb29259b17",
+   "scope": "all",
+   "spacing": "split",
+   "loci": 5385,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.459554,
+     "h1_characters": 3.959581,
+     "h2_within_characters": 2.533891,
+     "symbols_characters": 161,
+     "h2_glyphs": 2.459554,
+     "h1_glyphs": 3.959581,
+     "h2_within_glyphs": 2.533891,
+     "symbols_glyphs": 161
+    },
+    "word_length": {
+     "type_mean_characters": 5.198093,
+     "type_variance_characters": 2.27904,
+     "type_skewness_characters": 0.214913,
+     "token_mean_characters": 4.080985,
+     "binomial_tvd_characters": 0.031855,
+     "type_mean_glyphs": 5.198093,
+     "type_variance_glyphs": 2.27904,
+     "type_skewness_glyphs": 0.214913,
+     "token_mean_glyphs": 4.080985,
+     "binomial_tvd_glyphs": 0.031855
+    },
+    "zipf": {
+     "tokens": 38464,
+     "types": 8703,
+     "hapax_share": 0.705619,
+     "word_entropy": 10.555843,
+     "groups": 38525,
+     "group_types": 8757,
+     "group_entropy": 10.565026,
+     "zipf_slope": -1.0022,
+     "zipf_r2": 0.981536
+    },
+    "adjacent": {
+     "pairs": 33057,
+     "identical": 290,
+     "expected": 281.927519,
+     "rate": 0.008773,
+     "ratio": 1.028633
+    },
+    "repeats": {
+     "windows_2": 33057,
+     "repeated_share_2": 0.224037,
+     "shuffled_mean_2": 0.171607,
+     "shuffled_max_2": 0.176755,
+     "ratio_2": 1.305528,
+     "windows_3": 28620,
+     "repeated_share_3": 0.014361,
+     "shuffled_mean_3": 0.002748,
+     "shuffled_max_3": 0.003599,
+     "ratio_3": 5.225683
+    },
+    "currier": {
+     "pages_a": 114,
+     "pages_b": 83,
+     "words": {
+      "observed": 0.487247,
+      "null_mean": 0.225111,
+      "null_max": 0.240854,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.022376,
+      "null_mean": 0.001708,
+      "null_max": 0.0038,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 4103,
+     "first": {
+      "observed": 0.210378,
+      "null_mean": 0.005116,
+      "null_max": 0.008008,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.090593,
+      "null_mean": 0.00342,
+      "null_max": 0.005151,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "RF1b",
+   "label": "Reference 1b · merged STA",
+   "family": "RF",
+   "source_sha256": "81c331b7d8e76761e27d350c3b37ccfbe192848e6c8a227bcb5d40fb29259b17",
+   "scope": "shared",
+   "spacing": "joined",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.395831,
+     "h1_characters": 3.932311,
+     "h2_within_characters": 2.447941,
+     "symbols_characters": 120,
+     "h2_glyphs": 2.395831,
+     "h1_glyphs": 3.932311,
+     "h2_within_glyphs": 2.447941,
+     "symbols_glyphs": 120
+    },
+    "word_length": {
+     "type_mean_characters": 4.905069,
+     "type_variance_characters": 2.150959,
+     "type_skewness_characters": 0.252138,
+     "token_mean_characters": 3.998462,
+     "binomial_tvd_characters": 0.030749,
+     "type_mean_glyphs": 4.905069,
+     "type_variance_glyphs": 2.150959,
+     "type_skewness_glyphs": 0.252138,
+     "token_mean_glyphs": 3.998462,
+     "binomial_tvd_glyphs": 0.030749
+    },
+    "zipf": {
+     "tokens": 16259,
+     "types": 4182,
+     "hapax_share": 0.697991,
+     "word_entropy": 9.915004,
+     "groups": 16263,
+     "group_types": 4186,
+     "group_entropy": 9.916361,
+     "zipf_slope": -1.040877,
+     "zipf_r2": 0.977446
+    },
+    "adjacent": {
+     "pairs": 14072,
+     "identical": 150,
+     "expected": 144.147183,
+     "rate": 0.010659,
+     "ratio": 1.040603
+    },
+    "repeats": {
+     "windows_2": 14072,
+     "repeated_share_2": 0.199261,
+     "shuffled_mean_2": 0.148326,
+     "shuffled_max_2": 0.151649,
+     "ratio_2": 1.343394,
+     "windows_3": 11906,
+     "repeated_share_3": 0.011843,
+     "shuffled_mean_3": 0.002633,
+     "shuffled_max_3": 0.003864,
+     "ratio_3": 4.497608
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.599377,
+      "null_mean": 0.269284,
+      "null_max": 0.31455,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.042982,
+      "null_mean": 0.003188,
+      "null_max": 0.009391,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2162,
+     "first": {
+      "observed": 0.16317,
+      "null_mean": 0.007001,
+      "null_max": 0.009925,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.068171,
+      "null_mean": 0.006159,
+      "null_max": 0.009326,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "RF1b",
+   "label": "Reference 1b · merged STA",
+   "family": "RF",
+   "source_sha256": "81c331b7d8e76761e27d350c3b37ccfbe192848e6c8a227bcb5d40fb29259b17",
+   "scope": "shared",
+   "spacing": "split",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.392188,
+     "h1_characters": 3.927812,
+     "h2_within_characters": 2.443017,
+     "symbols_characters": 120,
+     "h2_glyphs": 2.392188,
+     "h1_glyphs": 3.927812,
+     "h2_within_glyphs": 2.443017,
+     "symbols_glyphs": 120
+    },
+    "word_length": {
+     "type_mean_characters": 4.857247,
+     "type_variance_characters": 2.107297,
+     "type_skewness_characters": 0.192538,
+     "token_mean_characters": 3.943767,
+     "binomial_tvd_characters": 0.028306,
+     "type_mean_glyphs": 4.857247,
+     "type_variance_glyphs": 2.107297,
+     "type_skewness_glyphs": 0.192538,
+     "token_mean_glyphs": 3.943767,
+     "binomial_tvd_glyphs": 0.028306
+    },
+    "zipf": {
+     "tokens": 16485,
+     "types": 4112,
+     "hapax_share": 0.694553,
+     "word_entropy": 9.849176,
+     "groups": 16489,
+     "group_types": 4116,
+     "group_entropy": 9.850535,
+     "zipf_slope": -1.051911,
+     "zipf_r2": 0.977334
+    },
+    "adjacent": {
+     "pairs": 14297,
+     "identical": 156,
+     "expected": 151.165243,
+     "rate": 0.010911,
+     "ratio": 1.031983
+    },
+    "repeats": {
+     "windows_2": 14297,
+     "repeated_share_2": 0.209694,
+     "shuffled_mean_2": 0.15832,
+     "shuffled_max_2": 0.1643,
+     "ratio_2": 1.324497,
+     "windows_3": 12131,
+     "repeated_share_3": 0.012447,
+     "shuffled_mean_3": 0.002819,
+     "shuffled_max_3": 0.003957,
+     "ratio_3": 4.415205
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.591809,
+      "null_mean": 0.26136,
+      "null_max": 0.300621,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.042993,
+      "null_mean": 0.003206,
+      "null_max": 0.009718,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2162,
+     "first": {
+      "observed": 0.164464,
+      "null_mean": 0.007144,
+      "null_max": 0.011989,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.068952,
+      "null_mean": 0.005979,
+      "null_max": 0.009047,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "RF1b",
+   "label": "Reference 1b · merged STA",
+   "family": "RF",
+   "source_sha256": "81c331b7d8e76761e27d350c3b37ccfbe192848e6c8a227bcb5d40fb29259b17",
+   "scope": "rk_b",
+   "spacing": "joined",
+   "loci": 2001,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.222417,
+     "h1_characters": 3.948183,
+     "h2_within_characters": 2.250573,
+     "symbols_characters": 81,
+     "h2_glyphs": 2.222417,
+     "h1_glyphs": 3.948183,
+     "h2_within_glyphs": 2.250573,
+     "symbols_glyphs": 81
+    },
+    "word_length": {
+     "type_mean_characters": 5.158304,
+     "type_variance_characters": 2.346671,
+     "type_skewness_characters": 0.330554,
+     "token_mean_characters": 4.277236,
+     "binomial_tvd_characters": 0.039538,
+     "type_mean_glyphs": 5.158304,
+     "type_variance_glyphs": 2.346671,
+     "type_skewness_glyphs": 0.330554,
+     "token_mean_glyphs": 4.277236,
+     "binomial_tvd_glyphs": 0.039538
+    },
+    "zipf": {
+     "tokens": 17422,
+     "types": 4245,
+     "hapax_share": 0.698233,
+     "word_entropy": 9.802546,
+     "groups": 17432,
+     "group_types": 4255,
+     "group_entropy": 9.805832,
+     "zipf_slope": -1.077285,
+     "zipf_r2": 0.97774
+    },
+    "adjacent": {
+     "pairs": 15416,
+     "identical": 142,
+     "expected": 142.191797,
+     "rate": 0.009211,
+     "ratio": 0.998651
+    },
+    "repeats": {
+     "windows_2": 15416,
+     "repeated_share_2": 0.222626,
+     "shuffled_mean_2": 0.16249,
+     "shuffled_max_2": 0.168137,
+     "ratio_2": 1.370087,
+     "windows_3": 13544,
+     "repeated_share_3": 0.013659,
+     "shuffled_mean_3": 0.00268,
+     "shuffled_max_3": 0.004356,
+     "ratio_3": 5.096419
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 1861,
+     "first": {
+      "observed": 0.29103,
+      "null_mean": 0.004488,
+      "null_max": 0.007434,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.098842,
+      "null_mean": 0.00418,
+      "null_max": 0.007044,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "RF1b",
+   "label": "Reference 1b · merged STA",
+   "family": "RF",
+   "source_sha256": "81c331b7d8e76761e27d350c3b37ccfbe192848e6c8a227bcb5d40fb29259b17",
+   "scope": "rk_b",
+   "spacing": "split",
+   "loci": 2001,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.219645,
+     "h1_characters": 3.942727,
+     "h2_within_characters": 2.245501,
+     "symbols_characters": 82,
+     "h2_glyphs": 2.219645,
+     "h1_glyphs": 3.942727,
+     "h2_within_glyphs": 2.245501,
+     "symbols_glyphs": 82
+    },
+    "word_length": {
+     "type_mean_characters": 5.089217,
+     "type_variance_characters": 2.297891,
+     "type_skewness_characters": 0.318615,
+     "token_mean_characters": 4.195395,
+     "binomial_tvd_characters": 0.034759,
+     "type_mean_glyphs": 5.089217,
+     "type_variance_glyphs": 2.297891,
+     "type_skewness_glyphs": 0.318615,
+     "token_mean_glyphs": 4.195395,
+     "binomial_tvd_glyphs": 0.034759
+    },
+    "zipf": {
+     "tokens": 17764,
+     "types": 4136,
+     "hapax_share": 0.692456,
+     "word_entropy": 9.708975,
+     "groups": 17774,
+     "group_types": 4146,
+     "group_entropy": 9.712266,
+     "zipf_slope": -1.090226,
+     "zipf_r2": 0.977604
+    },
+    "adjacent": {
+     "pairs": 15757,
+     "identical": 149,
+     "expected": 150.579522,
+     "rate": 0.009456,
+     "ratio": 0.98951
+    },
+    "repeats": {
+     "windows_2": 15757,
+     "repeated_share_2": 0.237418,
+     "shuffled_mean_2": 0.174891,
+     "shuffled_max_2": 0.178397,
+     "ratio_2": 1.357525,
+     "windows_3": 13882,
+     "repeated_share_3": 0.014695,
+     "shuffled_mean_3": 0.003123,
+     "shuffled_max_3": 0.004034,
+     "ratio_3": 4.705882
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 1861,
+     "first": {
+      "observed": 0.294697,
+      "null_mean": 0.004636,
+      "null_max": 0.007679,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.100052,
+      "null_mean": 0.004288,
+      "null_max": 0.007092,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "IT2a",
+   "label": "Takahashi 2a · merged STA",
+   "family": "IT",
+   "source_sha256": "215f2d05690828c00bd4ae00d6201df31050adcd81601343b142ae91b9dfeee4",
+   "scope": "all",
+   "spacing": "joined",
+   "loci": 5215,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.426573,
+     "h1_characters": 3.918788,
+     "h2_within_characters": 2.505024,
+     "symbols_characters": 49,
+     "h2_glyphs": 2.426573,
+     "h1_glyphs": 3.918788,
+     "h2_within_glyphs": 2.505024,
+     "symbols_glyphs": 49
+    },
+    "word_length": {
+     "type_mean_characters": 5.203588,
+     "type_variance_characters": 2.0206,
+     "type_skewness_characters": 0.165851,
+     "token_mean_characters": 4.095527,
+     "binomial_tvd_characters": 0.027225,
+     "type_mean_glyphs": 5.203588,
+     "type_variance_glyphs": 2.0206,
+     "type_skewness_glyphs": 0.165851,
+     "token_mean_glyphs": 4.095527,
+     "binomial_tvd_glyphs": 0.027225
+    },
+    "zipf": {
+     "tokens": 37759,
+     "types": 8026,
+     "hapax_share": 0.688637,
+     "word_entropy": 10.445197,
+     "groups": 37919,
+     "group_types": 8151,
+     "group_entropy": 10.467045,
+     "zipf_slope": -1.006494,
+     "zipf_r2": 0.979291
+    },
+    "adjacent": {
+     "pairs": 32476,
+     "identical": 307,
+     "expected": 282.51428,
+     "rate": 0.009453,
+     "ratio": 1.086671
+    },
+    "repeats": {
+     "windows_2": 32476,
+     "repeated_share_2": 0.225459,
+     "shuffled_mean_2": 0.175229,
+     "shuffled_max_2": 0.178101,
+     "ratio_2": 1.286649,
+     "windows_3": 28019,
+     "repeated_share_3": 0.011064,
+     "shuffled_mean_3": 0.002536,
+     "shuffled_max_3": 0.003283,
+     "ratio_3": 4.363125
+    },
+    "currier": {
+     "pages_a": 114,
+     "pages_b": 82,
+     "words": {
+      "observed": 0.475638,
+      "null_mean": 0.21105,
+      "null_max": 0.227577,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.020894,
+      "null_mean": 0.001045,
+      "null_max": 0.004135,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 4090,
+     "first": {
+      "observed": 0.19542,
+      "null_mean": 0.00277,
+      "null_max": 0.004431,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.089648,
+      "null_mean": 0.001912,
+      "null_max": 0.003093,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "IT2a",
+   "label": "Takahashi 2a · merged STA",
+   "family": "IT",
+   "source_sha256": "215f2d05690828c00bd4ae00d6201df31050adcd81601343b142ae91b9dfeee4",
+   "scope": "all",
+   "spacing": "split",
+   "loci": 5215,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.426573,
+     "h1_characters": 3.918788,
+     "h2_within_characters": 2.505024,
+     "symbols_characters": 49,
+     "h2_glyphs": 2.426573,
+     "h1_glyphs": 3.918788,
+     "h2_within_glyphs": 2.505024,
+     "symbols_glyphs": 49
+    },
+    "word_length": {
+     "type_mean_characters": 5.203588,
+     "type_variance_characters": 2.0206,
+     "type_skewness_characters": 0.165851,
+     "token_mean_characters": 4.095527,
+     "binomial_tvd_characters": 0.027225,
+     "type_mean_glyphs": 5.203588,
+     "type_variance_glyphs": 2.0206,
+     "type_skewness_glyphs": 0.165851,
+     "token_mean_glyphs": 4.095527,
+     "binomial_tvd_glyphs": 0.027225
+    },
+    "zipf": {
+     "tokens": 37759,
+     "types": 8026,
+     "hapax_share": 0.688637,
+     "word_entropy": 10.445197,
+     "groups": 37919,
+     "group_types": 8151,
+     "group_entropy": 10.467045,
+     "zipf_slope": -1.006494,
+     "zipf_r2": 0.979291
+    },
+    "adjacent": {
+     "pairs": 32476,
+     "identical": 307,
+     "expected": 282.51428,
+     "rate": 0.009453,
+     "ratio": 1.086671
+    },
+    "repeats": {
+     "windows_2": 32476,
+     "repeated_share_2": 0.225459,
+     "shuffled_mean_2": 0.175229,
+     "shuffled_max_2": 0.178101,
+     "ratio_2": 1.286649,
+     "windows_3": 28019,
+     "repeated_share_3": 0.011064,
+     "shuffled_mean_3": 0.002536,
+     "shuffled_max_3": 0.003283,
+     "ratio_3": 4.363125
+    },
+    "currier": {
+     "pages_a": 114,
+     "pages_b": 82,
+     "words": {
+      "observed": 0.475638,
+      "null_mean": 0.21105,
+      "null_max": 0.227577,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.020894,
+      "null_mean": 0.001045,
+      "null_max": 0.004135,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 4090,
+     "first": {
+      "observed": 0.19542,
+      "null_mean": 0.00277,
+      "null_max": 0.004431,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.089648,
+      "null_mean": 0.001912,
+      "null_max": 0.003093,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "IT2a",
+   "label": "Takahashi 2a · merged STA",
+   "family": "IT",
+   "source_sha256": "215f2d05690828c00bd4ae00d6201df31050adcd81601343b142ae91b9dfeee4",
+   "scope": "shared",
+   "spacing": "joined",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.359351,
+     "h1_characters": 3.885352,
+     "h2_within_characters": 2.413461,
+     "symbols_characters": 47,
+     "h2_glyphs": 2.359351,
+     "h1_glyphs": 3.885352,
+     "h2_within_glyphs": 2.413461,
+     "symbols_glyphs": 47
+    },
+    "word_length": {
+     "type_mean_characters": 4.857366,
+     "type_variance_characters": 1.826109,
+     "type_skewness_characters": 0.114104,
+     "token_mean_characters": 3.93316,
+     "binomial_tvd_characters": 0.028591,
+     "type_mean_glyphs": 4.857366,
+     "type_variance_glyphs": 1.826109,
+     "type_skewness_glyphs": 0.114104,
+     "token_mean_glyphs": 3.93316,
+     "binomial_tvd_glyphs": 0.028591
+    },
+    "zipf": {
+     "tokens": 16547,
+     "types": 3849,
+     "hapax_share": 0.676539,
+     "word_entropy": 9.730469,
+     "groups": 16580,
+     "group_types": 3879,
+     "group_entropy": 9.741462,
+     "zipf_slope": -1.063691,
+     "zipf_r2": 0.975651
+    },
+    "adjacent": {
+     "pairs": 14344,
+     "identical": 169,
+     "expected": 159.54803,
+     "rate": 0.011782,
+     "ratio": 1.059242
+    },
+    "repeats": {
+     "windows_2": 14344,
+     "repeated_share_2": 0.217791,
+     "shuffled_mean_2": 0.166404,
+     "shuffled_max_2": 0.172128,
+     "ratio_2": 1.308811,
+     "windows_3": 12173,
+     "repeated_share_3": 0.012322,
+     "shuffled_mean_3": 0.003011,
+     "shuffled_max_3": 0.004107,
+     "ratio_3": 4.092769
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.576946,
+      "null_mean": 0.246127,
+      "null_max": 0.294933,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.040112,
+      "null_mean": 0.001906,
+      "null_max": 0.005977,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2161,
+     "first": {
+      "observed": 0.14815,
+      "null_mean": 0.004133,
+      "null_max": 0.007022,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.067336,
+      "null_mean": 0.003725,
+      "null_max": 0.00675,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "IT2a",
+   "label": "Takahashi 2a · merged STA",
+   "family": "IT",
+   "source_sha256": "215f2d05690828c00bd4ae00d6201df31050adcd81601343b142ae91b9dfeee4",
+   "scope": "shared",
+   "spacing": "split",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.359351,
+     "h1_characters": 3.885352,
+     "h2_within_characters": 2.413461,
+     "symbols_characters": 47,
+     "h2_glyphs": 2.359351,
+     "h1_glyphs": 3.885352,
+     "h2_within_glyphs": 2.413461,
+     "symbols_glyphs": 47
+    },
+    "word_length": {
+     "type_mean_characters": 4.857366,
+     "type_variance_characters": 1.826109,
+     "type_skewness_characters": 0.114104,
+     "token_mean_characters": 3.93316,
+     "binomial_tvd_characters": 0.028591,
+     "type_mean_glyphs": 4.857366,
+     "type_variance_glyphs": 1.826109,
+     "type_skewness_glyphs": 0.114104,
+     "token_mean_glyphs": 3.93316,
+     "binomial_tvd_glyphs": 0.028591
+    },
+    "zipf": {
+     "tokens": 16547,
+     "types": 3849,
+     "hapax_share": 0.676539,
+     "word_entropy": 9.730469,
+     "groups": 16580,
+     "group_types": 3879,
+     "group_entropy": 9.741462,
+     "zipf_slope": -1.063691,
+     "zipf_r2": 0.975651
+    },
+    "adjacent": {
+     "pairs": 14344,
+     "identical": 169,
+     "expected": 159.54803,
+     "rate": 0.011782,
+     "ratio": 1.059242
+    },
+    "repeats": {
+     "windows_2": 14344,
+     "repeated_share_2": 0.217791,
+     "shuffled_mean_2": 0.166404,
+     "shuffled_max_2": 0.172128,
+     "ratio_2": 1.308811,
+     "windows_3": 12173,
+     "repeated_share_3": 0.012322,
+     "shuffled_mean_3": 0.003011,
+     "shuffled_max_3": 0.004107,
+     "ratio_3": 4.092769
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.576946,
+      "null_mean": 0.246127,
+      "null_max": 0.294933,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.040112,
+      "null_mean": 0.001906,
+      "null_max": 0.005977,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2161,
+     "first": {
+      "observed": 0.14815,
+      "null_mean": 0.004133,
+      "null_max": 0.007022,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.067336,
+      "null_mean": 0.003725,
+      "null_max": 0.00675,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "IT2a",
+   "label": "Takahashi 2a · merged STA",
+   "family": "IT",
+   "source_sha256": "215f2d05690828c00bd4ae00d6201df31050adcd81601343b142ae91b9dfeee4",
+   "scope": "rk_b",
+   "spacing": "joined",
+   "loci": 2000,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.194565,
+     "h1_characters": 3.916496,
+     "h2_within_characters": 2.230768,
+     "symbols_characters": 43,
+     "h2_glyphs": 2.194565,
+     "h1_glyphs": 3.916496,
+     "h2_within_glyphs": 2.230768,
+     "symbols_glyphs": 43
+    },
+    "word_length": {
+     "type_mean_characters": 5.081565,
+     "type_variance_characters": 2.007921,
+     "type_skewness_characters": 0.187935,
+     "token_mean_characters": 4.242095,
+     "binomial_tvd_characters": 0.032851,
+     "type_mean_glyphs": 5.081565,
+     "type_variance_glyphs": 2.007921,
+     "type_skewness_glyphs": 0.187935,
+     "token_mean_glyphs": 4.242095,
+     "binomial_tvd_glyphs": 0.032851
+    },
+    "zipf": {
+     "tokens": 17584,
+     "types": 3911,
+     "hapax_share": 0.673485,
+     "word_entropy": 9.662023,
+     "groups": 17597,
+     "group_types": 3924,
+     "group_entropy": 9.66637,
+     "zipf_slope": -1.080836,
+     "zipf_r2": 0.976882
+    },
+    "adjacent": {
+     "pairs": 15575,
+     "identical": 154,
+     "expected": 151.067277,
+     "rate": 0.009888,
+     "ratio": 1.019413
+    },
+    "repeats": {
+     "windows_2": 15575,
+     "repeated_share_2": 0.238074,
+     "shuffled_mean_2": 0.177063,
+     "shuffled_max_2": 0.183114,
+     "ratio_2": 1.344574,
+     "windows_3": 13699,
+     "repeated_share_3": 0.012775,
+     "shuffled_mean_3": 0.003143,
+     "shuffled_max_3": 0.004015,
+     "ratio_3": 4.065041
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 1860,
+     "first": {
+      "observed": 0.285873,
+      "null_mean": 0.003401,
+      "null_max": 0.006024,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.098979,
+      "null_mean": 0.003248,
+      "null_max": 0.005446,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "IT2a",
+   "label": "Takahashi 2a · merged STA",
+   "family": "IT",
+   "source_sha256": "215f2d05690828c00bd4ae00d6201df31050adcd81601343b142ae91b9dfeee4",
+   "scope": "rk_b",
+   "spacing": "split",
+   "loci": 2000,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.194565,
+     "h1_characters": 3.916496,
+     "h2_within_characters": 2.230768,
+     "symbols_characters": 43,
+     "h2_glyphs": 2.194565,
+     "h1_glyphs": 3.916496,
+     "h2_within_glyphs": 2.230768,
+     "symbols_glyphs": 43
+    },
+    "word_length": {
+     "type_mean_characters": 5.081565,
+     "type_variance_characters": 2.007921,
+     "type_skewness_characters": 0.187935,
+     "token_mean_characters": 4.242095,
+     "binomial_tvd_characters": 0.032851,
+     "type_mean_glyphs": 5.081565,
+     "type_variance_glyphs": 2.007921,
+     "type_skewness_glyphs": 0.187935,
+     "token_mean_glyphs": 4.242095,
+     "binomial_tvd_glyphs": 0.032851
+    },
+    "zipf": {
+     "tokens": 17584,
+     "types": 3911,
+     "hapax_share": 0.673485,
+     "word_entropy": 9.662023,
+     "groups": 17597,
+     "group_types": 3924,
+     "group_entropy": 9.66637,
+     "zipf_slope": -1.080836,
+     "zipf_r2": 0.976882
+    },
+    "adjacent": {
+     "pairs": 15575,
+     "identical": 154,
+     "expected": 151.067277,
+     "rate": 0.009888,
+     "ratio": 1.019413
+    },
+    "repeats": {
+     "windows_2": 15575,
+     "repeated_share_2": 0.238074,
+     "shuffled_mean_2": 0.177063,
+     "shuffled_max_2": 0.183114,
+     "ratio_2": 1.344574,
+     "windows_3": 13699,
+     "repeated_share_3": 0.012775,
+     "shuffled_mean_3": 0.003143,
+     "shuffled_max_3": 0.004015,
+     "ratio_3": 4.065041
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 1860,
+     "first": {
+      "observed": 0.285873,
+      "null_mean": 0.003401,
+      "null_max": 0.006024,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.098979,
+      "null_mean": 0.003248,
+      "null_max": 0.005446,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "VT0e",
+   "label": "Voynichese.com 0e · merged STA",
+   "family": "VT",
+   "source_sha256": "9903667b8b1c3daa062cbd635bbf0b7ffc644ee92eb292a1f115b976049c3df1",
+   "scope": "all",
+   "spacing": "joined",
+   "loci": 5207,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.430091,
+     "h1_characters": 3.918796,
+     "h2_within_characters": 2.508367,
+     "symbols_characters": 49,
+     "h2_glyphs": 2.430091,
+     "h1_glyphs": 3.918796,
+     "h2_within_glyphs": 2.508367,
+     "symbols_glyphs": 49
+    },
+    "word_length": {
+     "type_mean_characters": 5.198564,
+     "type_variance_characters": 2.036334,
+     "type_skewness_characters": 0.189061,
+     "token_mean_characters": 4.093676,
+     "binomial_tvd_characters": 0.027007,
+     "type_mean_glyphs": 5.198564,
+     "type_variance_glyphs": 2.036334,
+     "type_skewness_glyphs": 0.189061,
+     "token_mean_glyphs": 4.093676,
+     "binomial_tvd_glyphs": 0.027007
+    },
+    "zipf": {
+     "tokens": 37886,
+     "types": 8078,
+     "hapax_share": 0.689651,
+     "word_entropy": 10.45419,
+     "groups": 37886,
+     "group_types": 8078,
+     "group_entropy": 10.45419,
+     "zipf_slope": -1.004198,
+     "zipf_r2": 0.979739
+    },
+    "adjacent": {
+     "pairs": 32679,
+     "identical": 308,
+     "expected": 287.145958,
+     "rate": 0.009425,
+     "ratio": 1.072625
+    },
+    "repeats": {
+     "windows_2": 32679,
+     "repeated_share_2": 0.224854,
+     "shuffled_mean_2": 0.175106,
+     "shuffled_max_2": 0.179014,
+     "ratio_2": 1.284099,
+     "windows_3": 28286,
+     "repeated_share_3": 0.011737,
+     "shuffled_mean_3": 0.002722,
+     "shuffled_max_3": 0.003323,
+     "ratio_3": 4.311688
+    },
+    "currier": {
+     "pages_a": 114,
+     "pages_b": 82,
+     "words": {
+      "observed": 0.475128,
+      "null_mean": 0.210593,
+      "null_max": 0.229994,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.020891,
+      "null_mean": 0.00104,
+      "null_max": 0.002869,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 4090,
+     "first": {
+      "observed": 0.196787,
+      "null_mean": 0.002722,
+      "null_max": 0.004235,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.089748,
+      "null_mean": 0.001996,
+      "null_max": 0.003423,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "VT0e",
+   "label": "Voynichese.com 0e · merged STA",
+   "family": "VT",
+   "source_sha256": "9903667b8b1c3daa062cbd635bbf0b7ffc644ee92eb292a1f115b976049c3df1",
+   "scope": "all",
+   "spacing": "split",
+   "loci": 5207,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.430091,
+     "h1_characters": 3.918796,
+     "h2_within_characters": 2.508367,
+     "symbols_characters": 49,
+     "h2_glyphs": 2.430091,
+     "h1_glyphs": 3.918796,
+     "h2_within_glyphs": 2.508367,
+     "symbols_glyphs": 49
+    },
+    "word_length": {
+     "type_mean_characters": 5.198564,
+     "type_variance_characters": 2.036334,
+     "type_skewness_characters": 0.189061,
+     "token_mean_characters": 4.093676,
+     "binomial_tvd_characters": 0.027007,
+     "type_mean_glyphs": 5.198564,
+     "type_variance_glyphs": 2.036334,
+     "type_skewness_glyphs": 0.189061,
+     "token_mean_glyphs": 4.093676,
+     "binomial_tvd_glyphs": 0.027007
+    },
+    "zipf": {
+     "tokens": 37886,
+     "types": 8078,
+     "hapax_share": 0.689651,
+     "word_entropy": 10.45419,
+     "groups": 37886,
+     "group_types": 8078,
+     "group_entropy": 10.45419,
+     "zipf_slope": -1.004198,
+     "zipf_r2": 0.979739
+    },
+    "adjacent": {
+     "pairs": 32679,
+     "identical": 308,
+     "expected": 287.145958,
+     "rate": 0.009425,
+     "ratio": 1.072625
+    },
+    "repeats": {
+     "windows_2": 32679,
+     "repeated_share_2": 0.224854,
+     "shuffled_mean_2": 0.175106,
+     "shuffled_max_2": 0.179014,
+     "ratio_2": 1.284099,
+     "windows_3": 28286,
+     "repeated_share_3": 0.011737,
+     "shuffled_mean_3": 0.002722,
+     "shuffled_max_3": 0.003323,
+     "ratio_3": 4.311688
+    },
+    "currier": {
+     "pages_a": 114,
+     "pages_b": 82,
+     "words": {
+      "observed": 0.475128,
+      "null_mean": 0.210593,
+      "null_max": 0.229994,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.020891,
+      "null_mean": 0.00104,
+      "null_max": 0.002869,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 4090,
+     "first": {
+      "observed": 0.196787,
+      "null_mean": 0.002722,
+      "null_max": 0.004235,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.089748,
+      "null_mean": 0.001996,
+      "null_max": 0.003423,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "VT0e",
+   "label": "Voynichese.com 0e · merged STA",
+   "family": "VT",
+   "source_sha256": "9903667b8b1c3daa062cbd635bbf0b7ffc644ee92eb292a1f115b976049c3df1",
+   "scope": "shared",
+   "spacing": "joined",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.360523,
+     "h1_characters": 3.885079,
+     "h2_within_characters": 2.414234,
+     "symbols_characters": 47,
+     "h2_glyphs": 2.360523,
+     "h1_glyphs": 3.885079,
+     "h2_within_glyphs": 2.414234,
+     "symbols_glyphs": 47
+    },
+    "word_length": {
+     "type_mean_characters": 4.854626,
+     "type_variance_characters": 1.827791,
+     "type_skewness_characters": 0.113363,
+     "token_mean_characters": 3.931652,
+     "binomial_tvd_characters": 0.028322,
+     "type_mean_glyphs": 4.854626,
+     "type_variance_glyphs": 1.827791,
+     "type_skewness_glyphs": 0.113363,
+     "token_mean_glyphs": 3.931652,
+     "binomial_tvd_glyphs": 0.028322
+    },
+    "zipf": {
+     "tokens": 16577,
+     "types": 3859,
+     "hapax_share": 0.677118,
+     "word_entropy": 9.733356,
+     "groups": 16577,
+     "group_types": 3859,
+     "group_entropy": 9.733356,
+     "zipf_slope": -1.064205,
+     "zipf_r2": 0.975538
+    },
+    "adjacent": {
+     "pairs": 14392,
+     "identical": 169,
+     "expected": 159.727395,
+     "rate": 0.011743,
+     "ratio": 1.058053
+    },
+    "repeats": {
+     "windows_2": 14392,
+     "repeated_share_2": 0.217273,
+     "shuffled_mean_2": 0.166481,
+     "shuffled_max_2": 0.176209,
+     "ratio_2": 1.305092,
+     "windows_3": 12229,
+     "repeated_share_3": 0.012266,
+     "shuffled_mean_3": 0.003189,
+     "shuffled_max_3": 0.004661,
+     "ratio_3": 3.846154
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.576556,
+      "null_mean": 0.246196,
+      "null_max": 0.291281,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.040034,
+      "null_mean": 0.001908,
+      "null_max": 0.007564,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2161,
+     "first": {
+      "observed": 0.149262,
+      "null_mean": 0.004044,
+      "null_max": 0.007837,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.067782,
+      "null_mean": 0.003658,
+      "null_max": 0.005929,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "VT0e",
+   "label": "Voynichese.com 0e · merged STA",
+   "family": "VT",
+   "source_sha256": "9903667b8b1c3daa062cbd635bbf0b7ffc644ee92eb292a1f115b976049c3df1",
+   "scope": "shared",
+   "spacing": "split",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.360523,
+     "h1_characters": 3.885079,
+     "h2_within_characters": 2.414234,
+     "symbols_characters": 47,
+     "h2_glyphs": 2.360523,
+     "h1_glyphs": 3.885079,
+     "h2_within_glyphs": 2.414234,
+     "symbols_glyphs": 47
+    },
+    "word_length": {
+     "type_mean_characters": 4.854626,
+     "type_variance_characters": 1.827791,
+     "type_skewness_characters": 0.113363,
+     "token_mean_characters": 3.931652,
+     "binomial_tvd_characters": 0.028322,
+     "type_mean_glyphs": 4.854626,
+     "type_variance_glyphs": 1.827791,
+     "type_skewness_glyphs": 0.113363,
+     "token_mean_glyphs": 3.931652,
+     "binomial_tvd_glyphs": 0.028322
+    },
+    "zipf": {
+     "tokens": 16577,
+     "types": 3859,
+     "hapax_share": 0.677118,
+     "word_entropy": 9.733356,
+     "groups": 16577,
+     "group_types": 3859,
+     "group_entropy": 9.733356,
+     "zipf_slope": -1.064205,
+     "zipf_r2": 0.975538
+    },
+    "adjacent": {
+     "pairs": 14392,
+     "identical": 169,
+     "expected": 159.727395,
+     "rate": 0.011743,
+     "ratio": 1.058053
+    },
+    "repeats": {
+     "windows_2": 14392,
+     "repeated_share_2": 0.217273,
+     "shuffled_mean_2": 0.166481,
+     "shuffled_max_2": 0.176209,
+     "ratio_2": 1.305092,
+     "windows_3": 12229,
+     "repeated_share_3": 0.012266,
+     "shuffled_mean_3": 0.003189,
+     "shuffled_max_3": 0.004661,
+     "ratio_3": 3.846154
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.576556,
+      "null_mean": 0.246196,
+      "null_max": 0.291281,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.040034,
+      "null_mean": 0.001908,
+      "null_max": 0.007564,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2161,
+     "first": {
+      "observed": 0.149262,
+      "null_mean": 0.004044,
+      "null_max": 0.007837,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.067782,
+      "null_mean": 0.003658,
+      "null_max": 0.005929,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "VT0e",
+   "label": "Voynichese.com 0e · merged STA",
+   "family": "VT",
+   "source_sha256": "9903667b8b1c3daa062cbd635bbf0b7ffc644ee92eb292a1f115b976049c3df1",
+   "scope": "rk_b",
+   "spacing": "joined",
+   "loci": 2000,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.195054,
+     "h1_characters": 3.916458,
+     "h2_within_characters": 2.231098,
+     "symbols_characters": 43,
+     "h2_glyphs": 2.195054,
+     "h1_glyphs": 3.916458,
+     "h2_within_glyphs": 2.231098,
+     "symbols_glyphs": 43
+    },
+    "word_length": {
+     "type_mean_characters": 5.080204,
+     "type_variance_characters": 2.008893,
+     "type_skewness_characters": 0.187634,
+     "token_mean_characters": 4.241248,
+     "binomial_tvd_characters": 0.032916,
+     "type_mean_glyphs": 5.080204,
+     "type_variance_glyphs": 2.008893,
+     "type_skewness_glyphs": 0.187634,
+     "token_mean_glyphs": 4.241248,
+     "binomial_tvd_glyphs": 0.032916
+    },
+    "zipf": {
+     "tokens": 17596,
+     "types": 3915,
+     "hapax_share": 0.673563,
+     "word_entropy": 9.663364,
+     "groups": 17596,
+     "group_types": 3915,
+     "group_entropy": 9.663364,
+     "zipf_slope": -1.080666,
+     "zipf_r2": 0.976893
+    },
+    "adjacent": {
+     "pairs": 15596,
+     "identical": 155,
+     "expected": 151.225286,
+     "rate": 0.009938,
+     "ratio": 1.024961
+    },
+    "repeats": {
+     "windows_2": 15596,
+     "repeated_share_2": 0.237882,
+     "shuffled_mean_2": 0.175843,
+     "shuffled_max_2": 0.181136,
+     "ratio_2": 1.352805,
+     "windows_3": 13723,
+     "repeated_share_3": 0.012752,
+     "shuffled_mean_3": 0.003061,
+     "shuffled_max_3": 0.004299,
+     "ratio_3": 4.166667
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 1860,
+     "first": {
+      "observed": 0.286178,
+      "null_mean": 0.003426,
+      "null_max": 0.005662,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.099123,
+      "null_mean": 0.003337,
+      "null_max": 0.006972,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "VT0e",
+   "label": "Voynichese.com 0e · merged STA",
+   "family": "VT",
+   "source_sha256": "9903667b8b1c3daa062cbd635bbf0b7ffc644ee92eb292a1f115b976049c3df1",
+   "scope": "rk_b",
+   "spacing": "split",
+   "loci": 2000,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.195054,
+     "h1_characters": 3.916458,
+     "h2_within_characters": 2.231098,
+     "symbols_characters": 43,
+     "h2_glyphs": 2.195054,
+     "h1_glyphs": 3.916458,
+     "h2_within_glyphs": 2.231098,
+     "symbols_glyphs": 43
+    },
+    "word_length": {
+     "type_mean_characters": 5.080204,
+     "type_variance_characters": 2.008893,
+     "type_skewness_characters": 0.187634,
+     "token_mean_characters": 4.241248,
+     "binomial_tvd_characters": 0.032916,
+     "type_mean_glyphs": 5.080204,
+     "type_variance_glyphs": 2.008893,
+     "type_skewness_glyphs": 0.187634,
+     "token_mean_glyphs": 4.241248,
+     "binomial_tvd_glyphs": 0.032916
+    },
+    "zipf": {
+     "tokens": 17596,
+     "types": 3915,
+     "hapax_share": 0.673563,
+     "word_entropy": 9.663364,
+     "groups": 17596,
+     "group_types": 3915,
+     "group_entropy": 9.663364,
+     "zipf_slope": -1.080666,
+     "zipf_r2": 0.976893
+    },
+    "adjacent": {
+     "pairs": 15596,
+     "identical": 155,
+     "expected": 151.225286,
+     "rate": 0.009938,
+     "ratio": 1.024961
+    },
+    "repeats": {
+     "windows_2": 15596,
+     "repeated_share_2": 0.237882,
+     "shuffled_mean_2": 0.175843,
+     "shuffled_max_2": 0.181136,
+     "ratio_2": 1.352805,
+     "windows_3": 13723,
+     "repeated_share_3": 0.012752,
+     "shuffled_mean_3": 0.003061,
+     "shuffled_max_3": 0.004299,
+     "ratio_3": 4.166667
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 1860,
+     "first": {
+      "observed": 0.286178,
+      "null_mean": 0.003426,
+      "null_max": 0.005662,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.099123,
+      "null_mean": 0.003337,
+      "null_max": 0.006972,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "GC2a-0",
+   "label": "Glen Claston 2a · Level 0 · merged STA",
+   "family": "GC",
+   "source_sha256": "b39cabbd9c8c8a098bfa9f76e0649291d17d77e1cb4fb0a3351ff7bdc832ace3",
+   "scope": "all",
+   "spacing": "joined",
+   "loci": 5367,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.473851,
+     "h1_characters": 3.975213,
+     "h2_within_characters": 2.554126,
+     "symbols_characters": 173,
+     "h2_glyphs": 2.473851,
+     "h1_glyphs": 3.975213,
+     "h2_within_glyphs": 2.554126,
+     "symbols_glyphs": 173
+    },
+    "word_length": {
+     "type_mean_characters": 5.216925,
+     "type_variance_characters": 2.391818,
+     "type_skewness_characters": 0.309112,
+     "token_mean_characters": 4.108013,
+     "binomial_tvd_characters": 0.042614,
+     "type_mean_glyphs": 5.216925,
+     "type_variance_glyphs": 2.391818,
+     "type_skewness_glyphs": 0.309112,
+     "token_mean_glyphs": 4.108013,
+     "binomial_tvd_glyphs": 0.042614
+    },
+    "zipf": {
+     "tokens": 38162,
+     "types": 8957,
+     "hapax_share": 0.714078,
+     "word_entropy": 10.610981,
+     "groups": 38242,
+     "group_types": 9029,
+     "group_entropy": 10.623225,
+     "zipf_slope": -1.00566,
+     "zipf_r2": 0.980938
+    },
+    "adjacent": {
+     "pairs": 32756,
+     "identical": 281,
+     "expected": 274.65489,
+     "rate": 0.008579,
+     "ratio": 1.023102
+    },
+    "repeats": {
+     "windows_2": 32756,
+     "repeated_share_2": 0.218311,
+     "shuffled_mean_2": 0.166521,
+     "shuffled_max_2": 0.168977,
+     "ratio_2": 1.311016,
+     "windows_3": 28321,
+     "repeated_share_3": 0.0131,
+     "shuffled_mean_3": 0.002744,
+     "shuffled_max_3": 0.003531,
+     "ratio_3": 4.774775
+    },
+    "currier": {
+     "pages_a": 114,
+     "pages_b": 83,
+     "words": {
+      "observed": 0.493239,
+      "null_mean": 0.233064,
+      "null_max": 0.257442,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.02256,
+      "null_mean": 0.001807,
+      "null_max": 0.003354,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 4103,
+     "first": {
+      "observed": 0.209418,
+      "null_mean": 0.005486,
+      "null_max": 0.008337,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.090838,
+      "null_mean": 0.004084,
+      "null_max": 0.005602,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "GC2a-0",
+   "label": "Glen Claston 2a · Level 0 · merged STA",
+   "family": "GC",
+   "source_sha256": "b39cabbd9c8c8a098bfa9f76e0649291d17d77e1cb4fb0a3351ff7bdc832ace3",
+   "scope": "all",
+   "spacing": "split",
+   "loci": 5367,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.469005,
+     "h1_characters": 3.95455,
+     "h2_within_characters": 2.537645,
+     "symbols_characters": 173,
+     "h2_glyphs": 2.469005,
+     "h1_glyphs": 3.95455,
+     "h2_within_glyphs": 2.537645,
+     "symbols_glyphs": 173
+    },
+    "word_length": {
+     "type_mean_characters": 5.000122,
+     "type_variance_characters": 2.094734,
+     "type_skewness_characters": 0.086912,
+     "token_mean_characters": 3.859408,
+     "binomial_tvd_characters": 0.015532,
+     "type_mean_glyphs": 5.000122,
+     "type_variance_glyphs": 2.094734,
+     "type_skewness_glyphs": 0.086912,
+     "token_mean_glyphs": 3.859408,
+     "binomial_tvd_glyphs": 0.015532
+    },
+    "zipf": {
+     "tokens": 40621,
+     "types": 8223,
+     "hapax_share": 0.695488,
+     "word_entropy": 10.294072,
+     "groups": 40701,
+     "group_types": 8295,
+     "group_entropy": 10.306377,
+     "zipf_slope": -1.032555,
+     "zipf_r2": 0.98266
+    },
+    "adjacent": {
+     "pairs": 35215,
+     "identical": 310,
+     "expected": 316.356271,
+     "rate": 0.008803,
+     "ratio": 0.979908
+    },
+    "repeats": {
+     "windows_2": 35215,
+     "repeated_share_2": 0.268068,
+     "shuffled_mean_2": 0.209918,
+     "shuffled_max_2": 0.213517,
+     "ratio_2": 1.277013,
+     "windows_3": 30741,
+     "repeated_share_3": 0.017989,
+     "shuffled_mean_3": 0.003725,
+     "shuffled_max_3": 0.004619,
+     "ratio_3": 4.829694
+    },
+    "currier": {
+     "pages_a": 114,
+     "pages_b": 83,
+     "words": {
+      "observed": 0.453831,
+      "null_mean": 0.200591,
+      "null_max": 0.219959,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.022555,
+      "null_mean": 0.001892,
+      "null_max": 0.004825,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 4103,
+     "first": {
+      "observed": 0.211831,
+      "null_mean": 0.005527,
+      "null_max": 0.00741,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.097517,
+      "null_mean": 0.004154,
+      "null_max": 0.005493,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "GC2a-0",
+   "label": "Glen Claston 2a · Level 0 · merged STA",
+   "family": "GC",
+   "source_sha256": "b39cabbd9c8c8a098bfa9f76e0649291d17d77e1cb4fb0a3351ff7bdc832ace3",
+   "scope": "shared",
+   "spacing": "joined",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.405331,
+     "h1_characters": 3.94295,
+     "h2_within_characters": 2.45784,
+     "symbols_characters": 145,
+     "h2_glyphs": 2.405331,
+     "h1_glyphs": 3.94295,
+     "h2_within_glyphs": 2.45784,
+     "symbols_glyphs": 145
+    },
+    "word_length": {
+     "type_mean_characters": 4.883842,
+     "type_variance_characters": 2.204392,
+     "type_skewness_characters": 0.308553,
+     "token_mean_characters": 3.97246,
+     "binomial_tvd_characters": 0.025705,
+     "type_mean_glyphs": 4.883842,
+     "type_variance_glyphs": 2.204392,
+     "type_skewness_glyphs": 0.308553,
+     "token_mean_glyphs": 3.97246,
+     "binomial_tvd_glyphs": 0.025705
+    },
+    "zipf": {
+     "tokens": 16376,
+     "types": 4227,
+     "hapax_share": 0.703336,
+     "word_entropy": 9.899334,
+     "groups": 16380,
+     "group_types": 4231,
+     "group_entropy": 9.900687,
+     "zipf_slope": -1.050178,
+     "zipf_r2": 0.977676
+    },
+    "adjacent": {
+     "pairs": 14189,
+     "identical": 151,
+     "expected": 147.860426,
+     "rate": 0.010642,
+     "ratio": 1.021233
+    },
+    "repeats": {
+     "windows_2": 14189,
+     "repeated_share_2": 0.206075,
+     "shuffled_mean_2": 0.153534,
+     "shuffled_max_2": 0.159983,
+     "ratio_2": 1.342208,
+     "windows_3": 12023,
+     "repeated_share_3": 0.011644,
+     "shuffled_mean_3": 0.002662,
+     "shuffled_max_3": 0.004325,
+     "ratio_3": 4.375
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.598798,
+      "null_mean": 0.270221,
+      "null_max": 0.31456,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.043277,
+      "null_mean": 0.003602,
+      "null_max": 0.010665,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2162,
+     "first": {
+      "observed": 0.16555,
+      "null_mean": 0.008149,
+      "null_max": 0.011037,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.070031,
+      "null_mean": 0.007279,
+      "null_max": 0.010044,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "GC2a-0",
+   "label": "Glen Claston 2a · Level 0 · merged STA",
+   "family": "GC",
+   "source_sha256": "b39cabbd9c8c8a098bfa9f76e0649291d17d77e1cb4fb0a3351ff7bdc832ace3",
+   "scope": "shared",
+   "spacing": "split",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.400255,
+     "h1_characters": 3.926448,
+     "h2_within_characters": 2.442284,
+     "symbols_characters": 145,
+     "h2_glyphs": 2.400255,
+     "h1_glyphs": 3.926448,
+     "h2_within_glyphs": 2.442284,
+     "symbols_glyphs": 145
+    },
+    "word_length": {
+     "type_mean_characters": 4.711886,
+     "type_variance_characters": 1.954352,
+     "type_skewness_characters": 0.091506,
+     "token_mean_characters": 3.783251,
+     "binomial_tvd_characters": 0.018354,
+     "type_mean_glyphs": 4.711886,
+     "type_variance_glyphs": 1.954352,
+     "type_skewness_glyphs": 0.091506,
+     "token_mean_glyphs": 3.783251,
+     "binomial_tvd_glyphs": 0.018354
+    },
+    "zipf": {
+     "tokens": 17195,
+     "types": 3988,
+     "hapax_share": 0.688566,
+     "word_entropy": 9.696032,
+     "groups": 17199,
+     "group_types": 3992,
+     "group_entropy": 9.697385,
+     "zipf_slope": -1.079068,
+     "zipf_r2": 0.977388
+    },
+    "adjacent": {
+     "pairs": 15008,
+     "identical": 168,
+     "expected": 166.013894,
+     "rate": 0.011194,
+     "ratio": 1.011963
+    },
+    "repeats": {
+     "windows_2": 15008,
+     "repeated_share_2": 0.234542,
+     "shuffled_mean_2": 0.180454,
+     "shuffled_max_2": 0.183635,
+     "ratio_2": 1.299732,
+     "windows_3": 12842,
+     "repeated_share_3": 0.01573,
+     "shuffled_mean_3": 0.003446,
+     "shuffled_max_3": 0.004594,
+     "ratio_3": 4.564972
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.565626,
+      "null_mean": 0.243816,
+      "null_max": 0.282719,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.043277,
+      "null_mean": 0.003607,
+      "null_max": 0.012054,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2162,
+     "first": {
+      "observed": 0.167482,
+      "null_mean": 0.008208,
+      "null_max": 0.011306,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.074078,
+      "null_mean": 0.007235,
+      "null_max": 0.01053,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "GC2a-0",
+   "label": "Glen Claston 2a · Level 0 · merged STA",
+   "family": "GC",
+   "source_sha256": "b39cabbd9c8c8a098bfa9f76e0649291d17d77e1cb4fb0a3351ff7bdc832ace3",
+   "scope": "rk_b",
+   "spacing": "joined",
+   "loci": 2001,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.233865,
+     "h1_characters": 3.958381,
+     "h2_within_characters": 2.262712,
+     "symbols_characters": 106,
+     "h2_glyphs": 2.233865,
+     "h1_glyphs": 3.958381,
+     "h2_within_glyphs": 2.262712,
+     "symbols_glyphs": 106
+    },
+    "word_length": {
+     "type_mean_characters": 5.081532,
+     "type_variance_characters": 2.378926,
+     "type_skewness_characters": 0.365663,
+     "token_mean_characters": 4.206875,
+     "binomial_tvd_characters": 0.039961,
+     "type_mean_glyphs": 5.081532,
+     "type_variance_glyphs": 2.378926,
+     "type_skewness_glyphs": 0.365663,
+     "token_mean_glyphs": 4.206875,
+     "binomial_tvd_glyphs": 0.039961
+    },
+    "zipf": {
+     "tokens": 17716,
+     "types": 4256,
+     "hapax_share": 0.703712,
+     "word_entropy": 9.751743,
+     "groups": 17721,
+     "group_types": 4261,
+     "group_entropy": 9.75338,
+     "zipf_slope": -1.085847,
+     "zipf_r2": 0.978442
+    },
+    "adjacent": {
+     "pairs": 15712,
+     "identical": 145,
+     "expected": 148.385402,
+     "rate": 0.009229,
+     "ratio": 0.977185
+    },
+    "repeats": {
+     "windows_2": 15712,
+     "repeated_share_2": 0.231988,
+     "shuffled_mean_2": 0.171754,
+     "shuffled_max_2": 0.178017,
+     "ratio_2": 1.3507,
+     "windows_3": 13838,
+     "repeated_share_3": 0.014019,
+     "shuffled_mean_3": 0.002956,
+     "shuffled_max_3": 0.004191,
+     "ratio_3": 4.743276
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 1861,
+     "first": {
+      "observed": 0.296277,
+      "null_mean": 0.005389,
+      "null_max": 0.00791,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.101411,
+      "null_mean": 0.005698,
+      "null_max": 0.009201,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "GC2a-0",
+   "label": "Glen Claston 2a · Level 0 · merged STA",
+   "family": "GC",
+   "source_sha256": "b39cabbd9c8c8a098bfa9f76e0649291d17d77e1cb4fb0a3351ff7bdc832ace3",
+   "scope": "rk_b",
+   "spacing": "split",
+   "loci": 2001,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.237371,
+     "h1_characters": 3.933913,
+     "h2_within_characters": 2.239012,
+     "symbols_characters": 106,
+     "h2_glyphs": 2.237371,
+     "h1_glyphs": 3.933913,
+     "h2_within_glyphs": 2.239012,
+     "symbols_glyphs": 106
+    },
+    "word_length": {
+     "type_mean_characters": 4.800365,
+     "type_variance_characters": 2.034162,
+     "type_skewness_characters": 0.099986,
+     "token_mean_characters": 3.89633,
+     "binomial_tvd_characters": 0.019764,
+     "type_mean_glyphs": 4.800365,
+     "type_variance_glyphs": 2.034162,
+     "type_skewness_glyphs": 0.099986,
+     "token_mean_glyphs": 3.89633,
+     "binomial_tvd_glyphs": 0.019764
+    },
+    "zipf": {
+     "tokens": 19128,
+     "types": 3837,
+     "hapax_share": 0.671097,
+     "word_entropy": 9.443843,
+     "groups": 19133,
+     "group_types": 3842,
+     "group_entropy": 9.445469,
+     "zipf_slope": -1.119514,
+     "zipf_r2": 0.978435
+    },
+    "adjacent": {
+     "pairs": 17124,
+     "identical": 156,
+     "expected": 170.117188,
+     "rate": 0.00911,
+     "ratio": 0.917015
+    },
+    "repeats": {
+     "windows_2": 17124,
+     "repeated_share_2": 0.286031,
+     "shuffled_mean_2": 0.214888,
+     "shuffled_max_2": 0.219692,
+     "ratio_2": 1.331069,
+     "windows_3": 15247,
+     "repeated_share_3": 0.018561,
+     "shuffled_mean_3": 0.004381,
+     "shuffled_max_3": 0.005837,
+     "ratio_3": 4.236527
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 1861,
+     "first": {
+      "observed": 0.29661,
+      "null_mean": 0.005837,
+      "null_max": 0.008628,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.107164,
+      "null_mean": 0.00613,
+      "null_max": 0.009043,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "FG2a",
+   "label": "First Study Group 2a · merged STA",
+   "family": "FG",
+   "source_sha256": "3a66b0e9cd7b156191bfaf0b5a0a4efdaf019e8ee9e9364305bca4c12932fa4c",
+   "scope": "all",
+   "spacing": "joined",
+   "loci": 4060,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.359287,
+     "h1_characters": 3.880982,
+     "h2_within_characters": 2.401021,
+     "symbols_characters": 34,
+     "h2_glyphs": 2.359287,
+     "h1_glyphs": 3.880982,
+     "h2_within_glyphs": 2.401021,
+     "symbols_glyphs": 34
+    },
+    "word_length": {
+     "type_mean_characters": 5.003968,
+     "type_variance_characters": 1.699969,
+     "type_skewness_characters": 0.078585,
+     "token_mean_characters": 4.069596,
+     "binomial_tvd_characters": 0.028403,
+     "type_mean_glyphs": 5.003968,
+     "type_variance_glyphs": 1.699969,
+     "type_skewness_glyphs": 0.078585,
+     "token_mean_glyphs": 4.069596,
+     "binomial_tvd_glyphs": 0.028403
+    },
+    "zipf": {
+     "tokens": 33091,
+     "types": 6553,
+     "hapax_share": 0.663513,
+     "word_entropy": 10.148461,
+     "groups": 33332,
+     "group_types": 6739,
+     "group_entropy": 10.188085,
+     "zipf_slope": -1.033091,
+     "zipf_r2": 0.979071
+    },
+    "adjacent": {
+     "pairs": 28912,
+     "identical": 275,
+     "expected": 267.832757,
+     "rate": 0.009512,
+     "ratio": 1.02676
+    },
+    "repeats": {
+     "windows_2": 28912,
+     "repeated_share_2": 0.236684,
+     "shuffled_mean_2": 0.189394,
+     "shuffled_max_2": 0.192411,
+     "ratio_2": 1.249692,
+     "windows_3": 24883,
+     "repeated_share_3": 0.012699,
+     "shuffled_mean_3": 0.003177,
+     "shuffled_max_3": 0.004019,
+     "ratio_3": 3.99747
+    },
+    "currier": {
+     "pages_a": 113,
+     "pages_b": 81,
+     "words": {
+      "observed": 0.479676,
+      "null_mean": 0.201926,
+      "null_max": 0.220754,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.020408,
+      "null_mean": 0.000937,
+      "null_max": 0.002307,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 3945,
+     "first": {
+      "observed": 0.190112,
+      "null_mean": 0.002248,
+      "null_max": 0.004786,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.084532,
+      "null_mean": 0.001717,
+      "null_max": 0.002912,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "FG2a",
+   "label": "First Study Group 2a · merged STA",
+   "family": "FG",
+   "source_sha256": "3a66b0e9cd7b156191bfaf0b5a0a4efdaf019e8ee9e9364305bca4c12932fa4c",
+   "scope": "all",
+   "spacing": "split",
+   "loci": 4060,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.359276,
+     "h1_characters": 3.880946,
+     "h2_within_characters": 2.401012,
+     "symbols_characters": 34,
+     "h2_glyphs": 2.359276,
+     "h1_glyphs": 3.880946,
+     "h2_within_glyphs": 2.401012,
+     "symbols_glyphs": 34
+    },
+    "word_length": {
+     "type_mean_characters": 5.003206,
+     "type_variance_characters": 1.698509,
+     "type_skewness_characters": 0.078061,
+     "token_mean_characters": 4.069104,
+     "binomial_tvd_characters": 0.028346,
+     "type_mean_glyphs": 5.003206,
+     "type_variance_glyphs": 1.698509,
+     "type_skewness_glyphs": 0.078061,
+     "token_mean_glyphs": 4.069104,
+     "binomial_tvd_glyphs": 0.028346
+    },
+    "zipf": {
+     "tokens": 33095,
+     "types": 6551,
+     "hapax_share": 0.663258,
+     "word_entropy": 10.14812,
+     "groups": 33336,
+     "group_types": 6737,
+     "group_entropy": 10.187742,
+     "zipf_slope": -1.033166,
+     "zipf_r2": 0.979059
+    },
+    "adjacent": {
+     "pairs": 28916,
+     "identical": 275,
+     "expected": 267.814575,
+     "rate": 0.00951,
+     "ratio": 1.02683
+    },
+    "repeats": {
+     "windows_2": 28916,
+     "repeated_share_2": 0.236686,
+     "shuffled_mean_2": 0.189191,
+     "shuffled_max_2": 0.194909,
+     "ratio_2": 1.25104,
+     "windows_3": 24887,
+     "repeated_share_3": 0.012697,
+     "shuffled_mean_3": 0.00343,
+     "shuffled_max_3": 0.004942,
+     "ratio_3": 3.702402
+    },
+    "currier": {
+     "pages_a": 113,
+     "pages_b": 81,
+     "words": {
+      "observed": 0.479603,
+      "null_mean": 0.201629,
+      "null_max": 0.22393,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.020408,
+      "null_mean": 0.000885,
+      "null_max": 0.002585,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 3945,
+     "first": {
+      "observed": 0.19011,
+      "null_mean": 0.002286,
+      "null_max": 0.004019,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.084541,
+      "null_mean": 0.001706,
+      "null_max": 0.002696,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "FG2a",
+   "label": "First Study Group 2a · merged STA",
+   "family": "FG",
+   "source_sha256": "3a66b0e9cd7b156191bfaf0b5a0a4efdaf019e8ee9e9364305bca4c12932fa4c",
+   "scope": "shared",
+   "spacing": "joined",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.340548,
+     "h1_characters": 3.860061,
+     "h2_within_characters": 2.384571,
+     "symbols_characters": 33,
+     "h2_glyphs": 2.340548,
+     "h1_glyphs": 3.860061,
+     "h2_within_glyphs": 2.384571,
+     "symbols_glyphs": 33
+    },
+    "word_length": {
+     "type_mean_characters": 4.82056,
+     "type_variance_characters": 1.74185,
+     "type_skewness_characters": 0.164044,
+     "token_mean_characters": 3.970554,
+     "binomial_tvd_characters": 0.032394,
+     "type_mean_glyphs": 4.82056,
+     "type_variance_glyphs": 1.74185,
+     "type_skewness_glyphs": 0.164044,
+     "token_mean_glyphs": 3.970554,
+     "binomial_tvd_glyphs": 0.032394
+    },
+    "zipf": {
+     "tokens": 16233,
+     "types": 3784,
+     "hapax_share": 0.677061,
+     "word_entropy": 9.705631,
+     "groups": 16311,
+     "group_types": 3848,
+     "group_entropy": 9.730642,
+     "zipf_slope": -1.062179,
+     "zipf_r2": 0.975791
+    },
+    "adjacent": {
+     "pairs": 13998,
+     "identical": 154,
+     "expected": 152.997819,
+     "rate": 0.011002,
+     "ratio": 1.00655
+    },
+    "repeats": {
+     "windows_2": 13998,
+     "repeated_share_2": 0.213459,
+     "shuffled_mean_2": 0.167995,
+     "shuffled_max_2": 0.175882,
+     "ratio_2": 1.270624,
+     "windows_3": 11802,
+     "repeated_share_3": 0.013726,
+     "shuffled_mean_3": 0.003699,
+     "shuffled_max_3": 0.004914,
+     "ratio_3": 3.71134
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.57713,
+      "null_mean": 0.245992,
+      "null_max": 0.298953,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.036663,
+      "null_mean": 0.001651,
+      "null_max": 0.009383,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2162,
+     "first": {
+      "observed": 0.14639,
+      "null_mean": 0.003135,
+      "null_max": 0.005867,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.064274,
+      "null_mean": 0.003307,
+      "null_max": 0.005901,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "FG2a",
+   "label": "First Study Group 2a · merged STA",
+   "family": "FG",
+   "source_sha256": "3a66b0e9cd7b156191bfaf0b5a0a4efdaf019e8ee9e9364305bca4c12932fa4c",
+   "scope": "shared",
+   "spacing": "split",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.340583,
+     "h1_characters": 3.860003,
+     "h2_within_characters": 2.384523,
+     "symbols_characters": 33,
+     "h2_glyphs": 2.340583,
+     "h1_glyphs": 3.860003,
+     "h2_within_glyphs": 2.384523,
+     "symbols_glyphs": 33
+    },
+    "word_length": {
+     "type_mean_characters": 4.820248,
+     "type_variance_characters": 1.740885,
+     "type_skewness_characters": 0.163805,
+     "token_mean_characters": 3.96982,
+     "binomial_tvd_characters": 0.032528,
+     "type_mean_glyphs": 4.820248,
+     "type_variance_glyphs": 1.740885,
+     "type_skewness_glyphs": 0.163805,
+     "token_mean_glyphs": 3.96982,
+     "binomial_tvd_glyphs": 0.032528
+    },
+    "zipf": {
+     "tokens": 16236,
+     "types": 3783,
+     "hapax_share": 0.676976,
+     "word_entropy": 9.70509,
+     "groups": 16314,
+     "group_types": 3847,
+     "group_entropy": 9.730101,
+     "zipf_slope": -1.062287,
+     "zipf_r2": 0.975758
+    },
+    "adjacent": {
+     "pairs": 14001,
+     "identical": 154,
+     "expected": 152.997819,
+     "rate": 0.010999,
+     "ratio": 1.00655
+    },
+    "repeats": {
+     "windows_2": 14001,
+     "repeated_share_2": 0.213485,
+     "shuffled_mean_2": 0.167077,
+     "shuffled_max_2": 0.171845,
+     "ratio_2": 1.27776,
+     "windows_3": 11805,
+     "repeated_share_3": 0.013723,
+     "shuffled_mean_3": 0.003194,
+     "shuffled_max_3": 0.005591,
+     "ratio_3": 4.297082
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.576892,
+      "null_mean": 0.244624,
+      "null_max": 0.341171,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.036663,
+      "null_mean": 0.001638,
+      "null_max": 0.004938,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2162,
+     "first": {
+      "observed": 0.146392,
+      "null_mean": 0.003125,
+      "null_max": 0.00608,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.064284,
+      "null_mean": 0.003252,
+      "null_max": 0.006146,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "FG2a",
+   "label": "First Study Group 2a · merged STA",
+   "family": "FG",
+   "source_sha256": "3a66b0e9cd7b156191bfaf0b5a0a4efdaf019e8ee9e9364305bca4c12932fa4c",
+   "scope": "rk_b",
+   "spacing": "joined",
+   "loci": 1884,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.157132,
+     "h1_characters": 3.872948,
+     "h2_within_characters": 2.156204,
+     "symbols_characters": 33,
+     "h2_glyphs": 2.157132,
+     "h1_glyphs": 3.872948,
+     "h2_within_glyphs": 2.156204,
+     "symbols_glyphs": 33
+    },
+    "word_length": {
+     "type_mean_characters": 4.932039,
+     "type_variance_characters": 1.760985,
+     "type_skewness_characters": 0.094779,
+     "token_mean_characters": 4.209059,
+     "binomial_tvd_characters": 0.023151,
+     "type_mean_glyphs": 4.932039,
+     "type_variance_glyphs": 1.760985,
+     "type_skewness_glyphs": 0.094779,
+     "token_mean_glyphs": 4.209059,
+     "binomial_tvd_glyphs": 0.023151
+    },
+    "zipf": {
+     "tokens": 17287,
+     "types": 3605,
+     "hapax_share": 0.653259,
+     "word_entropy": 9.476614,
+     "groups": 17379,
+     "group_types": 3683,
+     "group_entropy": 9.506489,
+     "zipf_slope": -1.086366,
+     "zipf_r2": 0.98011
+    },
+    "adjacent": {
+     "pairs": 15353,
+     "identical": 149,
+     "expected": 154.156693,
+     "rate": 0.009705,
+     "ratio": 0.966549
+    },
+    "repeats": {
+     "windows_2": 15353,
+     "repeated_share_2": 0.252133,
+     "shuffled_mean_2": 0.197049,
+     "shuffled_max_2": 0.201394,
+     "ratio_2": 1.279543,
+     "windows_3": 13470,
+     "repeated_share_3": 0.017669,
+     "shuffled_mean_3": 0.003727,
+     "shuffled_max_3": 0.005568,
+     "ratio_3": 4.741036
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 1851,
+     "first": {
+      "observed": 0.275836,
+      "null_mean": 0.002934,
+      "null_max": 0.005519,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.09419,
+      "null_mean": 0.003292,
+      "null_max": 0.005818,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "FG2a",
+   "label": "First Study Group 2a · merged STA",
+   "family": "FG",
+   "source_sha256": "3a66b0e9cd7b156191bfaf0b5a0a4efdaf019e8ee9e9364305bca4c12932fa4c",
+   "scope": "rk_b",
+   "spacing": "split",
+   "loci": 1884,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.157094,
+     "h1_characters": 3.872931,
+     "h2_within_characters": 2.156201,
+     "symbols_characters": 33,
+     "h2_glyphs": 2.157094,
+     "h1_glyphs": 3.872931,
+     "h2_within_glyphs": 2.156201,
+     "symbols_glyphs": 33
+    },
+    "word_length": {
+     "type_mean_characters": 4.930929,
+     "type_variance_characters": 1.758613,
+     "type_skewness_characters": 0.09395,
+     "token_mean_characters": 4.208815,
+     "binomial_tvd_characters": 0.023053,
+     "type_mean_glyphs": 4.930929,
+     "type_variance_glyphs": 1.758613,
+     "type_skewness_glyphs": 0.09395,
+     "token_mean_glyphs": 4.208815,
+     "binomial_tvd_glyphs": 0.023053
+    },
+    "zipf": {
+     "tokens": 17288,
+     "types": 3605,
+     "hapax_share": 0.652982,
+     "word_entropy": 9.476848,
+     "groups": 17380,
+     "group_types": 3683,
+     "group_entropy": 9.50672,
+     "zipf_slope": -1.086366,
+     "zipf_r2": 0.98011
+    },
+    "adjacent": {
+     "pairs": 15354,
+     "identical": 149,
+     "expected": 154.138511,
+     "rate": 0.009704,
+     "ratio": 0.966663
+    },
+    "repeats": {
+     "windows_2": 15354,
+     "repeated_share_2": 0.252117,
+     "shuffled_mean_2": 0.196574,
+     "shuffled_max_2": 0.205158,
+     "ratio_2": 1.282553,
+     "windows_3": 13471,
+     "repeated_share_3": 0.017668,
+     "shuffled_mean_3": 0.003741,
+     "shuffled_max_3": 0.005122,
+     "ratio_3": 4.722222
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 1851,
+     "first": {
+      "observed": 0.275841,
+      "null_mean": 0.003043,
+      "null_max": 0.00646,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.094194,
+      "null_mean": 0.003267,
+      "null_max": 0.005979,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "CD2a-0",
+   "label": "Currier–D’Imperio 2a · Level 0 · merged STA",
+   "family": "CD",
+   "source_sha256": "5c86a82bc99f5329c498aeb3009ee6ebfbe819ec435948e3b9503ce9101ef79d",
+   "scope": "all",
+   "spacing": "joined",
+   "loci": 2196,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.364894,
+     "h1_characters": 3.883186,
+     "h2_within_characters": 2.4236,
+     "symbols_characters": 38,
+     "h2_glyphs": 2.364894,
+     "h1_glyphs": 3.883186,
+     "h2_within_glyphs": 2.4236,
+     "symbols_glyphs": 38
+    },
+    "word_length": {
+     "type_mean_characters": 4.959767,
+     "type_variance_characters": 2.114019,
+     "type_skewness_characters": 0.419158,
+     "token_mean_characters": 4.010801,
+     "binomial_tvd_characters": 0.042086,
+     "type_mean_glyphs": 4.959767,
+     "type_variance_glyphs": 2.114019,
+     "type_skewness_glyphs": 0.419158,
+     "token_mean_glyphs": 4.010801,
+     "binomial_tvd_glyphs": 0.042086
+    },
+    "zipf": {
+     "tokens": 16110,
+     "types": 3952,
+     "hapax_share": 0.682186,
+     "word_entropy": 9.837591,
+     "groups": 16260,
+     "group_types": 4069,
+     "group_entropy": 9.883776,
+     "zipf_slope": -1.039431,
+     "zipf_r2": 0.976613
+    },
+    "adjacent": {
+     "pairs": 13823,
+     "identical": 169,
+     "expected": 148.674248,
+     "rate": 0.012226,
+     "ratio": 1.136713
+    },
+    "repeats": {
+     "windows_2": 13823,
+     "repeated_share_2": 0.198148,
+     "shuffled_mean_2": 0.150861,
+     "shuffled_max_2": 0.160168,
+     "ratio_2": 1.313449,
+     "windows_3": 11595,
+     "repeated_share_3": 0.010004,
+     "shuffled_mean_3": 0.002523,
+     "shuffled_max_3": 0.003795,
+     "ratio_3": 3.965812
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.589112,
+      "null_mean": 0.257589,
+      "null_max": 0.298256,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.04112,
+      "null_mean": 0.001635,
+      "null_max": 0.005759,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2168,
+     "first": {
+      "observed": 0.137803,
+      "null_mean": 0.003379,
+      "null_max": 0.006036,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.064458,
+      "null_mean": 0.003787,
+      "null_max": 0.006733,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "CD2a-0",
+   "label": "Currier–D’Imperio 2a · Level 0 · merged STA",
+   "family": "CD",
+   "source_sha256": "5c86a82bc99f5329c498aeb3009ee6ebfbe819ec435948e3b9503ce9101ef79d",
+   "scope": "all",
+   "spacing": "split",
+   "loci": 2196,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.364894,
+     "h1_characters": 3.883186,
+     "h2_within_characters": 2.4236,
+     "symbols_characters": 38,
+     "h2_glyphs": 2.364894,
+     "h1_glyphs": 3.883186,
+     "h2_within_glyphs": 2.4236,
+     "symbols_glyphs": 38
+    },
+    "word_length": {
+     "type_mean_characters": 4.959767,
+     "type_variance_characters": 2.114019,
+     "type_skewness_characters": 0.419158,
+     "token_mean_characters": 4.010801,
+     "binomial_tvd_characters": 0.042086,
+     "type_mean_glyphs": 4.959767,
+     "type_variance_glyphs": 2.114019,
+     "type_skewness_glyphs": 0.419158,
+     "token_mean_glyphs": 4.010801,
+     "binomial_tvd_glyphs": 0.042086
+    },
+    "zipf": {
+     "tokens": 16110,
+     "types": 3952,
+     "hapax_share": 0.682186,
+     "word_entropy": 9.837591,
+     "groups": 16260,
+     "group_types": 4069,
+     "group_entropy": 9.883776,
+     "zipf_slope": -1.039431,
+     "zipf_r2": 0.976613
+    },
+    "adjacent": {
+     "pairs": 13823,
+     "identical": 169,
+     "expected": 148.674248,
+     "rate": 0.012226,
+     "ratio": 1.136713
+    },
+    "repeats": {
+     "windows_2": 13823,
+     "repeated_share_2": 0.198148,
+     "shuffled_mean_2": 0.150861,
+     "shuffled_max_2": 0.160168,
+     "ratio_2": 1.313449,
+     "windows_3": 11595,
+     "repeated_share_3": 0.010004,
+     "shuffled_mean_3": 0.002523,
+     "shuffled_max_3": 0.003795,
+     "ratio_3": 3.965812
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.589112,
+      "null_mean": 0.257589,
+      "null_max": 0.298256,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.04112,
+      "null_mean": 0.001635,
+      "null_max": 0.005759,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2168,
+     "first": {
+      "observed": 0.137803,
+      "null_mean": 0.003379,
+      "null_max": 0.006036,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.064458,
+      "null_mean": 0.003787,
+      "null_max": 0.006733,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "CD2a-0",
+   "label": "Currier–D’Imperio 2a · Level 0 · merged STA",
+   "family": "CD",
+   "source_sha256": "5c86a82bc99f5329c498aeb3009ee6ebfbe819ec435948e3b9503ce9101ef79d",
+   "scope": "shared",
+   "spacing": "joined",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.365067,
+     "h1_characters": 3.883234,
+     "h2_within_characters": 2.42372,
+     "symbols_characters": 38,
+     "h2_glyphs": 2.365067,
+     "h1_glyphs": 3.883234,
+     "h2_within_glyphs": 2.42372,
+     "symbols_glyphs": 38
+    },
+    "word_length": {
+     "type_mean_characters": 4.959949,
+     "type_variance_characters": 2.11652,
+     "type_skewness_characters": 0.418815,
+     "token_mean_characters": 4.011716,
+     "binomial_tvd_characters": 0.050691,
+     "type_mean_glyphs": 4.959949,
+     "type_variance_glyphs": 2.11652,
+     "type_skewness_glyphs": 0.418815,
+     "token_mean_glyphs": 4.011716,
+     "binomial_tvd_glyphs": 0.050691
+    },
+    "zipf": {
+     "tokens": 16047,
+     "types": 3945,
+     "hapax_share": 0.682383,
+     "word_entropy": 9.837471,
+     "groups": 16194,
+     "group_types": 4061,
+     "group_entropy": 9.88326,
+     "zipf_slope": -1.038649,
+     "zipf_r2": 0.976773
+    },
+    "adjacent": {
+     "pairs": 13772,
+     "identical": 169,
+     "expected": 148.274248,
+     "rate": 0.012271,
+     "ratio": 1.13978
+    },
+    "repeats": {
+     "windows_2": 13772,
+     "repeated_share_2": 0.197938,
+     "shuffled_mean_2": 0.149848,
+     "shuffled_max_2": 0.155025,
+     "ratio_2": 1.320928,
+     "windows_3": 11553,
+     "repeated_share_3": 0.010041,
+     "shuffled_mean_3": 0.002553,
+     "shuffled_max_3": 0.003895,
+     "ratio_3": 3.932203
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.590068,
+      "null_mean": 0.258364,
+      "null_max": 0.304415,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.041111,
+      "null_mean": 0.001814,
+      "null_max": 0.010176,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2161,
+     "first": {
+      "observed": 0.138124,
+      "null_mean": 0.003382,
+      "null_max": 0.007404,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.06434,
+      "null_mean": 0.003649,
+      "null_max": 0.006678,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "CD2a-0",
+   "label": "Currier–D’Imperio 2a · Level 0 · merged STA",
+   "family": "CD",
+   "source_sha256": "5c86a82bc99f5329c498aeb3009ee6ebfbe819ec435948e3b9503ce9101ef79d",
+   "scope": "shared",
+   "spacing": "split",
+   "loci": 2185,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.365067,
+     "h1_characters": 3.883234,
+     "h2_within_characters": 2.42372,
+     "symbols_characters": 38,
+     "h2_glyphs": 2.365067,
+     "h1_glyphs": 3.883234,
+     "h2_within_glyphs": 2.42372,
+     "symbols_glyphs": 38
+    },
+    "word_length": {
+     "type_mean_characters": 4.959949,
+     "type_variance_characters": 2.11652,
+     "type_skewness_characters": 0.418815,
+     "token_mean_characters": 4.011716,
+     "binomial_tvd_characters": 0.050691,
+     "type_mean_glyphs": 4.959949,
+     "type_variance_glyphs": 2.11652,
+     "type_skewness_glyphs": 0.418815,
+     "token_mean_glyphs": 4.011716,
+     "binomial_tvd_glyphs": 0.050691
+    },
+    "zipf": {
+     "tokens": 16047,
+     "types": 3945,
+     "hapax_share": 0.682383,
+     "word_entropy": 9.837471,
+     "groups": 16194,
+     "group_types": 4061,
+     "group_entropy": 9.88326,
+     "zipf_slope": -1.038649,
+     "zipf_r2": 0.976773
+    },
+    "adjacent": {
+     "pairs": 13772,
+     "identical": 169,
+     "expected": 148.274248,
+     "rate": 0.012271,
+     "ratio": 1.13978
+    },
+    "repeats": {
+     "windows_2": 13772,
+     "repeated_share_2": 0.197938,
+     "shuffled_mean_2": 0.149848,
+     "shuffled_max_2": 0.155025,
+     "ratio_2": 1.320928,
+     "windows_3": 11553,
+     "repeated_share_3": 0.010041,
+     "shuffled_mean_3": 0.002553,
+     "shuffled_max_3": 0.003895,
+     "ratio_3": 3.932203
+    },
+    "currier": {
+     "pages_a": 86,
+     "pages_b": 45,
+     "words": {
+      "observed": 0.590068,
+      "null_mean": 0.258364,
+      "null_max": 0.304415,
+      "exceeds_null": true
+     },
+     "glyphs": {
+      "observed": 0.041111,
+      "null_mean": 0.001814,
+      "null_max": 0.010176,
+      "exceeds_null": true
+     }
+    },
+    "line_edges": {
+     "lines": 2161,
+     "first": {
+      "observed": 0.138124,
+      "null_mean": 0.003382,
+      "null_max": 0.007404,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.06434,
+      "null_mean": 0.003649,
+      "null_max": 0.006678,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "CD2a-0",
+   "label": "Currier–D’Imperio 2a · Level 0 · merged STA",
+   "family": "CD",
+   "source_sha256": "5c86a82bc99f5329c498aeb3009ee6ebfbe819ec435948e3b9503ce9101ef79d",
+   "scope": "rk_b",
+   "spacing": "joined",
+   "loci": 791,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.003926,
+     "h1_characters": 3.847676,
+     "h2_within_characters": 1.968121,
+     "symbols_characters": 33,
+     "h2_glyphs": 2.003926,
+     "h1_glyphs": 3.847676,
+     "h2_within_glyphs": 1.968121,
+     "symbols_glyphs": 33
+    },
+    "word_length": {
+     "type_mean_characters": 5.006599,
+     "type_variance_characters": 2.565643,
+     "type_skewness_characters": 0.496354,
+     "token_mean_characters": 4.35067,
+     "binomial_tvd_characters": 0.046645,
+     "type_mean_glyphs": 5.006599,
+     "type_variance_glyphs": 2.565643,
+     "type_skewness_glyphs": 0.496354,
+     "token_mean_glyphs": 4.35067,
+     "binomial_tvd_glyphs": 0.046645
+    },
+    "zipf": {
+     "tokens": 6422,
+     "types": 1667,
+     "hapax_share": 0.694061,
+     "word_entropy": 8.773176,
+     "groups": 6456,
+     "group_types": 1699,
+     "group_entropy": 8.800585,
+     "zipf_slope": -1.070052,
+     "zipf_r2": 0.966899
+    },
+    "adjacent": {
+     "pairs": 5607,
+     "identical": 73,
+     "expected": 71.28093,
+     "rate": 0.013019,
+     "ratio": 1.024117
+    },
+    "repeats": {
+     "windows_2": 5607,
+     "repeated_share_2": 0.229535,
+     "shuffled_mean_2": 0.164045,
+     "shuffled_max_2": 0.174068,
+     "ratio_2": 1.399217,
+     "windows_3": 4818,
+     "repeated_share_3": 0.015359,
+     "shuffled_mean_3": 0.00303,
+     "shuffled_max_3": 0.004774,
+     "ratio_3": 5.068493
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 770,
+     "first": {
+      "observed": 0.218179,
+      "null_mean": 0.00662,
+      "null_max": 0.01279,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.058909,
+      "null_mean": 0.007636,
+      "null_max": 0.012241,
+      "exceeds_null": true
+     }
+    }
+   }
+  },
+  {
+   "alphabet": "sta-merged",
+   "edition": "CD2a-0",
+   "label": "Currier–D’Imperio 2a · Level 0 · merged STA",
+   "family": "CD",
+   "source_sha256": "5c86a82bc99f5329c498aeb3009ee6ebfbe819ec435948e3b9503ce9101ef79d",
+   "scope": "rk_b",
+   "spacing": "split",
+   "loci": 791,
+   "measures": {
+    "entropy": {
+     "h2_characters": 2.003926,
+     "h1_characters": 3.847676,
+     "h2_within_characters": 1.968121,
+     "symbols_characters": 33,
+     "h2_glyphs": 2.003926,
+     "h1_glyphs": 3.847676,
+     "h2_within_glyphs": 1.968121,
+     "symbols_glyphs": 33
+    },
+    "word_length": {
+     "type_mean_characters": 5.006599,
+     "type_variance_characters": 2.565643,
+     "type_skewness_characters": 0.496354,
+     "token_mean_characters": 4.35067,
+     "binomial_tvd_characters": 0.046645,
+     "type_mean_glyphs": 5.006599,
+     "type_variance_glyphs": 2.565643,
+     "type_skewness_glyphs": 0.496354,
+     "token_mean_glyphs": 4.35067,
+     "binomial_tvd_glyphs": 0.046645
+    },
+    "zipf": {
+     "tokens": 6422,
+     "types": 1667,
+     "hapax_share": 0.694061,
+     "word_entropy": 8.773176,
+     "groups": 6456,
+     "group_types": 1699,
+     "group_entropy": 8.800585,
+     "zipf_slope": -1.070052,
+     "zipf_r2": 0.966899
+    },
+    "adjacent": {
+     "pairs": 5607,
+     "identical": 73,
+     "expected": 71.28093,
+     "rate": 0.013019,
+     "ratio": 1.024117
+    },
+    "repeats": {
+     "windows_2": 5607,
+     "repeated_share_2": 0.229535,
+     "shuffled_mean_2": 0.164045,
+     "shuffled_max_2": 0.174068,
+     "ratio_2": 1.399217,
+     "windows_3": 4818,
+     "repeated_share_3": 0.015359,
+     "shuffled_mean_3": 0.00303,
+     "shuffled_max_3": 0.004774,
+     "ratio_3": 5.068493
+    },
+    "currier": null,
+    "line_edges": {
+     "lines": 770,
+     "first": {
+      "observed": 0.218179,
+      "null_mean": 0.00662,
+      "null_max": 0.01279,
+      "exceeds_null": true
+     },
+     "last": {
+      "observed": 0.058909,
+      "null_mean": 0.007636,
+      "null_max": 0.012241,
+      "exceeds_null": true
+     }
+    }
+   }
   }
  ],
  "summary": [
@@ -14629,6 +18430,12 @@
    "transcribers": {
     "min": 2.340548,
     "max": 2.534799,
+    "min_edition": "FG2a",
+    "max_edition": "GC2a-0"
+   },
+   "transcribers_merged": {
+    "min": 2.340548,
+    "max": 2.405331,
     "min_edition": "FG2a",
     "max_edition": "GC2a-0"
    },
@@ -14663,9 +18470,9 @@
     },
     {
      "family": "GC",
-     "min": 2.522208,
+     "min": 2.405331,
      "max": 2.534799,
-     "min_cell": "v101/GC2a",
+     "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-0"
     },
     {
@@ -14691,13 +18498,13 @@
     }
    ],
    "spacing": {
-    "max_change": 0.021688,
-    "cell": "sta/ZL3b"
+    "max_change": 0.0217,
+    "cell": "sta-merged/ZL3b"
    },
    "check": {
     "rule": "below",
-    "holds": 162,
-    "total": 162
+    "holds": 204,
+    "total": 204
    }
   },
   {
@@ -14706,6 +18513,12 @@
    "transcribers": {
     "min": 2.340548,
     "max": 2.534799,
+    "min_edition": "FG2a",
+    "max_edition": "GC2a-0"
+   },
+   "transcribers_merged": {
+    "min": 2.340548,
+    "max": 2.405331,
     "min_edition": "FG2a",
     "max_edition": "GC2a-0"
    },
@@ -14740,9 +18553,9 @@
     },
     {
      "family": "GC",
-     "min": 2.522208,
+     "min": 2.405331,
      "max": 2.534799,
-     "min_cell": "v101/GC2a",
+     "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-0"
     },
     {
@@ -14773,8 +18586,8 @@
    },
    "check": {
     "rule": "below",
-    "holds": 162,
-    "total": 162
+    "holds": 204,
+    "total": 204
    }
   },
   {
@@ -14784,6 +18597,12 @@
     "min": 4.811221,
     "max": 5.131591,
     "min_edition": "GC2a-0",
+    "max_edition": "ZL3b"
+   },
+   "transcribers_merged": {
+    "min": 4.82056,
+    "max": 5.134713,
+    "min_edition": "FG2a",
     "max_edition": "ZL3b"
    },
    "alphabets": [
@@ -14818,9 +18637,9 @@
     {
      "family": "GC",
      "min": 4.811221,
-     "max": 4.876621,
+     "max": 4.883842,
      "min_cell": "sta/GC2a-0",
-     "max_cell": "v101/GC2a"
+     "max_cell": "sta-merged/GC2a-0"
     },
     {
      "family": "FG",
@@ -14859,6 +18678,12 @@
     "min_edition": "VT0e",
     "max_edition": "ZL3b"
    },
+   "transcribers_merged": {
+    "min": 0.113363,
+    "max": 0.493005,
+    "min_edition": "VT0e",
+    "max_edition": "ZL3b"
+   },
    "alphabets": [
     {
      "family": "ZL",
@@ -14870,9 +18695,9 @@
     {
      "family": "RF",
      "min": 0.1632,
-     "max": 0.240268,
+     "max": 0.252138,
      "min_cell": "eva/RF1b-e",
-     "max_cell": "sta/RF1b"
+     "max_cell": "sta-merged/RF1b"
     },
     {
      "family": "IT",
@@ -14932,6 +18757,12 @@
     "min_edition": "GC2a-0",
     "max_edition": "ZL3b"
    },
+   "transcribers_merged": {
+    "min": 4.82056,
+    "max": 5.134713,
+    "min_edition": "FG2a",
+    "max_edition": "ZL3b"
+   },
    "alphabets": [
     {
      "family": "ZL",
@@ -14964,9 +18795,9 @@
     {
      "family": "GC",
      "min": 4.811221,
-     "max": 4.876621,
+     "max": 4.883842,
      "min_cell": "sta/GC2a-0",
-     "max_cell": "v101/GC2a"
+     "max_cell": "sta-merged/GC2a-0"
     },
     {
      "family": "FG",
@@ -15005,6 +18836,12 @@
     "min_edition": "VT0e",
     "max_edition": "ZL3b"
    },
+   "transcribers_merged": {
+    "min": 0.113363,
+    "max": 0.493005,
+    "min_edition": "VT0e",
+    "max_edition": "ZL3b"
+   },
    "alphabets": [
     {
      "family": "ZL",
@@ -15016,9 +18853,9 @@
     {
      "family": "RF",
      "min": 0.189874,
-     "max": 0.240268,
+     "max": 0.252138,
      "min_cell": "eva/RF1b-e",
-     "max_cell": "sta/RF1b"
+     "max_cell": "sta-merged/RF1b"
     },
     {
      "family": "IT",
@@ -15078,6 +18915,12 @@
     "min_edition": "FG2a",
     "max_edition": "GC2a-0"
    },
+   "transcribers_merged": {
+    "min": 9.705631,
+    "max": 10.048829,
+    "min_edition": "FG2a",
+    "max_edition": "ZL3b"
+   },
    "alphabets": [
     {
      "family": "ZL",
@@ -15109,9 +18952,9 @@
     },
     {
      "family": "GC",
-     "min": 10.317138,
+     "min": 9.899334,
      "max": 10.31726,
-     "min_cell": "v101/GC2a",
+     "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-0"
     },
     {
@@ -15151,6 +18994,12 @@
     "min_edition": "IT2a",
     "max_edition": "GC2a-0"
    },
+   "transcribers_merged": {
+    "min": 0.676539,
+    "max": 0.710805,
+    "min_edition": "IT2a",
+    "max_edition": "ZL3b"
+   },
    "alphabets": [
     {
      "family": "ZL",
@@ -15182,9 +19031,9 @@
     },
     {
      "family": "GC",
-     "min": 0.72731,
+     "min": 0.703336,
      "max": 0.727567,
-     "min_cell": "v101/GC2a",
+     "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-0"
     },
     {
@@ -15224,6 +19073,12 @@
     "min_edition": "VT0e",
     "max_edition": "GC2a-0"
    },
+   "transcribers_merged": {
+    "min": -1.064205,
+    "max": -1.025189,
+    "min_edition": "VT0e",
+    "max_edition": "ZL3b"
+   },
    "alphabets": [
     {
      "family": "ZL",
@@ -15255,9 +19110,9 @@
     },
     {
      "family": "GC",
-     "min": -1.008082,
+     "min": -1.050178,
      "max": -1.008082,
-     "min_cell": "v101/GC2a",
+     "min_cell": "sta-merged/GC2a-0",
      "max_cell": "v101/GC2a"
     },
     {
@@ -15297,19 +19152,25 @@
     "min_edition": "FG2a",
     "max_edition": "CD2a-0"
    },
+   "transcribers_merged": {
+    "min": 1.00655,
+    "max": 1.13978,
+    "min_edition": "FG2a",
+    "max_edition": "CD2a-0"
+   },
    "alphabets": [
     {
      "family": "ZL",
      "min": 1.043839,
-     "max": 1.051193,
+     "max": 1.055562,
      "min_cell": "cuva/ZL3b-Cuva",
-     "max_cell": "eva/ZL3b"
+     "max_cell": "sta-merged/ZL3b"
     },
     {
      "family": "RF",
-     "min": 1.042401,
+     "min": 1.040603,
      "max": 1.061091,
-     "min_cell": "eva/RF1b-er",
+     "min_cell": "sta-merged/RF1b",
      "max_cell": "eva/RF1b-e"
     },
     {
@@ -15328,9 +19189,9 @@
     },
     {
      "family": "GC",
-     "min": 1.064963,
+     "min": 1.021233,
      "max": 1.064963,
-     "min_cell": "v101/GC2a",
+     "min_cell": "sta-merged/GC2a-0",
      "max_cell": "v101/GC2a"
     },
     {
@@ -15361,8 +19222,8 @@
    },
    "check": {
     "rule": "above_one",
-    "holds": 130,
-    "total": 162
+    "holds": 164,
+    "total": 204
    }
   },
   {
@@ -15372,6 +19233,12 @@
     "min": 0.151455,
     "max": 0.217791,
     "min_edition": "GC2a-0",
+    "max_edition": "IT2a"
+   },
+   "transcribers_merged": {
+    "min": 0.174754,
+    "max": 0.217791,
+    "min_edition": "ZL3b",
     "max_edition": "IT2a"
    },
    "alphabets": [
@@ -15406,9 +19273,9 @@
     {
      "family": "GC",
      "min": 0.151455,
-     "max": 0.151596,
+     "max": 0.206075,
      "min_cell": "sta/GC2a-0",
-     "max_cell": "v101/GC2a"
+     "max_cell": "sta-merged/GC2a-0"
     },
     {
      "family": "FG",
@@ -15447,6 +19314,12 @@
     "min_edition": "FG2a",
     "max_edition": "RF1b"
    },
+   "transcribers_merged": {
+    "min": 1.270624,
+    "max": 1.343394,
+    "min_edition": "FG2a",
+    "max_edition": "RF1b"
+   },
    "alphabets": [
     {
      "family": "ZL",
@@ -15478,9 +19351,9 @@
     },
     {
      "family": "GC",
-     "min": 1.404162,
+     "min": 1.342208,
      "max": 1.40858,
-     "min_cell": "sta/GC2a-0",
+     "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-1"
     },
     {
@@ -15520,6 +19393,12 @@
     "min_edition": "VT0e",
     "max_edition": "ZL3b"
    },
+   "transcribers_merged": {
+    "min": 3.71134,
+    "max": 4.582441,
+    "min_edition": "FG2a",
+    "max_edition": "ZL3b"
+   },
    "alphabets": [
     {
      "family": "ZL",
@@ -15545,29 +19424,29 @@
     {
      "family": "VT",
      "min": 3.836317,
-     "max": 3.836317,
+     "max": 3.846154,
      "min_cell": "eva/VT0e",
-     "max_cell": "eva/VT0e"
+     "max_cell": "sta-merged/VT0e"
     },
     {
      "family": "GC",
      "min": 3.772455,
-     "max": 4.117647,
+     "max": 4.375,
      "min_cell": "sta/GC2a-1",
-     "max_cell": "v101/GC2a"
+     "max_cell": "sta-merged/GC2a-0"
     },
     {
      "family": "FG",
-     "min": 3.884892,
+     "min": 3.71134,
      "max": 4.229765,
-     "min_cell": "eva/LSI0d-F",
+     "min_cell": "sta-merged/FG2a",
      "max_cell": "slot/Slot1.5-F"
     },
     {
      "family": "CD",
-     "min": 3.959044,
+     "min": 3.932203,
      "max": 4.165171,
-     "min_cell": "sta/CD2a-1",
+     "min_cell": "sta-merged/CD2a-0",
      "max_cell": "sta/CD2a-0"
     },
     {
@@ -15592,6 +19471,12 @@
     "max": 0.621162,
     "min_edition": "VT0e",
     "max_edition": "GC2a-0"
+   },
+   "transcribers_merged": {
+    "min": 0.576556,
+    "max": 0.615712,
+    "min_edition": "VT0e",
+    "max_edition": "ZL3b"
    },
    "alphabets": [
     {
@@ -15624,9 +19509,9 @@
     },
     {
      "family": "GC",
-     "min": 0.621162,
+     "min": 0.598798,
      "max": 0.621162,
-     "min_cell": "v101/GC2a",
+     "min_cell": "sta-merged/GC2a-0",
      "max_cell": "v101/GC2a"
     },
     {
@@ -15657,8 +19542,8 @@
    },
    "check": {
     "rule": "exceeds_null",
-    "holds": 108,
-    "total": 108
+    "holds": 136,
+    "total": 136
    }
   },
   {
@@ -15667,6 +19552,12 @@
    "transcribers": {
     "min": 0.036663,
     "max": 0.052435,
+    "min_edition": "FG2a",
+    "max_edition": "GC2a-0"
+   },
+   "transcribers_merged": {
+    "min": 0.036663,
+    "max": 0.043277,
     "min_edition": "FG2a",
     "max_edition": "GC2a-0"
    },
@@ -15701,9 +19592,9 @@
     },
     {
      "family": "GC",
-     "min": 0.052145,
+     "min": 0.043277,
      "max": 0.052435,
-     "min_cell": "v101/GC2a",
+     "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-0"
     },
     {
@@ -15734,8 +19625,8 @@
    },
    "check": {
     "rule": "exceeds_null",
-    "holds": 108,
-    "total": 108
+    "holds": 136,
+    "total": 136
    }
   },
   {
@@ -15744,6 +19635,12 @@
    "transcribers": {
     "min": 0.138124,
     "max": 0.169427,
+    "min_edition": "CD2a-0",
+    "max_edition": "GC2a-0"
+   },
+   "transcribers_merged": {
+    "min": 0.138124,
+    "max": 0.16555,
     "min_edition": "CD2a-0",
     "max_edition": "GC2a-0"
    },
@@ -15778,9 +19675,9 @@
     },
     {
      "family": "GC",
-     "min": 0.169427,
+     "min": 0.16555,
      "max": 0.169628,
-     "min_cell": "sta/GC2a-0",
+     "min_cell": "sta-merged/GC2a-0",
      "max_cell": "v101/GC2a"
     },
     {
@@ -15811,8 +19708,8 @@
    },
    "check": {
     "rule": "exceeds_null",
-    "holds": 162,
-    "total": 162
+    "holds": 204,
+    "total": 204
    }
   },
   {
@@ -15821,6 +19718,12 @@
    "transcribers": {
     "min": 0.064274,
     "max": 0.071486,
+    "min_edition": "FG2a",
+    "max_edition": "GC2a-0"
+   },
+   "transcribers_merged": {
+    "min": 0.064274,
+    "max": 0.070031,
     "min_edition": "FG2a",
     "max_edition": "GC2a-0"
    },
@@ -15855,9 +19758,9 @@
     },
     {
      "family": "GC",
-     "min": 0.07123,
+     "min": 0.070031,
      "max": 0.071486,
-     "min_cell": "v101/GC2a",
+     "min_cell": "sta-merged/GC2a-0",
      "max_cell": "sta/GC2a-0"
     },
     {
@@ -15888,8 +19791,8 @@
    },
    "check": {
     "rule": "exceeds_null",
-    "holds": 162,
-    "total": 162
+    "holds": 204,
+    "total": 204
    }
   }
  ]

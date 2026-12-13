@@ -112,6 +112,22 @@ class FixtureTests(unittest.TestCase):
                 compute(directory, min_words=1, shuffles=1, permutations=1)
             self.assertEqual(len(first["summary"]), len(robustness.HEADLINES))
 
+    def test_merged_alphabet_cells_come_from_the_confusion_report(self):
+        with tempfile.TemporaryDirectory() as name:
+            directory = Path(name)
+            _fixture(directory)
+            (directory / "confusion.json").write_text(json.dumps({"merged": {"map": {"B2": "A1"}}}), encoding="utf-8")
+            report = compute(directory, min_words=1, shuffles=2, permutations=3, strict_families=False, workers=2)
+            self.assertEqual(len(report["cells"]), (3 + 7 + 7) * 3 * 2)
+            self.assertEqual(report["method"]["merged_sta"], {"B2": "A1"})
+            cells = {(c["alphabet"], c["edition"], c["scope"], c["spacing"]): c for c in report["cells"]}
+            plain = cells["sta", "ZL3b", "all", "joined"]["measures"]["entropy"]["symbols_glyphs"]
+            merged = cells[robustness.MERGED, "ZL3b", "all", "joined"]
+            self.assertEqual(merged["measures"]["entropy"]["symbols_glyphs"], plain - 1)
+            self.assertEqual(merged["family"], "ZL")
+            self.assertTrue(merged["label"].endswith("merged STA"))
+            self.assertIsNotNone(report["summary"][0]["transcribers_merged"])
+
 
 class CommittedReportTests(unittest.TestCase):
     @classmethod
@@ -121,8 +137,9 @@ class CommittedReportTests(unittest.TestCase):
                      for c in cls.report["cells"]}
 
     def test_shape(self):
-        self.assertEqual(len(self.report["cells"]), 162)
-        self.assertEqual(len({(a, e) for a, e, _, _ in self.cells}), 27)
+        self.assertEqual(len(self.report["cells"]), 204)
+        self.assertEqual(len({(a, e) for a, e, _, _ in self.cells}), 34)
+        self.assertEqual(sum(1 for a, _, _, _ in self.cells if a == robustness.MERGED), 42)
         self.assertEqual(self.report["scopes"]["shared"]["loci"], 2185)
         self.assertEqual(self.report["scopes"]["rk_b"]["folios"], 43)
 

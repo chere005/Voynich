@@ -12,6 +12,7 @@ import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing
+from dataclasses import replace
 from pathlib import Path
 from typing import NamedTuple
 
@@ -25,15 +26,19 @@ PERMUTATIONS = 200
 H2_THRESHOLD = 2.77
 VERSION = 1
 BOUNDARY = "\x00"
+MERGED = "sta-merged"
 
 FAMILIES = {
-    "ZL": ("Zandbergen–Landini 3b", [("eva", "ZL3b"), ("sta", "ZL3b"), ("cuva", "ZL3b-Cuva"), ("aaa", "ZL3b-AAA")]),
-    "RF": ("Reference 1b", [("eva", "RF1b-e"), ("eva", "RF1b-er"), ("sta", "RF1b")]),
-    "IT": ("Takahashi 2a", [("eva", "IT2a"), ("sta", "IT2a"), ("eva", "LSI0d-H"), ("slot", "Slot1.5-H")]),
-    "VT": ("Voynichese.com 0e, derived from Takahashi", [("eva", "VT0e"), ("sta", "VT0e")]),
-    "GC": ("Glen Claston 2a", [("v101", "GC2a"), ("sta", "GC2a-0"), ("sta", "GC2a-1")]),
-    "FG": ("First Study Group 2a", [("fsg", "FG2a"), ("sta", "FG2a"), ("eva", "LSI0d-F"), ("slot", "Slot1.5-F")]),
-    "CD": ("Currier–D’Imperio 2a", [("currier", "CD2a"), ("sta", "CD2a-0"), ("sta", "CD2a-1")]),
+    "ZL": ("Zandbergen–Landini 3b", [("eva", "ZL3b"), ("sta", "ZL3b"), ("cuva", "ZL3b-Cuva"), ("aaa", "ZL3b-AAA"),
+                                     (MERGED, "ZL3b")]),
+    "RF": ("Reference 1b", [("eva", "RF1b-e"), ("eva", "RF1b-er"), ("sta", "RF1b"), (MERGED, "RF1b")]),
+    "IT": ("Takahashi 2a", [("eva", "IT2a"), ("sta", "IT2a"), ("eva", "LSI0d-H"), ("slot", "Slot1.5-H"),
+                            (MERGED, "IT2a")]),
+    "VT": ("Voynichese.com 0e, derived from Takahashi", [("eva", "VT0e"), ("sta", "VT0e"), (MERGED, "VT0e")]),
+    "GC": ("Glen Claston 2a", [("v101", "GC2a"), ("sta", "GC2a-0"), ("sta", "GC2a-1"), (MERGED, "GC2a-0")]),
+    "FG": ("First Study Group 2a", [("fsg", "FG2a"), ("sta", "FG2a"), ("eva", "LSI0d-F"), ("slot", "Slot1.5-F"),
+                                    (MERGED, "FG2a")]),
+    "CD": ("Currier–D’Imperio 2a", [("currier", "CD2a"), ("sta", "CD2a-0"), ("sta", "CD2a-1"), (MERGED, "CD2a-0")]),
     "LC": ("Currier, Landini–Stolfi interlinear", [("eva", "LSI0d-C"), ("slot", "Slot1.5-C")]),
     "SC": ("Slot concordance, consensus", [("slot", "Slot1.5-c")]),
     "SM": ("Slot majority, consensus", [("slot", "Slot1.5-m")]),
@@ -332,11 +337,18 @@ def line_edges(lines, permutations, seed):
     return result
 
 
-def _prepare(rows, alphabet, header, legacy, split):
+def _merge(token, merge):
+    glyphs = tuple(merge.get(glyph, glyph) for glyph in token.glyphs)
+    return replace(token, text="".join(glyphs), glyphs=glyphs, characters=glyphs)
+
+
+def _prepare(rows, alphabet, header, legacy, split, merge=None):
     lines = []
     for folio, locus, raw, metadata in rows:
         key, _, tail = locus.partition(",")
         tokens = tokenize(raw, alphabet, header, legacy=legacy, split_uncertain=split)
+        if merge:
+            tokens = [_merge(token, merge) for token in tokens]
         runs, run = [], []
         for token in tokens:
             if token.readable:
@@ -373,20 +385,23 @@ def _round(value):
 
 def _cell(job):
     """All scope and spacing records of one edition."""
-    path, alphabet, edition, shared, folios, shuffles, permutations, family = job
+    path, alphabet, edition, shared, folios, shuffles, permutations, family, merge = job
     with closing(sqlite3.connect(f"file:{path}?mode=ro", uri=True)) as db:
         info = db.execute("SELECT label, source_sha256, header, profile FROM editions WHERE id = ?",
                           (edition,)).fetchone()
         rows = db.execute("SELECT folio, locus, raw, metadata FROM loci WHERE edition = ? ORDER BY id",
                           (edition,)).fetchall()
     label, sha, header, profile = info
+    if merge:
+        label += " · merged STA"
     scopes = {"all": rows}
     if shared is not None:
         scopes["shared"] = [row for row in rows if row[1].partition(",")[0] in shared]
     if folios is not None:
         scopes["rk_b"] = [row for row in rows if row[0] in folios]
-    joined = _prepare(rows, alphabet, header, bool(profile), False)
-    split = _prepare(rows, alphabet, header, bool(profile), True)
+    reader = "sta" if merge else alphabet
+    joined = _prepare(rows, reader, header, bool(profile), False, merge)
+    split = _prepare(rows, reader, header, bool(profile), True, merge)
     prepared = {"joined": joined, "split": split if split != joined else joined}
     records = []
     for scope, subset in scopes.items():
@@ -432,6 +447,14 @@ def _scope_sets(data_dir):
     return shared, folios
 
 
+def _merged_alphabet(data_dir):
+    """Glyph merges from the confusion report, or None when the report is absent."""
+    path = data_dir / "confusion.json"
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))["merged"]["map"]
+
+
 def _dig(measures, dotted):
     value = measures
     for part in dotted.split("."):
@@ -458,12 +481,15 @@ def summarise(cells):
             return _dig(cell["measures"], key) if cell else None
 
         reference = value("eva", "ZL3b", "all", "joined")
-        found = [(value("sta", e, "shared", "joined"), e) for e in REFERENCE_EDITIONS]
-        found = [item for item in found if item[0] is not None]
-        transcribers = None
-        if found:
+        def spread(alphabet):
+            found = [(value(alphabet, e, "shared", "joined"), e) for e in REFERENCE_EDITIONS]
+            found = [item for item in found if item[0] is not None]
+            if not found:
+                return None
             low, high = _extremes(found)
-            transcribers = {"min": low[0], "max": high[0], "min_edition": low[1], "max_edition": high[1]}
+            return {"min": low[0], "max": high[0], "min_edition": low[1], "max_edition": high[1]}
+
+        transcribers, merged = spread("sta"), spread(MERGED)
         alphabets = []
         for family, (_, members) in FAMILIES.items():
             present = [m for m in members if m in editions]
@@ -497,8 +523,8 @@ def summarise(cells):
                 else:
                     holds += bool(_dig(cell["measures"], key.rsplit(".", 1)[0] + ".exceeds_null"))
             check = {"rule": rule, "holds": holds, "total": total}
-        summary.append({"key": key, "reference": reference, "transcribers": transcribers, "alphabets": alphabets,
-                        "spacing": spacing, "check": check})
+        summary.append({"key": key, "reference": reference, "transcribers": transcribers,
+                        "transcribers_merged": merged, "alphabets": alphabets, "spacing": spacing, "check": check})
     return summary
 
 
@@ -520,7 +546,12 @@ def compute(data_dir, *, min_words=MIN_WORDS, shuffles=SHUFFLES, permutations=PE
                 if strict_families:
                     raise ValueError(f"No family defined for cell {alphabet}/{edition}")
                 family = ""
-            jobs.append((str(path), alphabet, edition, shared, folios, shuffles, permutations, family))
+            jobs.append((str(path), alphabet, edition, shared, folios, shuffles, permutations, family, None))
+    merge = _merged_alphabet(data_dir)
+    if merge is not None and (data_dir / "sta.sqlite3").exists():
+        for edition in REFERENCE_EDITIONS:
+            jobs.append((str(data_dir / "sta.sqlite3"), MERGED, edition, shared, folios, shuffles, permutations,
+                         CELL_FAMILY[MERGED, edition], merge))
     if workers > 1 and len(jobs) > 1:
         with ProcessPoolExecutor(max_workers=workers) as pool:
             results = list(pool.map(_cell, jobs))
@@ -532,9 +563,11 @@ def compute(data_dir, *, min_words=MIN_WORDS, shuffles=SHUFFLES, permutations=PE
         scopes["shared"] = {"label": SCOPES["shared"], "loci": len(shared)}
     if folios is not None:
         scopes["rk_b"] = {"label": SCOPES["rk_b"], "folios": len(folios)}
-    return {"version": VERSION,
-            "method": {"min_words": min_words, "shuffles": shuffles, "permutations": permutations,
-                       "reference_editions": list(REFERENCE_EDITIONS), "h2_threshold": H2_THRESHOLD},
+    method = {"min_words": min_words, "shuffles": shuffles, "permutations": permutations,
+              "reference_editions": list(REFERENCE_EDITIONS), "h2_threshold": H2_THRESHOLD}
+    if merge is not None:
+        method["merged_sta"] = merge
+    return {"version": VERSION, "method": method,
             "scopes": scopes, "families": {key: name for key, (name, _) in FAMILIES.items()},
             "cells": cells, "summary": _round(summarise(cells))}
 
