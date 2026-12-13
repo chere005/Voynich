@@ -40,6 +40,7 @@ class WorkspaceTest(unittest.TestCase):
             ("/", "Corpus explorer"),
             ("/facsimiles", "Manuscript facsimiles"), ("/guide", "Guide"),
             ("/graph", "Text graphs"), ("/convert", "Convert notation"), ("/robustness", "Robustness checks"),
+            ("/confusion", "Glyph agreement"),
         ]:
             with self.subTest(route=route):
                 status, headers, body = self.request(route)
@@ -56,7 +57,8 @@ class WorkspaceTest(unittest.TestCase):
                              ("/facsimiles", ["lab.js", "lab.css", "facsimile-text.js", "facsimile-text.css"]),
                              ("/graph", ["graph.js", "graph.css", "lab.js", "corpus-graph.js",
                                          "corpus-layout.js", "corpus-wire.js"]),
-                             ("/robustness", ["robustness.js", "robustness.css"])]:
+                             ("/robustness", ["robustness.js", "robustness.css"]),
+                             ("/confusion", ["confusion.js", "confusion.css"])]:
             page = self.request(route)[2].decode()
             self.assertNotRegex(page, r'(?:href|src)="/assets/[^"?]+"')
             for name in names:
@@ -71,6 +73,14 @@ class WorkspaceTest(unittest.TestCase):
         report = b'{"cells": [], "summary": []}\n'
         (self.data_dir / "robustness.json").write_bytes(report)
         status, headers, body = self.request("/api/robustness")
+        self.assertEqual((status, body), (200, report))
+        self.assertEqual(headers["Content-Type"], "application/json; charset=utf-8")
+
+    def test_confusion_report_is_served_from_the_data_directory(self):
+        self.assertEqual(self.request("/api/confusion")[0], 404)
+        report = b'{"pairs": [], "distinctions": []}\n'
+        (self.data_dir / "confusion.json").write_bytes(report)
+        status, headers, body = self.request("/api/confusion")
         self.assertEqual((status, body), (200, report))
         self.assertEqual(headers["Content-Type"], "application/json; charset=utf-8")
 

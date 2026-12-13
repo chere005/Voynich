@@ -27,7 +27,7 @@
     ['line_edges.first.observed', 'Line-start divergence', 3, 'Divergence between the first glyph of line-initial words and of all other words.', chance('line_edges.first.observed')],
     ['line_edges.last.observed', 'Line-end divergence', 3, 'Divergence between the last glyph of line-final words and of all other words.', chance('line_edges.last.observed')],
   ].map(([key, label, digits, meaning, companions]) => ({ key, label, digits, meaning, companions }));
-  const alphabets = { eva: 'EVA', currier: 'Currier', fsg: 'FSG', v101: 'v101', sta: 'STA', slot: 'Slot', cuva: 'Cuva', aaa: 'AAA' };
+  const alphabets = { eva: 'EVA', currier: 'Currier', fsg: 'FSG', v101: 'v101', sta: 'STA', slot: 'Slot', cuva: 'Cuva', aaa: 'AAA', 'sta-merged': 'STA merged' };
   const rules = { below: 'below 2.77 bits', above_one: 'above 1', exceeds_null: 'beyond chance' };
   let report;
 
@@ -77,8 +77,13 @@
       });
       const widest = (entry.alphabets || []).filter((item) => known(item.min))
         .reduce((best, item) => (!best || item.max - item.min > best.max - best.min ? item : best), undefined);
-      const transcribers = node('td', entry.transcribers ? range(entry.transcribers.min, entry.transcribers.max, statistic.digits) : '—');
-      if (entry.transcribers) transcribers.title = `Lowest ${entry.transcribers.min_edition}, highest ${entry.transcribers.max_edition}`;
+      const spread = (found) => {
+        const item = node('td', found ? range(found.min, found.max, statistic.digits) : '—');
+        if (found) item.title = `Lowest ${found.min_edition}, highest ${found.max_edition}`;
+        return item;
+      };
+      const transcribers = spread(entry.transcribers);
+      const merged = spread(entry.transcribers_merged);
       const alphabet = node('td', widest ? range(widest.min, widest.max, statistic.digits) : '—');
       if (widest) {
         alphabet.append(node('small', report.families[widest.family]));
@@ -91,9 +96,9 @@
         check.append(node('small', rules[entry.check.rule]));
         check.classList.toggle('robustness-partial', entry.check.holds !== entry.check.total);
       }
-      return [choose, shown(entry.reference, statistic.digits), transcribers, alphabet, spacing, check];
+      return [choose, shown(entry.reference, statistic.digits), transcribers, merged, alphabet, spacing, check];
     });
-    table($('#robustness-claim-table'), ['Statistic', 'ZL3b, EVA', 'Transcribers', 'Alphabets', 'Spaces', 'Check'], rows, [1, 2, 3, 4, 5]);
+    table($('#robustness-claim-table'), ['Statistic', 'ZL3b, EVA', 'Transcribers', 'Merged STA', 'Alphabets', 'Spaces', 'Check'], rows, [1, 2, 3, 4, 5, 6]);
     const editions = new Set(report.cells.map((cell) => cell.alphabet + '/' + cell.edition)).size;
     const parts = [`${editions} editions in ${new Set(report.cells.map((cell) => cell.alphabet)).size} alphabets`];
     if (report.scopes.shared) parts.push(`${number.format(report.scopes.shared.loci)} lines read by all seven transcriptions`);

@@ -97,7 +97,15 @@ class HostedTest(unittest.TestCase):
         status, headers, body = self.request('/voynich/api/robustness')
         self.assertEqual(status, 200)
         self.assertEqual(headers['Content-Type'], 'application/json; charset=utf-8')
-        self.assertEqual(len(json.loads(body)['cells']), 162)
+        self.assertEqual(len(json.loads(body)['cells']), 204)
+
+    def test_confusion_report_is_served_under_the_mount(self):
+        status, headers, body = self.request('/voynich/api/confusion')
+        self.assertEqual(status, 200)
+        self.assertEqual(headers['Content-Type'], 'application/json; charset=utf-8')
+        report = json.loads(body)
+        self.assertEqual(len(report['pairs']), 21)
+        self.assertEqual(report['merged']['threshold'], 0.2)
 
     def test_public_font_is_the_licensed_face(self):
         status, headers, body = self.request('/voynich/assets/eva.ttf')

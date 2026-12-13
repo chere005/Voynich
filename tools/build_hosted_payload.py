@@ -14,6 +14,7 @@ _HOSTED_FILES = (
     'EXTERNALRESEARCH/corpora/ivtff/ZL3b-n.txt',
     'EXTERNALRESEARCH/datasets/simone-explorer-v1.zip',
     'EXTERNALRESEARCH/specifications/bitfiles.zip',
+    'data/confusion.json',
     'data/robustness.json',
     'facsimile/pages.json',
     'facsimile/notepad-images.json',

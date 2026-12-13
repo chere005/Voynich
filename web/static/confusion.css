@@ -1,0 +1,53 @@
+.confusion-workspace.subpage { padding-top: clamp(1.3rem, 3vw, 2rem); }
+.confusion-workspace .page-head { margin-bottom: 1.2rem; }
+.confusion-workspace .page-head h1 { font-size: clamp(2.65rem, 5.4vw, 4.3rem); margin-bottom: .55rem; }
+.confusion-workspace .page-head p:last-child { max-width: 78ch; }
+#confusion-status:empty { display: none; }
+.confusion-panel { padding: clamp(1rem, 2.2vw, 1.6rem); margin-top: 1rem; }
+.confusion-panel h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); }
+.confusion-panel .section-head { align-items: start; margin-bottom: .8rem; }
+.confusion-panel .section-head p { margin: .32rem 0 0; max-width: 78ch; }
+.confusion-panel .table-scroll { border: 1px solid var(--edge); border-radius: 9px; }
+.confusion-panel .table-note { padding: .7rem 0 0; max-width: 92ch; }
+.confusion-table { min-width: 680px; font-size: .9rem; }
+.confusion-groups { min-width: 520px; }
+.confusion-table th, .confusion-table td,
+.confusion-table th:first-child, .confusion-table td:first-child,
+.confusion-table th:last-child, .confusion-table td:last-child { width: auto; padding: .5rem .7rem; vertical-align: top; }
+.confusion-table tr:first-child th { border-top: 0; }
+.confusion-table td:first-child { color: var(--ink); }
+.confusion-table th { white-space: nowrap; }
+.confusion-table .confusion-number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.confusion-table small { display: block; color: var(--muted); font-size: .76rem; }
+.confusion-edition { white-space: nowrap; }
+.confusion-table .confusion-note { min-inline-size: 15rem; font-size: .84rem; }
+.confusion-table .confusion-low { color: var(--bad); font-weight: 670; }
+.confusion-table tr.confusion-current td { background: var(--accent-soft); }
+.confusion-glyph { display: inline-flex; align-items: baseline; gap: .4rem; margin-inline-end: .7rem; white-space: nowrap; }
+.confusion-table .confusion-pair { min-inline-size: 13rem; }
+.confusion-glyph small { display: inline; }
+.confusion-glyph > * { flex: none; }
+.confusion-glyph .eva-glyph { font-size: 1.25em; }
+.confusion-glyph .eva-glyph > svg { max-width: none; }
+.confusion-versus { color: var(--muted); margin-inline-end: .7rem; }
+.confusion-members { display: flex; flex-wrap: wrap; gap: .2rem 0; }
+.confusion-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 1.3rem 0 .8rem; }
+.confusion-pick p { margin: 0; }
+.confusion-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2fr); gap: 1rem; margin-bottom: 1rem; max-width: 46rem; }
+.confusion-method p, .confusion-prior { max-width: 78ch; }
+.confusion-method h2 { margin-bottom: .8rem; }
+.confusion-method h3 { margin: 1.4rem 0 .6rem; }
+.confusion-prior { padding-left: 1.15rem; }
+.confusion-prior li { margin-bottom: .45rem; }
+.confusion-terms { display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr); gap: .75rem 1.4rem; margin: 1.1rem 0; }
+.confusion-terms dt { font-weight: 680; }
+.confusion-terms dd { margin: 0; max-width: 74ch; }
+
+@media (max-width: 620px) {
+  .confusion-controls, .confusion-terms { grid-template-columns: minmax(0, 1fr); }
+  .confusion-terms { gap: .2rem; }
+  .confusion-terms dd { margin-bottom: .8rem; }
+  .confusion-pick .segmented { flex-wrap: wrap; }
+  .confusion-groups { min-width: 0; }
+  .confusion-table .confusion-pair { min-inline-size: 10rem; }
+}
