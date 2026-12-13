@@ -272,7 +272,7 @@ def compute(data_dir, *, min_count=MIN_COUNT, thresholds=THRESHOLDS, merge_thres
         weight.update({g: c for g, c in inventories[edition].items() if g in writes[edition]})
     base = set.intersection(*writes.values())
 
-    pooled, unpaired, space_counts, words_pooled = Counter(), Counter(), Counter(), Counter()
+    pooled, unpaired, space_counts, words_pooled, family = Counter(), Counter(), Counter(), Counter(), Counter()
     records, pooled_pairs = [], []
     for (left, right), (counts, words) in zip(pairs, results):
         record, glyphs, spaces = _measure_pair(left, right, counts, words, base)
@@ -280,6 +280,7 @@ def compute(data_dir, *, min_count=MIN_COUNT, thresholds=THRESHOLDS, merge_thres
         if record["flagged"]:
             continue
         pooled.update(glyphs)
+        family.update(record["substitutions"])
         space_counts.update(spaces)
         words_pooled.update(words)
         for (a, b), count in counts.items():
@@ -326,6 +327,7 @@ def compute(data_dir, *, min_count=MIN_COUNT, thresholds=THRESHOLDS, merge_thres
     merged = next(item for item in alphabets if item["threshold"] == merge_threshold)
 
     eva = dict(_published_rules("STA-Eva_def.bit"))
+    reduced = dict(_published_rules("STA1R.bit"))
     same_certain, same_uncertain = space_counts[".."], space_counts[",,"]
     certain_uncertain = space_counts[".,"] + space_counts[",."]
     return _rounded({
@@ -344,9 +346,10 @@ def compute(data_dir, *, min_count=MIN_COUNT, thresholds=THRESHOLDS, merge_thres
                    "certain_uncertain": certain_uncertain, "against_glyph": space_counts["against_glyph"],
                    "against_gap": space_counts["against_gap"],
                    "kappa": kappa(same_certain, same_uncertain, certain_uncertain)},
+        "substitutions": {"same_family": family["same_family"], "other_family": family["other_family"]},
         "unpaired": {symbol: unpaired[symbol] for symbol in sorted(unpaired)},
-        "glyphs": {g: {"count": weight[g], "eva": eva.get(g), "writers": sum(g in writes[e] for e in editions)}
-                   for g in nodes},
+        "glyphs": {g: {"count": weight[g], "eva": eva.get(g), "writers": sum(g in writes[e] for e in editions),
+                       "sta1r": reduced.get(g)} for g in nodes},
         "distinctions": distinctions,
         "alphabets": alphabets,
         "merged": {"threshold": merge_threshold, "size": merged["size"],

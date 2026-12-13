@@ -132,6 +132,11 @@ class IndependentRecountTest(unittest.TestCase):
                 left, right = record["editions"]
                 self.assertEqual(sum(n for (a, b), n in columns.items() if b == GAP), record["gaps"][left])
                 self.assertEqual(sum(n for (a, b), n in columns.items() if a == GAP), record["gaps"][right])
+                family = {"same_family": 0, "other_family": 0}
+                for (a, b), n in readable.items():
+                    if a != b:
+                        family["same_family" if a[0] == b[0] else "other_family"] += n
+                self.assertEqual(family, record["substitutions"])
 
     def test_every_distinction(self):
         pooled = Counter()

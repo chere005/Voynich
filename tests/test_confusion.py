@@ -114,7 +114,7 @@ class FixtureTests(unittest.TestCase):
         self.assertEqual(report["merged"]["map"], {"A3": "A1"})
         before, after = report["alphabets"][0]["words_before"], report["alphabets"][0]["words_after"]
         self.assertLess(before, after)
-        self.assertEqual(report["glyphs"]["A3"], {"count": 1, "eva": "a", "writers": 1})
+        self.assertEqual(report["glyphs"]["A3"], {"count": 1, "eva": "a", "writers": 1, "sta1r": None})
 
     def test_rare_distinctions_make_no_edges(self):
         report = compute(self.path, min_count=7, thresholds=(0.0,), merge_threshold=0.0)
@@ -151,6 +151,13 @@ class CommittedReportTests(unittest.TestCase):
         self.assertTrue(pairs["IT2a", "VT0e"]["flagged"])
         self.assertTrue(pairs["ZL3b", "RF1b"]["derived"] and pairs["RF1b", "GC2a-0"]["derived"])
         self.assertGreater(pairs["RF1b", "GC2a-0"]["variant_agreement"], 5 * pairs["ZL3b", "GC2a-0"]["variant_agreement"])
+
+    def test_pooled_substitutions_and_sta1r_reference(self):
+        pooled = [p["substitutions"] for p in self.report["pairs"] if not p["flagged"]]
+        self.assertEqual(self.report["substitutions"],
+                         {key: sum(p[key] for p in pooled) for key in ("same_family", "other_family")})
+        glyphs = self.report["glyphs"]
+        self.assertEqual((glyphs["K3"]["sta1r"], glyphs["A1"]["sta1r"], glyphs["Ba"]["sta1r"]), ("K2", None, None))
 
     def test_kappa_and_merges_follow_from_the_counts(self):
         report = self.report

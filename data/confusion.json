@@ -785,6 +785,10 @@
   "against_gap": 18478,
   "kappa": 0.078506
  },
+ "substitutions": {
+  "same_family": 41483,
+  "other_family": 13288
+ },
  "unpaired": {
   ",": 6809,
   ".": 11669,
@@ -887,1167 +891,1400 @@
   "A1": {
    "count": 72778,
    "eva": "o",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "A2": {
    "count": 56768,
    "eva": "y",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "A3": {
    "count": 35499,
    "eva": "a",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "A4": {
    "count": 6,
    "eva": "u",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Aa": {
    "count": 624,
    "eva": "@221;",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Ab": {
    "count": 349,
    "eva": "@222;",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Ac": {
    "count": 11,
    "eva": "o'",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Ad": {
    "count": 6,
    "eva": "y'",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Ae": {
    "count": 6,
    "eva": "a'",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Af": {
    "count": 2,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "A1A1"
   },
   "Ah": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Ag"
   },
   "Ai": {
    "count": 3,
    "eva": "@190;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Aj": {
    "count": 2,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Ac"
   },
   "Ak": {
    "count": 1,
    "eva": "@193;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "A1"
   },
   "Al": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "A1"
   },
   "Am": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Ae"
   },
   "An": {
    "count": 1,
    "eva": "@136;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Aa"
   },
   "B1": {
    "count": 39561,
    "eva": "d",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "B2": {
    "count": 30589,
    "eva": "l",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "B3": {
    "count": 2633,
    "eva": "m",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "B4": {
    "count": 337,
    "eva": "g",
-   "writers": 6
+   "writers": 6,
+   "sta1r": null
   },
   "B5": {
    "count": 34,
    "eva": "j",
-   "writers": 4
+   "writers": 4,
+   "sta1r": null
   },
   "B6": {
    "count": 5,
    "eva": "z",
-   "writers": 5
+   "writers": 5,
+   "sta1r": null
   },
   "B7": {
    "count": 20,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "B2"
   },
   "B8": {
    "count": 37,
    "eva": null,
-   "writers": 2
+   "writers": 2,
+   "sta1r": "B3"
   },
   "Ba": {
    "count": 2316,
    "eva": "@152;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Bb": {
    "count": 29,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Ba"
   },
   "Bc": {
    "count": 10,
    "eva": "@210;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "B3"
   },
   "Bd": {
    "count": 2,
    "eva": "@197;",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Be": {
    "count": 1,
    "eva": "@175;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Bf": {
    "count": 2,
    "eva": "@166;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Ba"
   },
   "Bg": {
    "count": 1,
    "eva": "@165;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "B3"
   },
   "Bh": {
    "count": 1,
    "eva": "@174;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Bi": {
    "count": 1,
    "eva": "@201;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "B1"
   },
   "Bj": {
    "count": 3,
    "eva": "@154;",
-   "writers": 2
+   "writers": 2,
+   "sta1r": "C1"
   },
   "C1": {
    "count": 18740,
    "eva": "r",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "C2": {
    "count": 7462,
    "eva": "s",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "Ca": {
    "count": 30,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "C1"
   },
   "Cb": {
    "count": 11,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "C1"
   },
   "Cc": {
    "count": 15,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "C2"
   },
   "Cd": {
    "count": 33,
    "eva": "@206;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Ce": {
    "count": 8,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "C2"
   },
   "Cf": {
    "count": 15,
    "eva": "{c'}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": "C2"
   },
   "Cg": {
    "count": 23,
    "eva": "@243;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Ch": {
    "count": 16,
    "eva": "e'",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Ci": {
    "count": 3,
    "eva": "@192;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Cj": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Cm"
   },
   "Ck": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Ee"
   },
   "Cl": {
    "count": 6,
    "eva": "@135;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Cm": {
    "count": 4,
    "eva": "@138;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Co": {
    "count": 1,
    "eva": "@241;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "C2"
   },
   "Cp": {
    "count": 2,
    "eva": "@244;",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Cq": {
    "count": 1,
    "eva": "@153;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "C1"
   },
   "D1": {
    "count": 17849,
    "eva": "q",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "Da": {
    "count": 19,
    "eva": "q'",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Db": {
    "count": 8,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "D1"
   },
   "Dc": {
    "count": 1,
    "eva": "{q@207;}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "D1A1"
   },
   "E1": {
    "count": 307,
    "eva": "i",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "E2": {
    "count": 604,
    "eva": "n",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "E3": {
    "count": 39,
    "eva": null,
-   "writers": 2
+   "writers": 2,
+   "sta1r": "E1"
   },
   "Ed": {
    "count": 5,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "E2"
   },
   "Ee": {
    "count": 4,
    "eva": "@203;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Ef": {
    "count": 1,
    "eva": "@208;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "F1": {
    "count": 4853,
    "eva": "in",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "F2": {
    "count": 204,
    "eva": "ii",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "F3": {
    "count": 887,
    "eva": "ir",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "F4": {
    "count": 31,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "F3"
   },
   "F5": {
    "count": 16,
    "eva": null,
-   "writers": 2
+   "writers": 2,
+   "sta1r": "F2"
   },
   "Fa": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "F2"
   },
   "G1": {
    "count": 12403,
    "eva": "iin",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "G2": {
    "count": 19,
    "eva": "iii",
-   "writers": 6
+   "writers": 6,
+   "sta1r": null
   },
   "G3": {
    "count": 314,
    "eva": "iir",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "G4": {
    "count": 2,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "G2"
   },
   "Ga": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "G1"
   },
   "Gc": {
    "count": 7,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "G3"
   },
   "Gd": {
    "count": 2,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "G3"
   },
   "H1": {
    "count": 426,
    "eva": "iiin",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "H2": {
    "count": 8,
    "eva": "iiiin",
-   "writers": 6
+   "writers": 6,
+   "sta1r": null
   },
   "H3": {
    "count": 11,
    "eva": "iiir",
-   "writers": 5
+   "writers": 5,
+   "sta1r": null
   },
   "Ha": {
    "count": 3,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "H1"
   },
   "Hb": {
    "count": 2,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "H1"
   },
   "Hd": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "H3"
   },
   "J1": {
    "count": 28411,
    "eva": "e",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "J2": {
    "count": 2,
    "eva": "b",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Ja": {
    "count": 169,
    "eva": "c",
-   "writers": 5
+   "writers": 5,
+   "sta1r": null
   },
   "Jb": {
    "count": 69,
    "eva": "h",
-   "writers": 5
+   "writers": 5,
+   "sta1r": null
   },
   "Jc": {
    "count": 8,
    "eva": "@145;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Jd": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "J2"
   },
   "K1": {
    "count": 35300,
    "eva": "ch",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "K2": {
    "count": 8692,
    "eva": "ee",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "K3": {
    "count": 846,
    "eva": "{ee}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "K2"
   },
   "Ka": {
    "count": 18,
    "eva": "{oh}",
-   "writers": 4
+   "writers": 4,
+   "sta1r": null
   },
   "Kb": {
    "count": 20,
    "eva": "{co}",
-   "writers": 5
+   "writers": 5,
+   "sta1r": null
   },
   "Kc": {
    "count": 8,
    "eva": "{cy}",
-   "writers": 4
+   "writers": 4,
+   "sta1r": null
   },
   "Kd": {
    "count": 3,
    "eva": "{ca}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Ke": {
    "count": 4,
    "eva": "{ih}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Kg": {
    "count": 3,
    "eva": "{@131;o}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Kh": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Km"
   },
   "Ki": {
    "count": 2,
    "eva": "{oy}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Kl": {
    "count": 1,
    "eva": "@150;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Ja"
   },
   "Km": {
    "count": 4,
    "eva": "{cl}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Kn": {
    "count": 1,
    "eva": "@149;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "L1": {
    "count": 15033,
    "eva": "sh",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "La": {
    "count": 291,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "L1"
   },
   "Lb": {
    "count": 452,
    "eva": "{ch'}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Lc": {
    "count": 55,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "L1"
   },
   "Ld": {
    "count": 49,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "L1"
   },
   "Le": {
    "count": 26,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "L1"
   },
   "Lf": {
    "count": 30,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "L1"
   },
   "Lg": {
    "count": 4,
    "eva": "{i'h}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Lh": {
    "count": 4,
    "eva": "{cr}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Li": {
    "count": 3,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "L1"
   },
   "Lj": {
    "count": 1,
    "eva": "{@209;h}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "L1"
   },
   "Lk": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "L1"
   },
   "Ll": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "L1"
   },
   "Lm": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "L1"
   },
   "Ln": {
    "count": 8,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "J1C2"
   },
   "Lo": {
    "count": 11,
    "eva": "{c'o}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Lp": {
    "count": 12,
    "eva": "{c'y}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Lq": {
    "count": 2,
    "eva": "{c'a}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Lr": {
    "count": 2,
    "eva": "{cs}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Lb"
   },
   "Ls": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Lo"
   },
   "Lu": {
    "count": 1,
    "eva": "{e'e}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "C2J1"
   },
   "M1": {
    "count": 571,
    "eva": "eee",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "M2": {
    "count": 21,
    "eva": "eeb",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "M3": {
    "count": 56,
    "eva": "{eee}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "M1"
   },
   "M4": {
    "count": 7,
    "eva": "e{ee}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "M1"
   },
   "M5": {
    "count": 13,
    "eva": "{ee}e",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "M1"
   },
   "Ma": {
    "count": 4,
    "eva": "{chh}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Mb": {
    "count": 3,
    "eva": "{c'hh}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Mc": {
    "count": 2,
    "eva": "{ch'h}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Md": {
    "count": 1,
    "eva": "{c'ha}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "L1A3"
   },
   "Me": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "J1C2J1"
   },
   "N1": {
    "count": 21,
    "eva": "eeee",
-   "writers": 6
+   "writers": 6,
+   "sta1r": null
   },
   "N2": {
    "count": 19,
    "eva": "eeeb",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Na": {
    "count": 1,
    "eva": "{eeee}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "N1"
   },
   "Nd": {
    "count": 1,
    "eva": "ee{ee}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "N1"
   },
   "P1": {
    "count": 3260,
    "eva": "p",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "P2": {
    "count": 1064,
    "eva": "f",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "P3": {
    "count": 189,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "P1"
   },
   "P4": {
    "count": 67,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "P2"
   },
   "Pa": {
    "count": 5,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "P2"
   },
   "Pb": {
    "count": 2,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "P1"
   },
   "Pd": {
    "count": 2,
    "eva": "@167;",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Pe": {
    "count": 2,
    "eva": "@168;",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Pf": {
    "count": 1,
    "eva": "@177;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "P1"
   },
   "Q1": {
    "count": 28443,
    "eva": "k",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "Q2": {
    "count": 16712,
    "eva": "t",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "Qa": {
    "count": 54,
    "eva": "@176;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Qb": {
    "count": 3,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Q2"
   },
   "Qc": {
    "count": 3,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Q2"
   },
   "Qd": {
    "count": 2,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Q1"
   },
   "Qe": {
    "count": 4,
    "eva": "@146;",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Qf": {
    "count": 1,
    "eva": "@137;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Q1"
   },
   "Qg": {
    "count": 1,
    "eva": "@151;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Qh": {
    "count": 1,
    "eva": "@156;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Qi": {
    "count": 1,
    "eva": "@159;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "P1"
   },
   "Qj": {
    "count": 1,
    "eva": "@161;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "Q1"
   },
   "Ra": {
    "count": 6,
    "eva": "{cf}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Rb": {
    "count": 4,
    "eva": "{cp}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Rc": {
    "count": 5,
    "eva": "{ph}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Rd": {
    "count": 3,
    "eva": "@130;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "S1": {
    "count": 29,
    "eva": "{ck}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "S2": {
    "count": 28,
    "eva": "{ct}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Sa": {
    "count": 8,
    "eva": "{kh}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Sb": {
    "count": 2,
    "eva": "{th}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Sc": {
    "count": 1,
    "eva": "{to}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Se": {
    "count": 1,
    "eva": "{ek}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "J1Q1"
   },
   "Sg": {
    "count": 1,
    "eva": "{@246;k}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "T1": {
    "count": 743,
    "eva": "cph",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "T2": {
    "count": 208,
    "eva": "cfh",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "T3": {
    "count": 2,
    "eva": "{iph}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "T4": {
    "count": 3,
    "eva": "{ifh}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "T5": {
    "count": 53,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "T1"
   },
   "T6": {
    "count": 13,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "T2"
   },
   "Ta": {
    "count": 8,
    "eva": "{c@132;h}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Tb": {
    "count": 7,
    "eva": "{c@133;h}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Tc": {
    "count": 4,
    "eva": "{c@196;h}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Td": {
    "count": 1,
    "eva": "{c@148;h}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Te": {
    "count": 1,
    "eva": "{@200;ph}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "T1"
   },
   "Tf": {
    "count": 3,
    "eva": "{c@139;h}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Tg": {
    "count": 3,
    "eva": "{c@245;h}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Th": {
    "count": 2,
    "eva": "{c@155;h}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Tk": {
    "count": 1,
    "eva": "{c@216;h}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Tm": {
    "count": 2,
    "eva": "{yfa}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "To": {
    "count": 1,
    "eva": "{oph}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Tp": {
    "count": 1,
    "eva": "{ofa}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Tq": {
    "count": 2,
    "eva": "{cfy}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "U1": {
    "count": 3117,
    "eva": "ckh",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "U2": {
    "count": 4114,
    "eva": "cth",
-   "writers": 7
+   "writers": 7,
+   "sta1r": null
   },
   "U3": {
    "count": 37,
    "eva": "{ikh}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "U4": {
    "count": 26,
    "eva": "{ith}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "U5": {
    "count": 25,
    "eva": "{cto}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "U6": {
    "count": 12,
    "eva": "{cty}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "U7": {
    "count": 3,
    "eva": "{ykh}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Ua": {
    "count": 10,
    "eva": "{cky}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Ub": {
    "count": 3,
    "eva": "{cko}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Ue": {
    "count": 1,
    "eva": "{cki}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Uf": {
    "count": 2,
    "eva": "{cti}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Ug": {
    "count": 1,
    "eva": "{cka}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Uh": {
    "count": 3,
    "eva": "{cts}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Uj": {
    "count": 1,
    "eva": "{c@162;h}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Ul": {
    "count": 3,
    "eva": "{c'@162;@136;}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Um": {
    "count": 1,
    "eva": "{c@134;h}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "T2"
   },
   "Un": {
    "count": 1,
    "eva": "{c@176;h}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": "U1"
   },
   "Up": {
    "count": 3,
    "eva": "@194;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "V1": {
    "count": 28,
    "eva": "{cphh}",
-   "writers": 5
+   "writers": 5,
+   "sta1r": null
   },
   "V2": {
    "count": 28,
    "eva": "{cfhh}",
-   "writers": 5
+   "writers": 5,
+   "sta1r": null
   },
   "Ve": {
    "count": 3,
    "eva": "{c'h@148;h}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "W1": {
    "count": 31,
    "eva": "{ckhh}",
-   "writers": 5
+   "writers": 5,
+   "sta1r": null
   },
   "W2": {
    "count": 70,
    "eva": "{cthh}",
-   "writers": 5
+   "writers": 5,
+   "sta1r": null
   },
   "Wa": {
    "count": 6,
    "eva": "{ckhhh}",
-   "writers": 4
+   "writers": 4,
+   "sta1r": null
   },
   "Wc": {
    "count": 2,
    "eva": "{ckh'h}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "We": {
    "count": 2,
    "eva": "{chky}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Wg": {
    "count": 3,
    "eva": "{ykhh}",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Wi": {
    "count": 1,
    "eva": "{ckoh}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Wj": {
    "count": 2,
    "eva": "{ckah}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Wl": {
    "count": 2,
    "eva": "{ctyh}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Wm": {
    "count": 2,
    "eva": "{ckhy}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Wn": {
    "count": 2,
    "eva": "{cthy}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Wp": {
    "count": 1,
    "eva": "{@246;thh}",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Wq": {
    "count": 3,
    "eva": "{ck@191;h}",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "X1": {
    "count": 23,
    "eva": "x",
-   "writers": 5
+   "writers": 5,
+   "sta1r": null
   },
   "X2": {
    "count": 1,
    "eva": "v",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Xa": {
    "count": 5,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "X1"
   },
   "Xb": {
    "count": 6,
    "eva": "@140;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Xc": {
    "count": 3,
    "eva": "@223;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Xe": {
    "count": 3,
    "eva": "@242;",
-   "writers": 3
+   "writers": 3,
+   "sta1r": null
   },
   "Xg": {
    "count": 3,
    "eva": "@163;",
-   "writers": 2
+   "writers": 2,
+   "sta1r": "Xb"
   },
   "Xi": {
    "count": 1,
    "eva": null,
-   "writers": 1
+   "writers": 1,
+   "sta1r": "C1"
   },
   "Xn": {
    "count": 2,
    "eva": "@147;",
-   "writers": 2
+   "writers": 2,
+   "sta1r": null
   },
   "Yx": {
    "count": 1,
    "eva": "@252;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   },
   "Yy": {
    "count": 1,
    "eva": "@253;",
-   "writers": 1
+   "writers": 1,
+   "sta1r": null
   }
  },
  "distinctions": [
