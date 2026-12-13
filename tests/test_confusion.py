@@ -81,7 +81,7 @@ class StatisticTests(unittest.TestCase):
         self.assertEqual((groups, apart), ([["A1", "A3"], ["A2"]], [["A2", "A3"]]))
 
     def test_dependent_pairs(self):
-        self.assertTrue(dependent("IT2a", "VT0e") and dependent("ZL3b", "RF1b") and dependent("RF1b", "FG2a"))
+        self.assertTrue(dependent("IT2a", "VT0e") and dependent("ZL3b", "VT0e") and dependent("RF1b", "FG2a"))
         self.assertIsNone(dependent("ZL3b", "GC2a-0"))
         self.assertIsNone(dependent("IT2a", "GC2a-0"))
 
@@ -122,30 +122,30 @@ class FixtureTests(unittest.TestCase):
         self.assertEqual(report, compute(self.path, workers=2, **args))
         self.assertEqual(report["method"]["lines"], 3)
         self.assertEqual(len(report["pairs"]), 21)
-        held = [p for p in report["pairs"] if p["dependent"]]
-        self.assertEqual([p["editions"] for p in held],
-                         [["ZL3b", "RF1b"], ["RF1b", "IT2a"], ["RF1b", "VT0e"], ["RF1b", "GC2a-0"], ["RF1b", "FG2a"],
-                          ["RF1b", "CD2a-0"], ["IT2a", "VT0e"]])
-        self.assertEqual(held[-1]["glyph_agreement"], 1)
-        self.assertEqual(report["method"]["independent"], ["ZL3b", "IT2a", "VT0e", "GC2a-0", "FG2a", "CD2a-0"])
+        held = [p["editions"] for p in report["pairs"] if p["dependent"]]
+        self.assertEqual(held, [p["editions"] for p in report["pairs"] if {"RF1b", "VT0e"} & set(p["editions"])])
+        self.assertEqual(len(held), 11)
+        (takahashi,) = [p for p in report["pairs"] if p["editions"] == ["IT2a", "VT0e"]]
+        self.assertEqual(takahashi["glyph_agreement"], 1)
+        self.assertEqual(report["method"]["independent"], ["ZL3b", "IT2a", "GC2a-0", "FG2a", "CD2a-0"])
         (entry,) = [d for d in report["distinctions"] if d["glyphs"] == ["A1", "A3"]]
-        # 14 pairs are pooled: the six independent editions less IT2a/VT0e. GC2a-0 reads A3 once against five of
-        # them, the other 9 pairs agree on A1 in line 1, and all 14 agree on A1 in lines 2 and 3. The ZL3b line
+        # 10 pairs are pooled among the five independent editions. GC2a-0 reads A3 once against four of them,
+        # the other 6 pairs agree on A1 in line 1, and all 10 agree on A1 in lines 2 and 3. The ZL3b line
         # outside the shared set is ignored.
-        self.assertEqual((entry["same"], entry["swapped"], entry["minority"]), ([37, 0], 5, 5))
-        self.assertAlmostEqual(entry["kappa"], kappa(37, 0, 5), places=6)
-        self.assertEqual((entry["writers"], entry["lumped"], entry["split"]["pairs"]), (["GC2a-0"], 5, 0))
+        self.assertEqual((entry["same"], entry["swapped"], entry["minority"]), ([26, 0], 4, 4))
+        self.assertAlmostEqual(entry["kappa"], kappa(26, 0, 4), places=6)
+        self.assertEqual((entry["writers"], entry["lumped"], entry["split"]["pairs"]), (["GC2a-0"], 4, 0))
         spaces = report["spaces"]
-        # FG2a and ZL3b each appear in five pooled pairs.
+        # FG2a and ZL3b each appear in four pooled pairs.
         self.assertEqual((spaces["same_certain"], spaces["same_uncertain"], spaces["certain_uncertain"],
-                          spaces["against_gap"]), (23, 9, 5, 5))
+                          spaces["against_gap"]), (16, 6, 4, 4))
         self.assertEqual(report["merged"]["map"], {"A3": "A1"})
         before, after = report["alphabets"][0]["words_before"], report["alphabets"][0]["words_after"]
         self.assertLess(before, after)
         self.assertEqual(report["glyphs"]["A3"], {"count": 1, "eva": "a", "writers": 1, "sta1r": None})
 
     def test_rare_distinctions_make_no_edges(self):
-        report = compute(self.path, min_count=6, thresholds=(0.0,), merge_threshold=0.0)
+        report = compute(self.path, min_count=5, thresholds=(0.0,), merge_threshold=0.0)
         self.assertTrue(all(d["rare"] for d in report["distinctions"]))
         self.assertEqual((report["alphabets"][0]["weak"], report["merged"]["map"]), (0, {}))
 
@@ -177,7 +177,7 @@ class CommittedReportTests(unittest.TestCase):
         pairs = {tuple(p["editions"]): p for p in self.report["pairs"]}
         self.assertEqual(pairs["IT2a", "VT0e"]["glyph_agreement"], 1)
         self.assertEqual({pair for pair, p in pairs.items() if p["dependent"]},
-                         {pair for pair in pairs if "RF1b" in pair} | {("IT2a", "VT0e")})
+                         {pair for pair in pairs if {"RF1b", "VT0e"} & set(pair)})
         self.assertGreater(pairs["RF1b", "GC2a-0"]["variant_agreement"], 5 * pairs["ZL3b", "GC2a-0"]["variant_agreement"])
 
     def test_pooled_substitutions_and_sta1r_reference(self):

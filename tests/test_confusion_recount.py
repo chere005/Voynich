@@ -17,12 +17,12 @@ FILES = {"ZL3b": "ZL3b.txt", "RF1b": "RF1b.txt", "IT2a": "IT2a.txt", "VT0e": "VT
          "GC2a-0": "GC2a_0.txt", "FG2a": "FG2a.txt", "CD2a-0": "CD2a_0.txt"}
 UNKNOWN = {"?", "Z1", "Z5", "z0"}
 GAP = "-"
-# RF1b is generated from ZL3b and GC2a, and VT0e from Takahashi's reading: these pairs are not pooled.
-DERIVED_EDITION, DERIVED_PAIR = "RF1b", ("IT2a", "VT0e")
+# RF1b is generated from ZL3b and GC2a, and VT0e from Takahashi's reading: none of their pairs is pooled.
+DERIVED = {"RF1b", "VT0e"}
 
 
 def _pooled(pair):
-    return DERIVED_EDITION not in pair and pair != DERIVED_PAIR
+    return DERIVED.isdisjoint(pair)
 
 
 def _read(name):
@@ -171,7 +171,7 @@ class IndependentRecountTest(unittest.TestCase):
     def test_merged_alphabets_and_word_identity(self):
         weight = Counter()
         for edition, counts in self.glyphs.items():
-            if edition != DERIVED_EDITION:
+            if edition not in DERIVED:
                 weight.update({g: n for g, n in counts.items() if g not in UNKNOWN and g not in ".,"})
         for counts in self.glyphs.values():
             weight.update({g: 0 for g in counts if g not in UNKNOWN and g not in ".,"})
