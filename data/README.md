@@ -40,7 +40,7 @@ The coverage audit verifies the 21 archived IVTFF sources used to build these da
 
 ## Robustness checks
 
-`python3 -m voynich.robustness` recomputes seven published statistics for every edition with at least 10,000 readable words. That is 27 editions in eight alphabets, each on three sets of lines and under both spacing rules, 162 cases in all. `--check` recomputes the [report](robustness.json) and compares the bytes. A [separate recount](../tests/test_robustness_recount.py) with its own parser reproduces the unseeded numbers for ZL 3b and Takahashi from the archived source.
+`python3 -m voynich.robustness` recomputes seven published statistics for every edition with at least 10,000 readable words. That is 27 editions in eight alphabets. The seven reference transcriptions are also recomputed in the merged STA alphabet from the [glyph agreement report](#glyph-agreement). Each runs on three sets of lines and under both spacing rules, 204 cases in all. `--check` recomputes the [report](robustness.json) and compares the bytes. A [separate recount](../tests/test_robustness_recount.py) with its own parser reproduces the unseeded numbers for ZL 3b and Takahashi from the archived source.
 
 | Lines | Meaning |
 | --- | --- |
@@ -63,14 +63,45 @@ A word that contains an unreadable sign is excluded, and no pair or sequence spa
 The committed report shows:
 
 - The Takahashi reading reproduces Reddy and Knight’s corpus: 225 pages and 37,919 word groups, 43 pages and 17,597 groups in the Biological and Stars sections, and their word entropy of 9.666 bits. It has 3,924 distinct groups on those pages where they report 3,920.
-- Character entropy is below 2.77 bits in all 162 cases, from 1.72 to 2.61. The low entropy does not depend on the transliteration.
+- Character entropy is below 2.77 bits in all 204 cases, from 1.72 to 2.61. The low entropy does not depend on the transliteration.
 - The A–B divergence and both line-edge divergences exceed every random baseline in every case.
 - On the 43 pages, word entropy runs from 9.51 bits in FG 2a to 10.25 in GC 2a among the editions that cover them. Reddy and Knight’s comparison values for Arabic (9.645) and English (10.07) both fall inside that range.
 - Word-length skewness runs from −0.05 to 0.65. Splitting possible spaces moves ZL 3b from 0.49 to 0.05, so the symmetric shape depends on the transcriber and the spacing rule.
-- Adjacent repeats are at or below the shuffled count in 32 of 162 cases and never more than 14 percent above it.
+- Adjacent repeats are at or below the shuffled count in 40 of 204 cases and never more than 14 percent above it.
 - Repeated two-word sequences occur 1.18 to 1.47 times as often as in shuffled lines.
+- In the merged STA alphabet the seven transcriptions differ less. Character entropy runs from 2.34 to 2.41 bits instead of 2.34 to 2.53, and word entropy from 9.71 to 10.05 instead of 9.71 to 10.32. Repeated three-word sequences spread wider, from 3.71 to 4.58 times the shuffled rate instead of 3.84 to 4.43.
 
 The transcriptions are not independent. VT 0e derives from Takahashi, and later transcribers consulted earlier ones. The entropy threshold is the lowest language sample in Lindemann and Bowern’s corpus, and their text preparation may differ from the one used here.
+
+## Glyph agreement
+
+`python3 -m voynich.confusion` measures which STA-1 glyph distinctions the seven reference transcriptions reproduce on the 2,185 lines they share. `--check` recomputes the [report](confusion.json) and compares the bytes. A [separate recount](../tests/test_confusion_recount.py) with its own parser and aligner reproduces every pair, distinction and merged alphabet from the archived IVTFF files.
+
+- Each line becomes a sequence of STA-1 codes and space marks. Inline comments and paragraph markers are dropped, each bracketed alternative contributes its first reading, both drawing interruptions count as a space, and the uncertain space `,` stays a separate mark.
+- Each of the 21 pairs of transcriptions is aligned line by line with unit-cost Needleman–Wunsch: a match costs 0, a substitution or a gap 1. Among equal-cost alignments the traceback from the line end takes a substitution first, then a gap in the second transcription, then a gap in the first. The alignment assumes nothing about glyph families.
+- IT 2a and VT 0e agree on every aligned glyph because VT 0e derives from Takahashi. The pair is reported but left out of the pooled counts. RF 1b was generated from ZL 3b and GC 2a, so its pairs with them stay in the pooled counts but not in the κ between transcriptions that both write a distinction.
+- For glyphs a and b, with C(a,a), C(b,b) and C(a,b) aligned positions pooled over the remaining 20 pairs: N = C(a,a) + C(b,b) + C(a,b), s = C(a,b)/N, p = (2C(a,a) + C(a,b))/2N and κ = 1 − s/(2p(1 − p)).
+- A distinction needs at least 100 aligned occurrences of its rarer glyph, the smaller of 2C(a,a) + C(a,b) and 2C(b,b) + C(a,b). Rarer distinctions are reported as too rare to tell and never merged.
+- A merged alphabet joins every distinction below a κ threshold into connected components, each named by its most frequent member. The robustness report uses κ < 0.2.
+- Identical words compares aligned word pairs cut where both transcriptions place a space. A pair containing an unreadable sign is skipped.
+
+| Merge | Pairs merged | Glyph types | Identical words |
+| --- | ---: | ---: | ---: |
+| None | 0 | 233 | 79.9% |
+| κ < 0 | 14 | 219 | 82.4% |
+| κ < 0.2 | 19 | 214 | 86.4% |
+| κ < 0.4 | 27 | 206 | 88.3% |
+| κ < 0.6 | 32 | 201 | 88.3% |
+| κ < 0.8 | 36 | 197 | 88.8% |
+
+The committed report shows:
+
+- Glyph agreement between transcribers runs from 91.8% (GC 2a with FG 2a) to 98.5% (ZL 3b with IT 2a or VT 0e). 76% of disagreements keep the STA family letter, as Zandbergen observed on one line. [STA](https://www.voynich.nu/extra/sta.html)
+- The common distinctions are reproduced. EVA o against a has the most swaps, 3,783, and κ 0.97. k against t has 0.97, ch against sh 0.98, r against s 0.95, p against f 0.92, in against iin 0.87 and m against g 0.60.
+- Every distinction below κ 0.2 involves a variant GC 2a writes. 14 of the 19 merges are also merges in Zandbergen’s reduced alphabet STA1R. The variants only GC 2a writes score at or below 0: ee against {ee} has 4,856 swaps and κ −0.10.
+- ZL 3b, RF 1b and GC 2a all write d and @152;. Pooled κ is 0.12 over 11,394 swaps, and ZL 3b against GC 2a alone gives −0.10.
+- Pooled over 20 pairs, 272,598 spaces agree, 18,478 face no space and 5,573 are certain against uncertain. The certain–uncertain distinction has κ 0.08.
+- At κ < 0.4 and above, o and a fall into one component through @221;, although o against a has κ 0.97. Components link through any chain of low-κ pairs.
 
 ## Tables
 

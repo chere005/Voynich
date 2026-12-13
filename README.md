@@ -24,6 +24,7 @@ Open [the local workspace](http://127.0.0.1:8769/). Python’s standard library 
 | Manuscript | Search the 213 scans by Yale label or IVTFF page ID. Open a scan in **Full screen** and toggle **Word boxes** and the **EVA sidebar** independently. Hide the sidebar to see facing pages when space permits. Select either page or a word on it before reopening the transcript. Hold Ctrl and scroll over a scan to zoom at the pointer. Copy the folio’s ZL3b text, or download all 227 transcription surfaces as plain text or original IVTFF. [Text and alignment provenance](facsimile/TEXT.md) |
 | Graphs | Explore a [word hypergraph](https://seancheren.com/voynich/graph?mode=hypergraph) or the [full corpus hypergraph](https://seancheren.com/voynich/graph?mode=corpus) with Voynichese glyphs beside the transcription. Inspect immediate neighbors or compare word frequencies across folios. |
 | Robustness | Compare seven published statistics across every large edition in every alphabet, on matched lines and under both spacing rules. See which ones move with the transcriber, the alphabet, or the spacing, and export the full table. |
+| Agreement | See which STA-1 glyph distinctions seven transcribers reproduce, scored with κ on aligned lines. Choose a merge threshold to see the merged alphabet and how many aligned words then read the same. |
 | Convert | Round-trip Extended EVA into explicit glyph units, apply the archived Bitrans rules with loss diagnostics, or read every archived edition of one locus side by side. |
 
 EVA is a transliteration convention. Its letters label glyph shapes and carry no sound values. Counts depend on the edition, the segmentation, and the spacing policy, so every table names all three.
@@ -61,6 +62,7 @@ print(word_graph(research, word="daiin", mode="neighbors", language="B")["after"
 ```sh
 python3 -m voynich.build
 python3 -m voynich.audit
+python3 -m voynich.confusion --check
 python3 -m voynich.robustness --check
 python3 EXTERNALRESEARCH/verify-sources.py
 python3 -m unittest discover -s tests -v
@@ -68,7 +70,7 @@ python3 -m unittest discover -s tests -v
 
 The build uses the pinned IVTFF inputs in [`EXTERNALRESEARCH`](EXTERNALRESEARCH/). The audit is a second implementation. It reads the archived source again, recounts every word, glyph, and character rank, and compares the result with SQLite. The [verification notes](data/README.md) explain the counting conventions. The [ranking audit](data/ranking-audit.json) preserves totals, top ranks, and full-table digests. It checks published locus, word, and STA character totals for six reference editions and reproduces the independently published ZL3b word and character counts under both of that release’s spacing policies.
 
-The [robustness report](data/robustness.json) recomputes seven published statistics for 27 editions in eight alphabets. Its baselines are seeded, so `--check` compares the recomputed report byte for byte. A test with its own parser recounts the unseeded numbers from the source bytes. The [verification notes](data/README.md#robustness-checks) define each statistic and name the claim it tests.
+The [glyph agreement report](data/confusion.json) aligns seven STA-1 transcriptions pairwise and scores each glyph distinction. A test with its own parser and aligner recounts it from the archived sources. The [robustness report](data/robustness.json) recomputes seven published statistics for 27 editions in eight alphabets and for the seven transcriptions in the merged STA alphabet, so rebuild the agreement report first. Its baselines are seeded, so `--check` compares the recomputed report byte for byte. A test with its own parser recounts the unseeded numbers from the source bytes. The [verification notes](data/README.md#robustness-checks) define each statistic and name the claim it tests.
 
 The tests run against local data. The facsimile index comes from Yale’s original IIIF manifest. The embedded `.wm` is ready to open. Rebuilding its scan assets via `python3 tools/build_facsimile.py` uses Pillow and Yale’s IIIF server. See [facsimile provenance](facsimile/README.md) for coverage and image credits.
 
